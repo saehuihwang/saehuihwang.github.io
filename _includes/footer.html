@@ -4,9 +4,7 @@
     <span>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</span>
     <nav aria-label="Elsewhere">
       <a href="mailto:{{ site.author.email }}">Email</a>
-      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
-      <a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>
-      <a href="https://www.youtube.com/{{ site.author.youtube }}">YouTube</a>
+      {% include elsewhere.html %}
     </nav>
   </footer>
 </div>

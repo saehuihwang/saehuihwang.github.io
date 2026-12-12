@@ -3,7 +3,7 @@
   and a sign-off. Each part arrives as you reach it (data-stage).
 {%- endcomment -%}
 <section class="hello col" id="hello" data-stage-group>
-  <h1 data-stage>Hi, I’m <em>Saehui</em>.</h1>
+  <h1 data-stage>Saehui Hwang</h1>
   <p data-stage>I’m a PhD candidate at Stanford University, working on designing multimodal media applied to learning, entertainment, and accessibility.</p>
   <a class="hello__down" href="#research" aria-label="Scroll to the research">
     <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 3 C 11.6 14, 12.4 24, 12 36"/><path d="M5 29 C 8 31.5, 10.4 34, 12 36.5 C 13.6 34, 16 31.5, 19 29"/></svg>
@@ -36,5 +36,8 @@
     {% include pen.html slug="high-altitude-balloon" stage=true %}
     <h2 data-stage>Say hello</h2>
     <a class="pill" href="mailto:{{ site.author.email }}" data-stage>Email me</a>
+    <nav class="signoff__links" aria-label="Elsewhere" data-stage>
+      {% include elsewhere.html %}
+    </nav>
   </div>
 </section>
