@@ -300,8 +300,13 @@ button { font: inherit; color: inherit; }
 .prose img { border-radius: 8px; margin: 1.4em auto; }
 .prose figure { margin: 2em 0; }
 .prose figure img { margin: 0 auto; }
+.loop video { width: 100%; border-radius: 8px; background: var(--rule); box-shadow: var(--shade); }
 .prose figcaption { font-size: .9375rem; font-style: italic; color: var(--ink-faint); margin-top: 10px; text-align: center; }
-.prose blockquote { margin-left: 0; padding-left: 1.1em; border-left: 2px solid var(--orange); color: var(--ink-soft); font-style: italic; }
+.prose blockquote { position: relative; margin-left: 0; padding-left: 1.1em; color: var(--ink-soft); font-style: italic; }
+.prose blockquote::before {   /* a stitch in orange thread */
+  content: ""; position: absolute; left: 0; top: .25em; bottom: .25em; width: 4px; background: var(--orange);
+  -webkit-mask: var(--stitch-y) center top / 4px 9px repeat-y; mask: var(--stitch-y) center top / 4px 9px repeat-y;
+}
 .prose hr { border: 0; height: 4px; margin: 3em 0; background: var(--thread); -webkit-mask: var(--stitch-x) left center / 9px 4px round no-repeat; mask: var(--stitch-x) left center / 9px 4px; mask-repeat: round no-repeat; }
 .prose code { font: .875em/1.5 var(--mono); background: color-mix(in srgb, var(--ink) 6%, transparent); padding: .1em .35em; border-radius: 4px; }
 .prose pre { font: .875rem/1.6 var(--mono); background: color-mix(in srgb, var(--ink) 5%, transparent); padding: 18px 20px; border-radius: 10px; overflow-x: auto; }
