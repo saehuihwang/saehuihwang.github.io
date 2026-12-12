@@ -275,14 +275,16 @@ Delete a line to remove that icon from the footer. Add one from
 **Changing `_config.yml` requires restarting `jekyll serve`** — it's the one
 file live reload doesn't pick up.
 
-## Two things to fix when you get a chance
+## One thing to fix when you get a chance
 
-1. `_data/timeline.yml` says you joined the *Duaskardt Group*, which contradicts
-   your homepage (SHAPE Lab, Prof. Follmer). It's no longer shown anywhere, but
-   worth correcting before you use it again.
-2. The Watson hero expects
+1. The Watson hero expects
    `assets/profiles/Grays-Anatomy-hand-public-domain_1.png`, which isn't in the
    repo. The page is designed to work without it; drop the file in and it appears.
+
+(`_data/timeline.yml` is gone — it was out of date and nothing in the site read
+it. `_includes/about/timeline.html` and `_sass/_timeline.scss` are left behind
+and unused; the two `/lab/` prototypes that looped over the data now render that
+section empty.)
 
 ## If something breaks
 

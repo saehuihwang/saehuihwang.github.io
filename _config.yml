@@ -29,7 +29,7 @@ nav:
     url: /videography/
     spy: films
   - title: CV
-    url: /assets/pdf/resume.pdf
+    url: /assets/pdf/cv.pdf
 
 
 ### Author Info ###
@@ -92,3 +92,4 @@ exclude:
   - "*.log"
   - "*.pptx"
   - nivedhanirmal.jpg   # design reference, not ours to publish
+  - cv/                 # résumé and CV sources; cv/build.sh prints them to assets/pdf/

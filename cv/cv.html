@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saehui Hwang — Curriculum Vitae</title>
+<link rel="stylesheet" href="paper.css">
+<style>
+/* ---------- the CV ----------
+   Michelle Lam's structure — a date gutter on the left, everything
+   listed, publications numbered and labelled by venue — in the
+   résumé's type: Fraunces headings with a hairline, Newsreader for
+   the reading, mono for the data. No tracked small caps (DESIGN.md).
+   ------------------------------------------------------------ */
+
+/* Every page gets its margin, not just the first and the last: Chrome
+   applies a block's padding once at the start of the flow and once at
+   the end, so a multi-page document has to ask @page for them. */
+@page { margin: .6in .68in .58in; }
+.sheet { padding: 0; font-size: 8.8pt; line-height: 1.37; }
+@media screen { .sheet { padding: .6in .68in .58in; } }
+
+/* masthead */
+.name { font-size: 25pt; }
+.standing { margin-top: 5pt; color: var(--ink-soft); font-size: 9.2pt; line-height: 1.42; }
+.standing .contact-line { font-family: var(--mono); font-size: 7.4pt; color: var(--ink-soft); margin-top: 3pt; }
+.standing .contact-line a { color: var(--ink-soft); }
+.standing .contact-line .on { color: var(--blue-deep); }
+
+section { margin-top: 12pt; break-inside: auto; }
+h2.sec { font-size: 13pt; }
+
+/* the two-track body: a date gutter, then the entry */
+.row { display: grid; grid-template-columns: .9in 1fr; column-gap: 13pt; align-items: baseline; break-inside: avoid; }
+.row + .row { margin-top: 5pt; }
+.row > .when { text-align: right; font-size: 7.3pt; padding-top: .28em; }
+.row--tight + .row--tight { margin-top: 3pt; }
+
+.entry__title { font-weight: 600; }
+.entry__title .deg { font-style: italic; font-weight: 600; }
+.entry__line { color: var(--ink-soft); }
+.entry__fine { color: var(--ink-faint); font-size: 7.75pt; line-height: 1.31; margin-top: 1pt; }
+
+/* publications: a number and the venue in the gutter */
+.pub { display: grid; grid-template-columns: .9in 1fr; column-gap: 13pt; break-inside: avoid; }
+.pub + .pub { margin-top: 6pt; }
+.pub__tag { text-align: right; padding-top: .2em; }
+.pub__tag .n { display: block; font-family: var(--mono); font-size: 7.3pt; color: var(--ink-faint); }
+.pub__tag .v { display: block; font-family: var(--mono); font-size: 7.3pt; color: var(--orange-text); margin-top: 1pt; }
+.pub__body { color: var(--ink-soft); line-height: 1.35; }
+.pub__body .t { color: var(--ink); font-style: italic; }
+.pub__body .doi { font-family: var(--mono); font-size: 7.2pt; color: var(--ink-faint); }
+.pub__body b { color: var(--ink); }
+
+.subhead {
+  font-family: var(--display);
+  font-variation-settings: "SOFT" 20, "WONK" 1, "opsz" 18;
+  font-weight: 500;
+  font-size: 10pt;
+  margin: 9pt 0 4.5pt;
+  color: var(--ink-soft);
+  break-after: avoid;
+}
+.subhead:first-of-type { margin-top: 6pt; }
+
+.lede { color: var(--ink-soft); margin-bottom: 6pt; }
+
+/* a talk: title, then its outings */
+.talk__title { color: var(--ink); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <h1 class="name">Saehui Hwang</h1>
+    <div class="standing">
+      PhD Candidate, Department of Mechanical Engineering<br>
+      Stanford University · SHAPE Lab
+      <div class="contact-line">
+        <a href="mailto:saehui@stanford.edu">saehui@stanford.edu</a> ·
+        (310) 596-9490 ·
+        <a class="on" href="https://saehuihwang.github.io">saehuihwang.github.io</a> ·
+        <a href="https://orcid.org/0000-0002-7684-3309">orcid 0000-0002-7684-3309</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="sec">Interests</h2>
+    <div class="row">
+      <div class="when"></div>
+      <div>Human-computer interaction · Accessibility · Multimodal and tangible interfaces ·
+        Human-AI interaction · Creative and authoring tools · Cognitively grounded system design</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Education</h2>
+
+    <div class="row">
+      <div class="when data">2022 – 2027</div>
+      <div>
+        <div class="entry__title">Stanford University &nbsp; <span class="deg">Ph.D., Mechanical Engineering</span></div>
+        <div class="entry__line">SHAPE Lab · Expected December 2027</div>
+        <div class="entry__fine">Adviser: Prof. Sean Follmer</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when data">2018 – 2022</div>
+      <div>
+        <div class="entry__title">California Institute of Technology &nbsp; <span class="deg">B.S., Electrical Engineering</span></div>
+        <div class="entry__line">GPA 3.9 / 4.0</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Awards and honors</h2>
+
+    <div class="row row--tight">
+      <div class="when data">2022 – 2026</div>
+      <div>
+        <div class="entry__title">Knight-Hennessy Scholar, Stanford University</div>
+      </div>
+    </div>
+
+    <div class="row row--tight">
+      <div class="when data">2023</div>
+      <div>
+        <div class="entry__title">Thomas J. Watson Fellowship</div>
+        <div class="entry__fine">One-year fellowship for independent international exploration. Spent the
+          year communicating science from classrooms to theatres across Bermuda, France, Kenya, Germany,
+          Switzerland, Brazil, Uruguay, Chile and Ecuador.</div>
+      </div>
+    </div>
+
+    <div class="row row--tight">
+      <div class="when data">2022</div>
+      <div>
+        <div class="entry__title">Mabel Beckman Prize, Caltech</div>
+        <div class="entry__fine">Recognized for academic excellence, leadership, and contributions to the
+          Caltech community.</div>
+      </div>
+    </div>
+
+    <div class="row row--tight">
+      <div class="when data">2022</div>
+      <div>
+        <div class="entry__title">Gordon McClure Memorial Prize, Caltech</div>
+      </div>
+    </div>
+
+    <div class="row row--tight">
+      <div class="when data">2021</div>
+      <div>
+        <div class="entry__title">Clark Prize, Caltech</div>
+        <div class="entry__fine">Awarded to two students for academic excellence and service.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Publications</h2>
+
+    <div class="subhead">Refereed conference and journal papers</div>
+
+    <div class="pub">
+      <div class="pub__tag"><span class="n">[3]</span><span class="v">C&amp;C ’26</span></div>
+      <div class="pub__body">
+        <b>Saehui Hwang</b>, Jean-Peïc Chou, Anh Truong. 2026.
+        <span class="t">CapSmith: Contextual Refinement of Additive Text Captions for Video Storytelling.</span>
+        Proceedings of the 2026 ACM Conference on Creativity &amp; Cognition (C&amp;C ’26).
+        <span class="doi">DOI: 10.1145/3803784.3807559</span>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub__tag"><span class="n">[2]</span><span class="v">CHI ’25</span></div>
+      <div class="pub__body">
+        Danyang Fan, Olivia Tomassetti, Aya Mouallem, Gene S-H Kim, Shloke Nirav Patel,
+        <b>Saehui Hwang</b>, Patricia Leader, Danielle Sugrue, Tristen Chen, Darren Reese Ou,
+        Victor R. Lee, Lakshmi Balasubramanian, Hariharan Subramonyam. 2025.
+        <span class="t">Promoting Comprehension and Engagement in Introductory Data and Statistics for
+        Blind and Low-Vision Students: A Co-Design Study.</span>
+        Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI ’25).
+        <span class="doi">DOI: 10.1145/3706598.3713333</span>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub__tag"><span class="n">[1]</span><span class="v">Adv. Intell. Syst. ’23</span></div>
+      <div class="pub__body">
+        Taekyoung Kim, Sudong Lee, Shinwon Chang, <b>Saehui Hwang</b>, Yong-Lae Park. 2023.
+        <span class="t">Environmental Adaptability of Legged Robots with Cutaneous Inflation and Sensation.</span>
+        Advanced Intelligent Systems.
+        <span class="doi">DOI: 10.1002/aisy.202300172</span>
+      </div>
+    </div>
+
+    <div class="subhead">Extended abstracts and posters</div>
+
+    <div class="pub">
+      <div class="pub__tag"><span class="n">[1]</span><span class="v">CHI EA ’25</span></div>
+      <div class="pub__body">
+        <b>Saehui Hwang</b>, Robert J. Moss, Danyang Fan, Sean Follmer. 2025.
+        <span class="t">Computational Modeling of Non-Visual Vibrotactile Touchscreen Exploration.</span>
+        Extended Abstracts of the 2025 CHI Conference on Human Factors in Computing Systems (CHI EA ’25).
+        <span class="doi">DOI: 10.1145/3706599.3719851</span>
+      </div>
+    </div>
+
+    <div class="subhead">In progress</div>
+
+    <div class="pub">
+      <div class="pub__tag"><span class="n">[1]</span></div>
+      <div class="pub__body">
+        <b>Saehui Hwang</b>, Sean Follmer.
+        <span class="t">Event Driven Presentation of Spatiotemporal Media for Blind and Low-Vision Audiences.</span>
+        Manuscript in progress.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Research experience</h2>
+
+    <div class="row">
+      <div class="when data">2022 – present</div>
+      <div>
+        <div class="entry__title">Stanford University, SHAPE Lab &nbsp; <span class="entry__line">Stanford, CA</span></div>
+        <div class="entry__line">Doctoral research. Adviser: Prof. Sean Follmer</div>
+        <div class="entry__fine">Multimodal media design and comprehension, drawing on cognitive science,
+          computational modeling, interactive system design, and co-design. Built a presentation framework
+          grounded in event cognition on a tangible display of mobile robots, and evaluated spatiotemporal
+          understanding with eight blind and low-vision adults. Modeled non-visual touchscreen exploration
+          as a POMDP using particle filtering and Monte Carlo planning. Co-designed approaches to teaching
+          data and statistics with blind and low-vision students.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when data">2025</div>
+      <div>
+        <div class="entry__title">Adobe &nbsp; <span class="entry__line">New York, NY</span></div>
+        <div class="entry__line">Research Intern</div>
+        <div class="entry__fine">Built CapSmith, a tool for refining narrative text overlays in video
+          (TypeScript, React, Node.js), integrating Gemini 2.5 Pro to infer video context and caption
+          intent, expose editable interpretations, and propose alternatives. Ran studies with 18 video
+          creators on creative process, caption refinement and authorship.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when data">2021</div>
+      <div>
+        <div class="entry__title">Nuro &nbsp; <span class="entry__line">Mountain View, CA</span></div>
+        <div class="entry__line">Robotics Intern</div>
+        <div class="entry__fine">Led development of an optical simulation tool for a LiDAR prototype, used
+          to explore optimizing beam-scanning patterns across optical configurations. Designed and built
+          rain and fog chambers to investigate LiDAR behavior and point-cloud ghosting. Built an interactive
+          dashboard for ADC waveforms and wrote incoming quality-control test scripts over a REST API.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when data">2021</div>
+      <div>
+        <div class="entry__title">Seoul National University, Soft Robotics and Bionics Lab &nbsp;
+          <span class="entry__line">Seoul, South Korea</span></div>
+        <div class="entry__line">Research Intern. Adviser: Prof. Yong-Lae Park</div>
+        <div class="entry__fine">Developed sensor-embedded inflatable skin and a pneumatic control system
+          for quadruped robots. Implemented sensor communication over I²C and SPI and a multiclass neural
+          network to infer impact location from pressure-sensor data.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when data">2019</div>
+      <div>
+        <div class="entry__title">NASA Jet Propulsion Laboratory &nbsp; <span class="entry__line">Pasadena, CA</span></div>
+        <div class="entry__line">Research Intern</div>
+        <div class="entry__fine">Developed simulation software for Starshade exoplanet mission planning,
+          modeling noise and planetary variables with point-spread functions; shared with the WFIRST, HabEx
+          and Exo-S teams.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Teaching</h2>
+
+    <div class="row row--tight">
+      <div class="when data">Spring 2026</div>
+      <div>
+        <div class="entry__title">Course Assistant, CS 347: HCI Foundations &amp; Frontiers</div>
+        <div class="entry__line">Stanford University</div>
+      </div>
+    </div>
+
+    <div class="row row--tight">
+      <div class="when data">2023</div>
+      <div>
+        <div class="entry__title">Teaching Assistant, Introduction to Programming in the Biological Sciences</div>
+        <div class="entry__line">École Polytechnique Fédérale de Lausanne (EPFL)</div>
+      </div>
+    </div>
+
+    <div class="row row--tight">
+      <div class="when data">2023</div>
+      <div>
+        <div class="entry__title">Teaching Assistant, Statistical Inference in the Biological Sciences</div>
+        <div class="entry__line">Physics of Life Cluster of Excellence, TU Dresden</div>
+      </div>
+    </div>
+
+    <div class="row row--tight">
+      <div class="when data">2019 – 2022</div>
+      <div>
+        <div class="entry__title">Teaching Assistant, Caltech</div>
+        <div class="entry__line">Introduction to Mechatronics; classical mechanics and electromagnetism;
+          quantum and statistical physics</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Mentorship</h2>
+    <!-- Lam marks mentees who co-authored with a * and gives each a term.
+         Add dates here when you have them: <span class="data">Spring 2025 – present</span> -->
+    <div class="row row--tight">
+      <div class="when data">2025 – present</div>
+      <div>
+        <div class="entry__line">Undergraduate students, Stanford University</div>
+        <div class="entry__title" style="font-weight:400">Lynn Yirui Wu &nbsp;·&nbsp; Min Jung &nbsp;·&nbsp; Ari Barbella-Blaha</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Service and reviewing</h2>
+    <div class="row row--tight">
+      <div class="when data">2026</div>
+      <div><div class="entry__title">Reviewer, ACM CHI</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Film and media practice</h2>
+
+    <div class="row">
+      <div class="when data">2024 – 2026</div>
+      <div>
+        <div class="entry__title">Busan International Film Festival &nbsp;
+          <span class="entry__line">Busan, South Korea</span></div>
+        <div class="entry__line">AI Curator, Technology Specialist, Asian Contents and Film Market</div>
+        <div class="entry__fine">Curated the Busan Innovation Story Market and facilitated discussions on
+          emerging technologies in storytelling and production, connecting filmmakers with AI, AR/VR, and
+          game professionals.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when data">2023 – 2024</div>
+      <div>
+        <div class="entry__title">Darwin200 &nbsp; <span class="entry__line">South America</span></div>
+        <div class="entry__line">Executive Producer</div>
+        <div class="entry__fine">Led production of 29 wildlife documentary series across five South American
+          countries, coordinating fieldwork, shooting, and equipment procurement. Mentored young filmmakers
+          from more than 10 countries throughout production.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when data">2023</div>
+      <div>
+        <div class="entry__title">Torres del Paine Legacy Fund &nbsp; <span class="entry__line">Chile</span></div>
+        <div class="entry__line">Director</div>
+        <div class="entry__fine">Directed a three-part film series on conservation in Torres del Paine
+          National Park, from scripting and filming through editing and post-production.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

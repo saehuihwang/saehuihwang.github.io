@@ -1,0 +1,126 @@
+/* =========================================================
+   Résumé and CV — the same sheet of paper as the site.
+
+   Tokens, faces and the "no tracked uppercase labels" rule come
+   straight from DESIGN.md: Fraunces for headings, Newsreader for
+   everything you read, IBM Plex Mono only for data (dates, venues).
+   Printed on white, not the warm sheet, so a laser printer and a
+   PDF reader agree.
+   ========================================================= */
+
+@import url("fonts/fonts.css");
+
+:root {
+  --ink: #16233A;
+  --ink-soft: #4A5870;
+  --ink-faint: #737D8F;
+  --rule: #E0D9C9;
+  --blue-deep: #24477C;
+  --orange-text: #B9481A;
+
+  --serif: "Newsreader", Georgia, serif;
+  --display: "Fraunces", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@page { size: letter; margin: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: #ECE5D6; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+
+/* The sheet. On screen it floats on the table; in print it is the page. */
+.sheet {
+  background: #fff;
+  width: 8.5in;
+  min-height: 11in;
+  margin: 24px auto;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.10);
+}
+
+a { color: var(--blue-deep); text-decoration: none; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- the name block ---------- */
+.name {
+  font-family: var(--display);
+  font-variation-settings: "SOFT" 30, "WONK" 1, "opsz" 72;
+  font-weight: 500;
+  color: var(--blue-deep);
+  line-height: .96;
+  margin: 0;
+  letter-spacing: -.012em;
+}
+
+.contact {
+  font-family: var(--mono);
+  color: var(--ink-soft);
+  line-height: 1.75;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.contact a { color: var(--ink-soft); }
+.contact .on { color: var(--blue-deep); }
+
+/* ---------- section headings: real headings, never tracked caps ---------- */
+h2.sec {
+  font-family: var(--display);
+  font-variation-settings: "SOFT" 20, "WONK" 1, "opsz" 24;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 .32em;
+  padding-bottom: .24em;
+  border-bottom: .5pt solid var(--rule);
+  break-after: avoid;
+}
+
+/* data: dates, venues, places */
+.data {
+  font-family: var(--mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+.venue { color: var(--orange-text); }
+
+em, .it { font-style: italic; }
+b, strong { font-weight: 600; }
+
+/* an entry heading: role, then the place */
+.role { font-weight: 600; color: var(--ink); }
+.where { color: var(--ink); }
+.note { color: var(--ink-soft); }
+
+/* bullets: a hairline dash, the way the site marks a list */
+li.b { position: relative; padding-left: .85em; }
+li.b::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: .42em;
+  height: .5pt;
+  background: var(--ink-faint);
+}
+
+@media print {
+  html, body { background: #fff; }
+  /* An exact page: Chrome moves a grid wholesale when it thinks the grid
+     will not fit, so the sheet is pinned to one page and the columns are
+     told they may break. Keep the columns inside 11in (cv/build.sh prints
+     the height check). */
+  .sheet { margin: 0; box-shadow: none; width: auto; min-height: 0; }
+  .sheet--page { height: 11in; }
+  .cols, .col { break-inside: auto; }
+  a { color: var(--blue-deep); }
+}

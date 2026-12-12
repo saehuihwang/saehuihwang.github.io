@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saehui Hwang — Résumé</title>
+<link rel="stylesheet" href="paper.css">
+<style>
+/* ---------- the one-page résumé ----------
+   Two columns after Holly Huey's: the work on the left, the
+   standing facts on the right. Everything is sized to fit one
+   letter page; if an entry is added, trim another.
+   ------------------------------------------------------------ */
+
+.sheet { padding: .38in .44in .3in; font-size: 7.7pt; line-height: 1.33; }
+
+/* masthead */
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24pt; }
+.name { font-size: 27pt; }
+.contact { font-size: 6.35pt; line-height: 1.62; text-align: right; }
+
+.summary {
+  margin-top: 7.5pt;
+  padding-top: 6pt;
+  border-top: .5pt solid var(--rule);
+  font-size: 8.4pt;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  max-width: 7.1in;
+}
+.summary b { color: var(--ink); font-weight: 600; }
+.summary .keys { color: var(--ink-faint); font-style: italic; }
+
+/* the two columns */
+.cols {
+  margin-top: 9pt;
+  display: grid;
+  grid-template-columns: 1fr 2.5in;
+  column-gap: 20pt;
+  align-items: start;
+}
+
+h2.sec { font-size: 10.4pt; margin-bottom: .24em; padding-bottom: .18em; }
+.col > section + section { margin-top: 7pt; }
+
+/* a job */
+.job + .job { margin-top: 5.8pt; }
+.job__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+.job__title { font-size: 8.45pt; }
+.job__sub { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+.job__sub, .job__head .data { font-size: 6.35pt; }
+.job ul { margin-top: 2pt; }
+.job li.b { margin-top: 1.1pt; color: var(--ink-soft); }
+.job li.b b { color: var(--ink); }
+
+/* right column: compact stacked facts */
+.fact + .fact { margin-top: 3.7pt; }
+.fact__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+.fact__head .data { font-size: 6.35pt; white-space: nowrap; }
+.fact__line { color: var(--ink-soft); }
+.fact .small { font-size: 7.05pt; line-height: 1.27; }
+
+/* publications in the right column */
+.pub + .pub { margin-top: 3.4pt; }
+.pub { font-size: 7.05pt; line-height: 1.26; color: var(--ink-soft); }
+.pub .t { color: var(--ink); font-style: italic; }
+.pub .data { display: block; font-size: 6.2pt; margin-bottom: .4pt; }
+
+
+/* film entries are compact: title, data, one line */
+.mini + .mini { margin-top: 5pt; }
+.mini__line { color: var(--ink-soft); margin-top: .8pt; }
+
+/* the methods box */
+.kit { font-size: 7pt; line-height: 1.34; color: var(--ink-soft); }
+.kit b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="sheet sheet--page">
+
+  <header class="top">
+    <h1 class="name">Saehui Hwang</h1>
+    <div class="contact">
+      <div><a class="on" href="https://saehuihwang.github.io">saehuihwang.github.io</a></div>
+      <div><a href="mailto:saehui@stanford.edu">saehui@stanford.edu</a></div>
+      <div>(310) 596-9490</div>
+      <div><a href="https://www.linkedin.com/in/saehui-hwang-3ba1a3165">linkedin</a> · <a href="https://orcid.org/0000-0002-7684-3309">orcid</a></div>
+    </div>
+  </header>
+
+  <!-- Your words, from the home page and the old résumé. Holly Huey's runs to
+       three lines; there is room for two more here if you want to say more. -->
+  <p class="summary">
+    I’m a PhD candidate at Stanford University, working on <b>designing multimodal media applied to
+    learning, entertainment, and accessibility</b>.<br>
+    <span class="keys">Cognitively grounded HCI · Human–AI interaction · Creative tools · Accessibility</span>
+  </p>
+
+  <div class="cols">
+
+    <!-- ============ left column ============ -->
+    <div class="col">
+
+      <section>
+        <h2 class="sec">Research</h2>
+
+        <div class="job">
+          <div class="job__head">
+            <div class="job__title"><span class="role">Doctoral Research</span> &nbsp;|&nbsp; <span class="where">Stanford University, SHAPE Lab</span></div>
+          </div>
+          <div class="job__sub">
+            <span class="data">2022 – present · Stanford, CA</span>
+            <span class="data">Adviser: Sean Follmer</span>
+          </div>
+          <ul>
+            <li class="b">Research multimodal media design and comprehension, drawing on cognitive science,
+              computational modeling, interactive system design, and co-design.</li>
+            <li class="b">Developed a presentation framework grounded in event cognition and implemented it on a
+              tangible display using mobile robots to represent basketball plays. Evaluated spatiotemporal
+              understanding with eight blind and low-vision adults.</li>
+            <li class="b">Modeled non-visual touchscreen exploration as a partially observable Markov decision
+              process (POMDP), using particle filtering and Monte Carlo planning <b>(CHI EA 2025)</b>.</li>
+            <li class="b">Conducted co-design research on teaching data and statistics to blind and low-vision
+              students <b>(CHI 2025)</b>.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job__head">
+            <div class="job__title"><span class="role">Research Intern</span> &nbsp;|&nbsp; <span class="where">Adobe</span></div>
+          </div>
+          <div class="job__sub">
+            <span class="data">2025 · New York, NY</span>
+          </div>
+          <ul>
+            <li class="b">Built <b>CapSmith</b>, a tool for refining narrative text overlays in video (TypeScript,
+              React, and Node.js); published as first author at <b>Creativity &amp; Cognition 2026</b>.</li>
+            <li class="b">Integrated Gemini 2.5 Pro to infer video context and caption intent, expose editable
+              interpretations, and propose alternatives.</li>
+            <li class="b">Conducted studies with 18 video creators examining creative processes, caption refinement
+              and authorship.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job__head">
+            <div class="job__title"><span class="role">Robotics Intern</span> &nbsp;|&nbsp; <span class="where">Nuro</span></div>
+          </div>
+          <div class="job__sub">
+            <span class="data">2021 · Mountain View, CA</span>
+          </div>
+          <ul>
+            <li class="b">Led development of an optical simulation tool for a LiDAR prototype; the team used it to
+              explore optimizing beam-scanning patterns across optical configurations.</li>
+            <li class="b">Designed and built rain and fog chambers to investigate LiDAR behavior and point-cloud
+              ghosting; discussed findings with the perception team.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job__head">
+            <div class="job__title"><span class="role">Research Intern</span> &nbsp;|&nbsp; <span class="where">Seoul National University, Soft Robotics and Bionics Lab</span></div>
+          </div>
+          <div class="job__sub">
+            <span class="data">2021 · Seoul, South Korea</span>
+          </div>
+          <ul>
+            <li class="b">Developed sensor-embedded inflatable skin and a pneumatic control system for quadruped
+              robots; implemented a multiclass neural network to infer impact location from pressure-sensor data.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job__head">
+            <div class="job__title"><span class="role">Research Intern</span> &nbsp;|&nbsp; <span class="where">NASA Jet Propulsion Laboratory</span></div>
+          </div>
+          <div class="job__sub">
+            <span class="data">2019 · Pasadena, CA</span>
+          </div>
+          <ul>
+            <li class="b">Developed simulation software for Starshade exoplanet mission planning, modeling noise and
+              planetary variables with point-spread functions; shared with WFIRST, HabEx, and Exo-S teams.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">Film and media</h2>
+
+        <div class="mini">
+          <div class="job__title"><span class="role">AI Curator, Technology Specialist</span> &nbsp;|&nbsp; <span class="where">Busan International Film Festival</span></div>
+          <div class="job__sub"><span class="data">2024 – 2026 · Busan, South Korea · Asian Contents &amp; Film Market</span></div>
+          <div class="mini__line">Curated the Busan Innovation Story Market and facilitated discussions on emerging technologies in storytelling and production, connecting filmmakers with AI, AR/VR, and game professionals.</div>
+        </div>
+        <div class="mini">
+          <div class="job__title"><span class="role">Executive Producer</span> &nbsp;|&nbsp; <span class="where">Darwin200</span></div>
+          <div class="job__sub"><span class="data">Jun 2023 – May 2024 · South America</span></div>
+          <div class="mini__line">Led production of 29 wildlife documentary series across five South American countries, coordinating fieldwork, shooting, and equipment procurement; mentored young filmmakers from more than 10 countries.</div>
+        </div>
+        <div class="mini">
+          <div class="job__title"><span class="role">Director</span> &nbsp;|&nbsp; <span class="where">Torres del Paine Legacy Fund</span></div>
+          <div class="job__sub"><span class="data">2023 · Chile</span></div>
+          <div class="mini__line">Directed a three-part film series on conservation in Torres del Paine National Park, from scripting and filming through editing and post-production.</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============ right column ============ -->
+    <div class="col">
+
+      <section>
+        <h2 class="sec">Education</h2>
+        <div class="fact">
+          <div class="fact__head">
+            <span class="where"><b>Stanford University</b></span>
+            <span class="data">2022 – 2027</span>
+          </div>
+          <div class="fact__line small">PhD candidate, Mechanical Engineering<br>
+            Expected December 2027<br>
+            SHAPE Lab, adviser Sean Follmer</div>
+        </div>
+        <div class="fact">
+          <div class="fact__head">
+            <span class="where"><b>California Institute of Technology</b></span>
+            <span class="data">2018 – 2022</span>
+          </div>
+          <div class="fact__line small">B.S., Electrical Engineering · GPA 3.9 / 4.0</div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">Selected publications</h2>
+
+        <div class="pub">
+          <span class="data venue">C&amp;C ’26</span>
+          <b class="note">S. Hwang</b>, J.-P. Chou, A. Truong.
+          <span class="t">CapSmith: Contextual Refinement of Additive Text Captions for Video Storytelling.</span>
+        </div>
+
+        <div class="pub">
+          <span class="data venue">CHI EA ’25</span>
+          <b class="note">S. Hwang</b>, R. J. Moss, D. Fan, S. Follmer.
+          <span class="t">Computational Modeling of Non-Visual Vibrotactile Touchscreen Exploration.</span>
+        </div>
+
+        <div class="pub">
+          <span class="data venue">CHI ’25</span>
+          D. Fan, O. Tomassetti, A. Mouallem, G. S.-H. Kim, S. N. Patel, <b class="note">S. Hwang</b>, et al.
+          <span class="t">Promoting Comprehension and Engagement in Introductory Data and Statistics for Blind and
+          Low-Vision Students: A Co-Design Study.</span>
+        </div>
+
+        <div class="pub">
+          <span class="data venue">Adv. Intell. Syst. ’23</span>
+          T. Kim, S. Lee, S. Chang, <b class="note">S. Hwang</b>, Y.-L. Park.
+          <span class="t">Environmental Adaptability of Legged Robots with Cutaneous Inflation and Sensation.</span>
+        </div>
+
+        <div class="pub">
+          <span class="data">In progress</span>
+          <b class="note">S. Hwang</b>, S. Follmer.
+          <span class="t">Event Driven Presentation of Spatiotemporal Media for Blind and Low-Vision Audiences.</span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">Awards</h2>
+        <div class="fact">
+          <div class="fact__head"><span class="where">Knight-Hennessy Scholar, Stanford</span><span class="data">2022 – 26</span></div>
+        </div>
+        <div class="fact">
+          <div class="fact__head"><span class="where">Thomas J. Watson Fellowship</span><span class="data">2023</span></div>
+          <div class="fact__line small">One-year fellowship for independent international exploration</div>
+        </div>
+        <div class="fact">
+          <div class="fact__head"><span class="where">Mabel Beckman Prize, Caltech</span><span class="data">2022</span></div>
+        </div>
+        <div class="fact">
+          <div class="fact__head"><span class="where">Gordon McClure Memorial Prize, Caltech</span><span class="data">2022</span></div>
+        </div>
+        <div class="fact">
+          <div class="fact__head"><span class="where">Clark Prize, Caltech</span><span class="data">2021</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">Teaching</h2>
+        <div class="fact">
+          <div class="fact__head"><span class="where">Course Assistant, Stanford</span><span class="data">2026</span></div>
+          <div class="fact__line small">CS 347 HCI Foundations &amp; Frontiers; CS 547 HCI Seminar</div>
+        </div>
+        <div class="fact">
+          <div class="fact__head"><span class="where">Teaching Assistant, EPFL &amp; TU Dresden</span><span class="data">2023</span></div>
+          <div class="fact__line small">Programming and statistical inference in the biological sciences</div>
+        </div>
+        <div class="fact">
+          <div class="fact__head"><span class="where">Teaching Assistant, Caltech</span><span class="data">2019 – 22</span></div>
+          <div class="fact__line small">Mechatronics; mechanics and electromagnetism; quantum and statistical physics</div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">Methods and tools</h2>
+        <p class="kit">
+          <b>Study and design</b> &nbsp;co-design with blind and low-vision participants · formative and
+          summative studies · semi-structured interviews · thematic analysis<br>
+          <b>Modeling</b> &nbsp;POMDPs · particle filtering · Monte Carlo planning · neural classifiers ·
+          optical simulation<br>
+          <b>Building</b> &nbsp;TypeScript, React, Node.js · Python · Unity · D3 · LLM integration ·
+          mobile robots and tangible displays · embedded sensing (I²C, SPI, ESP32)
+        </p>
+      </section>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
