@@ -12,7 +12,6 @@ pdf: /assets/pdf/reports/portable-ecg.pdf
 tags: [Hardware]
 photos:
   - "/assets/images/ecg.mp4"
-  - "/assets/images/EKG.png"
 ---
 
 # Portable Electrocardiogram

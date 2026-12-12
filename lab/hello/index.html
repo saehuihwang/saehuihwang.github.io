@@ -1,0 +1,129 @@
+---
+layout: null
+permalink: /lab/hello/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello line drawing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<style>
+  /* Lab only. Drawings baked by lab/hello/make.py; each frame is the sheet to the right of the rail. */
+  body { background: var(--outer); padding: 40px 0 80px; }
+  .lab-note { width: 1208px; margin: 0 auto 28px; font: 400 1rem/1.5 var(--serif); color: var(--ink-soft); }
+  .v { width: 1208px; margin: 0 auto 56px; }
+  .v__label { font: 400 1rem/1.4 var(--serif); color: var(--ink-faint); margin: 0 0 12px; }
+  .v__label b { color: var(--ink); font-weight: 500; }
+  .f { position: relative; height: 660px; overflow: hidden; background: var(--sheet); border-radius: 0 22px 22px 0; }
+  .t { position: absolute; z-index: 1; left: 120px; top: 50%; transform: translateY(-50%); width: 40rem; }
+  .t h1 { font: 400 5.2rem/1 var(--display); letter-spacing: -.02em; margin: 0 0 22px; }
+  .t h1 em { font-style: italic; color: var(--blue-deep); }
+  .t p { font-size: 1.375rem; line-height: 1.55; color: var(--ink-soft); margin: 0; max-width: 30em; }
+  .t .meta { display: flex; gap: 12px; margin-top: 30px; }
+  .art { position: absolute; color: var(--pen); }
+  .art svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .art svg path { stroke: currentColor; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+  .art .pen path { stroke-width: 1.4px; }
+  .art .spiral path { stroke: none; fill: currentColor; }
+
+  /* 1 */ .v1 .art { right: 90px; top: 50%; width: 400px; transform: translateY(-50%); }
+  /* 2 */ .v2 .art { right: -120px; top: -40px; width: 860px; color: color-mix(in srgb, var(--pen) 55%, var(--sheet)); }
+          .v2 .t { left: 90px; }
+  /* 3 */ .v3 .t { left: 50%; transform: translate(-50%, -50%); width: 44rem; }
+          .v3 .mark { width: 190px; margin: 0 0 10px -16px; color: var(--pen); }
+          .v3 .mark svg path { stroke-width: 1.7px; }
+  /* 4 */ .v4 .art { right: -180px; top: -200px; width: 640px; }
+  /* 5 */ .v5 .t { top: 42%; }
+          .v5 .band { position: absolute; left: 0; right: 0; bottom: 34px; height: 150px; color: var(--pen); }
+          .v5 .band .row { position: absolute; left: 120px; bottom: 6px; display: flex; gap: 70px; align-items: flex-end; }
+          .v5 .band .pen { width: 116px; height: 116px; }
+  /* 6 */ .v6 .pile { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); width: 430px; height: 430px; color: var(--pen); }
+          .v6 .pile .pen { position: absolute; width: 210px; height: 210px; }
+  /* 7 */ .v7 .t h1 { position: relative; }
+          .v7 .uline { position: absolute; left: -130px; right: -60px; bottom: -46px; height: 60px; color: var(--pen); }
+  /* 8 */ .v8 .t { left: 50%; top: auto; bottom: 70px; transform: translateX(-50%); width: 44rem; text-align: center; }
+          .v8 .t .meta { justify-content: center; } .v8 .t p { margin: 0 auto; }
+          .v8 .art { left: 50%; top: 30px; width: 300px; transform: translateX(-50%); }
+  /* drawings from the prompts, traced by trace.py; the mask lets the page set the ink */
+  .ink { position: absolute; background: var(--pen); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+  .d1 .ink { right: 90px; top: 50%; width: 440px; height: 520px; transform: translateY(-50%); }
+  .d8 .t { left: 50%; top: auto; bottom: 64px; transform: translateX(-50%); width: 44rem; text-align: center; }
+  .d8 .t .meta { justify-content: center; } .d8 .t p { margin: 0 auto; }
+  .d8 .ink { left: 50%; top: 34px; width: 320px; height: 300px; transform: translateX(-50%); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pair .f { height: 560px; } .pair .t { left: 56px; width: 25rem; } .pair .t h1 { font-size: 3.6rem; } .pair .t p { font-size: 1.125rem; }
+  .pair .d1 .ink { right: 30px; width: 230px; height: 330px; }
+  .pair .d8 .t { left: 50%; width: 30rem; } .pair .d8 .ink { width: 230px; height: 220px; }
+  .empty { width: 1208px; margin: 0 auto 56px; padding: 40px; background: var(--sheet); border-radius: 0 22px 22px 0; font: 400 1.125rem/1.6 var(--serif); color: var(--ink-soft); }
+  .earlier { width: 1208px; margin: 72px auto 28px; font: 400 2rem/1.1 var(--display); }
+</style>
+</head>
+<body>
+{%- capture h1 -%}<h1>Hi, I’m <em>Saehui</em>.</h1>{%- endcapture -%}
+{%- capture rest -%}<p>I’m a PhD candidate at Stanford University, working on designing multimodal media applied to learning, entertainment, and accessibility.</p>
+<div class="meta"><a class="pill" href="#">See the research</a><a class="pill pill--quiet" href="#">Résumé</a></div>{%- endcapture -%}
+{%- capture scissors -%}<svg viewBox="0 0 210 92" fill="none" stroke-linecap="round"><path d="M4 70 C 30 66, 52 74, 78 69 S 118 62, 132 66"/><path d="M4 76 C 30 72, 52 80, 78 75 S 116 69, 130 72"/><path style="stroke:var(--orange)" d="M132 66 C 140 60, 146 48, 140 40 C 135 34, 127 40, 131 47 C 134 52, 141 50, 143 45"/><path d="M150 72 C 160 64, 176 52, 204 30"/><path d="M150 72 C 162 70, 180 62, 206 46"/><path d="M150 72 C 146 80, 138 86, 132 84 C 126 82, 128 74, 136 74 C 142 74, 146 74, 150 72"/><path d="M150 72 C 152 81, 150 89, 143 90 C 137 91, 136 84, 141 81 C 145 79, 148 76, 150 72"/></svg>{%- endcapture -%}
+
+<p class="lab-note">Drawings from the prompts in <code>lab/hello/PROMPTS.md</code>. Save PNGs in <code>lab/hello/drawn/</code>, run <code>python3 lab/hello/trace.py</code>, and each appears here in layout 1 (beside the name) and layout 8 (centred above).</p>
+
+{%- assign drawn = site.static_files | where_exp: "f", "f.path contains '/lab/hello/drawn/'" | where: "extname", ".svg" -%}
+{%- assign shown = 0 -%}
+{%- for f in drawn -%}{%- unless f.name contains 'standin' -%}{%- assign shown = shown | plus: 1 -%}
+<section class="v"><p class="v__label"><b>{{ f.name | remove: ".svg" }}</b></p>
+  <div class="pair">
+    <div class="f d1"><div class="t">{{ h1 }}{{ rest }}</div><div class="ink" style="--src: url('{{ f.path | relative_url }}')" aria-hidden="true"></div></div>
+    <div class="f d8"><div class="ink" style="--src: url('{{ f.path | relative_url }}')" aria-hidden="true"></div><div class="t">{{ h1 }}{{ rest }}</div></div>
+  </div></section>
+{%- endunless -%}{%- endfor -%}
+{%- if shown == 0 -%}
+{%- assign test = drawn | where_exp: "f", "f.name contains 'standin'" | first -%}
+<div class="empty">No drawings yet. Below is a stand-in (the traced line from before) to show how they’ll sit once you add yours.</div>
+{%- if test -%}
+<section class="v"><p class="v__label"><b>Stand-in</b></p>
+  <div class="pair">
+    <div class="f d1"><div class="t">{{ h1 }}{{ rest }}</div><div class="ink" style="--src: url('{{ test.path | relative_url }}')" aria-hidden="true"></div></div>
+    <div class="f d8"><div class="ink" style="--src: url('{{ test.path | relative_url }}')" aria-hidden="true"></div><div class="t">{{ h1 }}{{ rest }}</div></div>
+  </div></section>
+{%- endif -%}
+{%- endif -%}
+
+<h2 class="earlier">Earlier tries</h2>
+<section class="v v1"><p class="v__label"><b>1 · One-line portrait, beside the name.</b> Your face drawn without lifting the pen, in the empty right half.</p>
+  <div class="f"><div class="t">{{ h1 }}{{ rest }}</div><div class="art">{% include_relative img/oneline.svg %}</div></div></section>
+
+<section class="v v2"><p class="v__label"><b>2 · One-line portrait, large behind the words.</b> Cropped by the page edge, in a lighter ink so the text reads over it.</p>
+  <div class="f"><div class="art">{% include_relative img/oneline.svg %}</div><div class="t">{{ h1 }}{{ rest }}</div></div></section>
+
+<section class="v v3"><p class="v__label"><b>3 · Contour portrait as a small mark.</b> Takes the scissors’ place above the name, at signature size.</p>
+  <div class="f"><div class="t"><div class="mark">{% include_relative img/contour.svg %}</div>{{ h1 }}{{ rest }}</div></div></section>
+
+<section class="v v4"><p class="v__label"><b>4 · Spiral portrait, off the corner.</b> One spiral line, thicker where the face is darker, half off the top-right of the page.</p>
+  <div class="f"><div class="t">{{ h1 }}{{ rest }}</div><div class="art spiral-wrap">{% include_relative img/spiral.svg %}</div></div></section>
+
+<section class="v v5"><p class="v__label"><b>5 · Things you made, along the bottom.</b> Your project drawings stand on one cut line across the page; the scissors finish it.</p>
+  <div class="f"><div class="t">{{ h1 }}{{ rest }}</div>
+    <div class="band" aria-hidden="true">
+      <svg viewBox="0 0 1208 40" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:40px;overflow:visible" fill="none" stroke-linecap="round"><path d="M0 30 C 200 26, 420 34, 640 29 S 980 25, 1060 28" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/><path d="M1060 28 l44 -24 M1060 28 l46 -10 M1060 28 c -7 6 -15 7 -17 3 c -2 -5 7 -8 17 -3 M1060 28 c 2 7 -2 12 -8 12 c -6 -1 -5 -8 8 -12" stroke="var(--orange)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
+      <div class="row">{% include pen.html slug="high-altitude-balloon" %}{% include pen.html slug="silly-bots" %}{% include pen.html slug="portable-electrocardiogram" %}{% include pen.html slug="dyson-airwrap-stand" %}{% include pen.html slug="capsmith" %}{% include pen.html slug="flap-memory-tool" %}</div>
+    </div></div></section>
+
+<section class="v v6"><p class="v__label"><b>6 · Things you made, as a still life.</b> A few project drawings piled together on the right, overlapping like objects on a table.</p>
+  <div class="f"><div class="t">{{ h1 }}{{ rest }}</div>
+    <div class="pile" aria-hidden="true">
+      <div style="position:absolute;left:0;top:10px;width:230px;height:230px">{% include pen.html slug="high-altitude-balloon" %}</div>
+      <div style="position:absolute;left:170px;top:60px;width:230px;height:230px">{% include pen.html slug="silly-bots" %}</div>
+      <div style="position:absolute;left:40px;top:210px;width:230px;height:230px">{% include pen.html slug="portable-electrocardiogram" %}</div>
+      <div style="position:absolute;left:210px;top:230px;width:230px;height:230px">{% include pen.html slug="dyson-airwrap-stand" %}</div>
+    </div></div></section>
+
+<section class="v v7"><p class="v__label"><b>7 · The scissors cut under your name.</b> No picture: the cut line runs in from the left and becomes the underline beneath “Saehui”.</p>
+  <div class="f"><div class="t"><h1>Hi, I’m <em>Saehui</em>.<span class="uline" aria-hidden="true"><svg viewBox="0 0 760 60" preserveAspectRatio="none" style="width:100%;height:100%;overflow:visible" fill="none" stroke-linecap="round"><path d="M0 34 C 120 30, 260 38, 420 33 S 600 30, 640 32" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/><path d="M640 32 l44 -24 M640 32 l46 -10 M640 32 c -7 6 -15 7 -17 3 c -2 -5 7 -8 17 -3 M640 32 c 2 7 -2 12 -8 12 c -6 -1 -5 -8 8 -12" stroke="var(--orange)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></span></h1>{{ rest }}</div></div></section>
+
+<section class="v v8"><p class="v__label"><b>8 · Contour portrait, centred above.</b> A centred composition: the drawing on top, the words below it.</p>
+  <div class="f"><div class="art">{% include_relative img/contour.svg %}</div><div class="t">{{ h1 }}{{ rest }}</div></div></section>
+
+</body>
+</html>

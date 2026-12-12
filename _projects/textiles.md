@@ -2,7 +2,6 @@
 order: 8.6
 category: Misc Projects
 name: Textiles
-description: A sewn dress and a hand-knit cardigan.
 image: /assets/images/crafts/!DRESS3.jpg
 # The grid on the home page: `tags` are the filters, `photos` the
 # pictures (the first is the big one, up to three more go in the strip).

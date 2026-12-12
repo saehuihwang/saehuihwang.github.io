@@ -26,7 +26,6 @@ layout: default
   {%- if lead == '' or lead_key == name_key -%}{%- assign sub = page.description -%}{%- else -%}{%- assign sub = lead -%}{%- endif -%}
   {%- assign name_len = name | strip_html | size -%}
 
-  {% include gridlines.html %}
   <header class="grid12 ph ph-head" data-stage-group>
     <p class="crumb" data-stage><a href="{{ '/#projects' | relative_url }}">Projects</a></p>
     <h1 data-stage{% if name_len > 26 %} class="is-long"{% endif %}>{{ name }}</h1>
@@ -41,7 +40,6 @@ layout: default
 
   {% include split.html body=body %}
   {% include ph-next.html %}
-  <button class="gridkey" type="button" aria-pressed="false">Grid <kbd>G</kbd></button>
 {%- else -%}
   {%- assign title = page.title -%}
   {%- if lead != '' and page.page_title != true -%}{%- assign title = lead -%}{%- endif -%}

@@ -86,28 +86,6 @@
     window.addEventListener('resize', function () { light(nav.querySelector('[aria-current]')); });
   }
 
-  /* ---- right now at Stanford ---- */
-  var clock = document.querySelector('.clock'), sky = document.querySelector('.sky');
-  function now() {
-    var d = new Date();
-    clock.textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }).toLowerCase();
-    var h = +d.toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Los_Angeles' });
-    sky.innerHTML = (h >= 6 && h < 19)
-      ? '<svg viewBox="0 0 16 16" fill="none" stroke="#E96629" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>'
-      : '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12.5 10.2A5.2 5.2 0 0 1 5.8 3.5a5.2 5.2 0 1 0 6.7 6.7Z"/></svg>';
-  }
-  if (clock && sky) { now(); setInterval(now, 30000); }
-
-  /* ---- project pages: show the layout grid (G) ---- */
-  var key = document.querySelector('.gridkey');
-  if (key) {
-    var toggleGrid = function () { key.setAttribute('aria-pressed', String(document.body.classList.toggle('show-grid'))); };
-    key.addEventListener('click', toggleGrid);
-    window.addEventListener('keydown', function (e) {
-      if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey && !/input|textarea|select/i.test(e.target.tagName) && !e.target.isContentEditable) toggleGrid();
-    });
-  }
-
   /* ---- films: one at a time, the title sets itself as it arrives ---- */
   var films = [].slice.call(document.querySelectorAll('.film'));
   if (films.length) {

@@ -2,7 +2,6 @@
 order: 8.5
 category: Misc Projects
 name: Leatherworking
-description: Bags and straps, cut and saddle-stitched by hand.
 image: /assets/images/crafts/20210531_184139.jpg
 # The grid on the home page: `tags` are the filters, `photos` the
 # pictures (the first is the big one, up to three more go in the strip).

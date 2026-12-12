@@ -11,7 +11,7 @@ Picked by the owner from the `/lab/v2/` prototype on 12 Dec 2026.
 | What | Where |
 |---|---|
 | All styles (tokens, dark mode, every component) | `assets/css/site.css` (plain CSS, copied as-is: no Sass) |
-| Behaviour (staging, pens, rail, clock, films, galleries, theme) | `assets/js/site.js` |
+| Behaviour (staging, pens, rail, films, galleries, theme) | `assets/js/site.js` |
 | The shell: rail + sheet + footer | `_layouts/default.html`, `_includes/rail.html`, `_includes/footer.html` |
 | Rail items | `nav:` in `_config.yml` (`spy:` = home section that lights it) |
 | Home | `_includes/landing.html` |
@@ -49,7 +49,6 @@ the choice is kept in `localStorage`.
 | Display | Fraunces (SOFT, WONK axes) | the hello, titles, section heads |
 | Data | IBM Plex Mono, sentence case | tags, venues, dates: things that are data, nothing else |
 | Film titles | Anton, uppercase | films only |
-| Signature | Homemade Apple | the name over the bottom photo only |
 
 **No small uppercase labels.** Section heads are real headings in Fraunces
 ("Research", "Projects", "Videography"), crumbs and meta are quiet
@@ -65,8 +64,8 @@ project page. Posts use the same tag style for their own tags.
 
 ## Layout
 
-- **Rail** 232px, fixed, vertically centred: the scissors mark, the pages,
-  "Right now at Stanford" with a live Pacific clock, the theme button. The
+- **Rail** 232px, fixed, vertically centred: the pages and the theme
+  button. The
   lit bit of track follows the section you are in. Below 860px it becomes
   a bar across the top.
 - **Reading column** 44rem. The project tiles break out to 58rem.
@@ -108,7 +107,7 @@ a motif changes. Production never loads the lab.
 Each film is one still under one title treatment. In `pages/Hobbies.md`:
 `frame` picks one of the three stills YouTube keeps from inside the video
 (or `still:` for your own), `|` breaks the title, `c` is its colour, and
-`short` is the title on the home page carousel (the first eight, 16:9, swiped sideways).
+The home page shows the same full-screen list (`_includes/films.html`).
 
 ## The Watson essay
 
@@ -163,7 +162,14 @@ They were made in the paper lab and picked by the owner on 12 Dec 2026
 
 ## Copy still in draft
 
-Written during the prototype, waiting for the owner's own words: the
-scissors drawing in the hello (a stand-in for a hand-drawn one), "making
-*something out of paper*" in the rail, "Say hello" and its line, and the
-404 line.
+Written during the prototype, waiting for the owner's own words: "Say
+hello" and its line, and the 404 line. The hello has no artwork for now
+(drawing tries live in `lab/hello/`).
+
+## The sign-off
+
+"Say hello" sits on the last photo, so the page ends on it. Its scrim is
+a gradient on the words' own box (`.signoff__copy::before`), not on the
+photo, so it grows with the words at any width and the sky stays bright
+above them. Text on it is light (#F7F2E8) with a soft shadow; the button
+flips to light on dark. Keep body text at 4.5:1 against the scrim.

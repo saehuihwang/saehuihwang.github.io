@@ -20,7 +20,6 @@ layout: default
 {%- assign t_len = t_name | size -%}
 {%- assign venue = page.journal | default: page.status -%}
 
-{% include gridlines.html %}
 <header class="grid12 ph ph-head" data-stage-group>
   <p class="crumb" data-stage><a href="{{ '/#research' | relative_url }}">Research</a>{% if venue %} / {{ venue }}{% endif %}</p>
   <h1 data-stage{% if t_len > 26 %} class="is-long"{% endif %}>{{ t_name }}</h1>
@@ -79,4 +78,3 @@ layout: default
 {%- endif -%}
 
 {% include ph-next.html %}
-<button class="gridkey" type="button" aria-pressed="false">Grid <kbd>G</kbd></button>

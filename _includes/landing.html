@@ -3,16 +3,6 @@
   and a sign-off. Each part arrives as you reach it (data-stage).
 {%- endcomment -%}
 <section class="hello col" id="hello" data-stage-group>
-  {%- comment -%} The personal drawing, after Venice's surfers: scissors on a cut line. A stand-in until there's one drawn by hand. {%- endcomment -%}
-  <svg class="pen hello__drawing" viewBox="0 0 210 92" aria-hidden="true" data-stage>
-    <path pathLength="1" d="M4 70 C 30 66, 52 74, 78 69 S 118 62, 132 66"/>
-    <path pathLength="1" d="M4 76 C 30 72, 52 80, 78 75 S 116 69, 130 72"/>
-    <path pathLength="1" class="hot" d="M132 66 C 140 60, 146 48, 140 40 C 135 34, 127 40, 131 47 C 134 52, 141 50, 143 45"/>
-    <path pathLength="1" d="M150 72 C 160 64, 176 52, 204 30"/>
-    <path pathLength="1" d="M150 72 C 162 70, 180 62, 206 46"/>
-    <path pathLength="1" d="M150 72 C 146 80, 138 86, 132 84 C 126 82, 128 74, 136 74 C 142 74, 146 74, 150 72"/>
-    <path pathLength="1" d="M150 72 C 152 81, 150 89, 143 90 C 137 91, 136 84, 141 81 C 145 79, 148 76, 150 72"/>
-  </svg>
   <h1 data-stage>Hi, I’m <em>Saehui</em>.</h1>
   <p data-stage>I’m a PhD candidate at Stanford University, working on designing multimodal media applied to learning, entertainment, and accessibility.</p>
   <div class="hello__meta" data-stage>
@@ -32,35 +22,29 @@
 </section>
 
 {%- assign films = site.pages | where: 'permalink', '/videography/' | first -%}
-<section class="sec col--wide" id="films">
-  <h2 class="sec-title" data-stage><a href="{{ '/videography/' | relative_url }}">Videography <span aria-hidden="true">→</span></a></h2>
-  <div class="reel" data-stage-group>
-    {%- for f in films.films limit: 8 -%}
-    <a href="{{ '/videography/' | relative_url }}#f-{{ f.id }}" data-stage style="--c: {{ f.c }}">
-      <img src="{% if f.still %}{{ f.still | relative_url }}{% else %}https://i.ytimg.com/vi/{{ f.id }}/maxres{{ f.frame | default: 2 }}.jpg{% endif %}" alt="" loading="lazy">
-      <b>{{ f.short | default: f.title | replace: '|', ' ' }}</b>
-    </a>
-    {%- endfor -%}
-  </div>
-  <p class="more" data-stage><a href="{{ '/videography/' | relative_url }}">All {{ films.films.size }} videos →</a></p>
+<section class="home-films" id="films" aria-label="Videography">
+  {% include films.html films=films.films %}
 </section>
 
-<section class="sec col signoff" id="hi" data-stage-group>
-  {% include pen.html slug="high-altitude-balloon" stage=true %}
-  <h2 data-stage>Say hello</h2>
-  <p data-stage>For research, collaborations, or just to talk about making things.</p>
-  <a class="pill" href="mailto:{{ site.author.email }}" data-stage>Email me</a>
-  <div class="contact" data-stage>
-    <div><h3>In person</h3><span>Stanford, California</span></div>
-    <div><h3>Online</h3>
-      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
-      <a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>
-      <a href="https://www.youtube.com/{{ site.author.youtube }}">YouTube</a>
+{%- comment -%}
+  The sign-off sits on the last photo, so the page ends on it. A dark
+  scrim rises behind the words (it is sized by the words, not the
+  photo), which keeps them readable over bright sky at any width.
+{%- endcomment -%}
+<section class="signoff" id="hi">
+  <img class="signoff__photo" src="{{ '/assets/images/watson/web/chile.jpg' | relative_url }}" alt="A wide view over Patagonia, Chile, from the Watson year" loading="lazy">
+  <div class="signoff__copy" data-stage-group>
+    {% include pen.html slug="high-altitude-balloon" stage=true %}
+    <h2 data-stage>Say hello</h2>
+    <p data-stage>For research, collaborations, or just to talk about making things.</p>
+    <a class="pill" href="mailto:{{ site.author.email }}" data-stage>Email me</a>
+    <div class="contact" data-stage>
+      <div><h3>In person</h3><span>Stanford, California</span></div>
+      <div><h3>Online</h3>
+        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+        <a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>
+        <a href="https://www.youtube.com/{{ site.author.youtube }}">YouTube</a>
+      </div>
     </div>
   </div>
 </section>
-
-<figure class="photo">
-  <img src="{{ '/assets/images/watson/web/chile.jpg' | relative_url }}" alt="A wide view over Patagonia, Chile, from the Watson year" loading="lazy">
-  <figcaption class="photo__sig" aria-hidden="true">Saehui</figcaption>
-</figure>
