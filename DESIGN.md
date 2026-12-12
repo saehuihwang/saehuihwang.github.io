@@ -163,12 +163,14 @@ They were made in the paper lab and picked by the owner on 12 Dec 2026
 ## Copy still in draft
 
 Written during the prototype, waiting for the owner's own words: "Say
-hello" and its line, and the 404 line. The hello has no artwork for now
-(drawing tries live in `lab/hello/`).
+hello" and the 404 line. The hello has no artwork or buttons for now,
+only a pen arrow down to the research (drawing tries live in
+`lab/hello/`).
 
 ## The sign-off
 
-"Say hello" sits on the last photo, so the page ends on it. Its scrim is
+"Say hello" and the Email button sit on the last photo, so the page ends
+on them; the other links are in the footer. Its scrim is
 a gradient on the words' own box (`.signoff__copy::before`), not on the
 photo, so it grows with the words at any width and the sky stays bright
 above them. Text on it is light (#F7F2E8) with a soft shadow; the button

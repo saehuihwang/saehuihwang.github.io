@@ -5,10 +5,9 @@
 <section class="hello col" id="hello" data-stage-group>
   <h1 data-stage>Hi, I’m <em>Saehui</em>.</h1>
   <p data-stage>I’m a PhD candidate at Stanford University, working on designing multimodal media applied to learning, entertainment, and accessibility.</p>
-  <div class="hello__meta" data-stage>
-    <a class="pill" href="#research">See the research</a>
-    <a class="pill pill--quiet" href="{{ '/assets/pdf/resume.pdf' | relative_url }}">Résumé</a>
-  </div>
+  <a class="hello__down" href="#research" aria-label="Scroll to the research">
+    <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 3 C 11.6 14, 12.4 24, 12 36"/><path d="M5 29 C 8 31.5, 10.4 34, 12 36.5 C 13.6 34, 16 31.5, 19 29"/></svg>
+  </a>
 </section>
 
 <section class="sec col" id="research">
@@ -36,15 +35,6 @@
   <div class="signoff__copy" data-stage-group>
     {% include pen.html slug="high-altitude-balloon" stage=true %}
     <h2 data-stage>Say hello</h2>
-    <p data-stage>For research, collaborations, or just to talk about making things.</p>
     <a class="pill" href="mailto:{{ site.author.email }}" data-stage>Email me</a>
-    <div class="contact" data-stage>
-      <div><h3>In person</h3><span>Stanford, California</span></div>
-      <div><h3>Online</h3>
-        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
-        <a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>
-        <a href="https://www.youtube.com/{{ site.author.youtube }}">YouTube</a>
-      </div>
-    </div>
   </div>
 </section>

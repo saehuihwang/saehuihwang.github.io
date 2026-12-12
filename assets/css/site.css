@@ -145,14 +145,21 @@ button { font: inherit; color: inherit; }
 /* =========================================================
    Home
    ========================================================= */
-.hello { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 60px 0; }
+.hello { position: relative; min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 60px 0; }
 .hello h1 {
   font: 400 clamp(2.6rem, 5.4vw, 4rem)/1.04 var(--display); letter-spacing: -.02em; margin: 0 0 26px;
   font-variation-settings: "SOFT" 60, "WONK" 1;
 }
 .hello h1 em { font-style: italic; color: var(--blue-deep); }
 .hello p { font-size: 1.375rem; line-height: 1.55; color: var(--ink-soft); max-width: 34em; margin: 0 0 14px; text-wrap: pretty; }
-.hello__meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+/* The way on: a pen arrow at the foot of the hello, nudging once in a while. */
+.hello__down { position: absolute; left: -10px; bottom: 28px; display: grid; place-items: center; width: 44px; height: 56px; color: var(--ink-faint); border-radius: 8px; transition: color .2s; }
+.hello__down:hover { color: var(--ink); }
+.hello__down svg { width: 18px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .hello__down svg { animation: nudge 2.8s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(6px); } }
+}
 
 /* research: a list, one drawing each */
 .works { list-style: none; margin: 0; padding: 0; }
@@ -229,22 +236,16 @@ button { font: inherit; color: inherit; }
 .signoff__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 /* The scrim belongs to the words: it starts well above them and is darkest
    under the small text, so the sky stays bright where nothing sits on it. */
-.signoff__copy { position: relative; width: min(var(--col), 100% - 48px); margin: 0 auto; padding-top: 40px; }
+.signoff__copy { position: relative; width: min(var(--col), 100% - 48px); margin: 0 auto; padding: 40px 0 72px; }
 .signoff__copy::before {
   content: ""; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: -55%; bottom: 0; pointer-events: none;
   background: linear-gradient(to top, rgba(12,17,20,.84) 0%, rgba(12,17,20,.74) 45%, rgba(12,17,20,.4) 72%, rgba(12,17,20,0) 100%);
 }
 .signoff .pen { width: 150px; height: 110px; margin: 0 auto 24px; color: #F7F2E8; }
-.signoff h2 { font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.1 var(--display); margin: 0 0 14px; color: #fff; }
-.signoff p { color: rgba(247,242,232,.88); max-width: 28em; margin: 0 auto 26px; }
-.signoff h2, .signoff p, .contact { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.signoff h2 { font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.1 var(--display); margin: 0 0 24px; color: #fff; }
+.signoff h2 { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
 .signoff .pill { background: #F7F2E8; color: #14181C; }
 .signoff .pill:hover { background: #fff; }
-.contact { display: flex; justify-content: space-between; gap: 24px; padding: 64px 0 40px; font-size: 1rem; text-align: left; }
-.contact h3 { font: 400 1rem/1 var(--serif); color: rgba(247,242,232,.7); margin: 0 0 10px; }
-.contact a, .contact span { display: block; text-decoration: none; line-height: 1.7; color: #F7F2E8; }
-.contact a:hover { text-decoration: underline; }
-.contact div:last-child { text-align: right; }
 .is-home .foot { margin-top: 28px; }
 
 /* =========================================================
@@ -606,7 +607,6 @@ body.on-dark .theme { color: rgba(255,255,255,.82); }
   .work .pen { width: 84px; height: 63px; }
   .work h3 { font-size: 1.375rem; }
   .path li, .post { grid-template-columns: 1fr; gap: 4px; }
-  .contact { flex-direction: column; } .contact div:last-child { text-align: left; }
   .grid12, .foot-wrap { width: calc(100% - 40px); }
   .grid12 { column-gap: 0; }
   .grid12 > *, .ph-intro .body > * { grid-column: 1 / -1 !important; }
