@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 8.2
 category: Misc Projects
 name: Portable Electrocardiogram
 tools: [ESP32]

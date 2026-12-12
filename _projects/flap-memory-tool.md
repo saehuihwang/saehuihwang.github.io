@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 6.2
 category: Misc Projects
 name: Augmented Reality based Memory Tool
 tools: [Unity]

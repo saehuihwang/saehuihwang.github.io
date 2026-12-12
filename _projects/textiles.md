@@ -1,5 +1,5 @@
 ---
-order: 8.6
+order: 10.5
 category: Misc Projects
 name: Textiles
 image: /assets/images/crafts/!DRESS3.jpg
