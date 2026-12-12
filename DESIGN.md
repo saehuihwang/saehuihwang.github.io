@@ -179,9 +179,7 @@ Don't add solid rules; tables keep theirs because they're data.
 
 ## The sign-off
 
-"Say hello", the Email button and the links (`_includes/elsewhere.html`,
-shared with the footer) sit on the last photo, so the page ends on them. Its scrim is
-a gradient on the words' own box (`.signoff__copy::before`), not on the
-photo, so it grows with the words at any width and the sky stays bright
-above them. Text on it is light (#F7F2E8) with a soft shadow; the button
-flips to light on dark. Keep body text at 4.5:1 against the scrim.
+Home has no footer, so the sign-off ends the page: the balloon, "Say
+hello", the Email button and the links (`_includes/elsewhere.html`,
+shared with the footer elsewhere). Ink on the sheet like everything
+above it, no photo; the links wear the stitched underline.

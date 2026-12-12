@@ -26,12 +26,11 @@
 </section>
 
 {%- comment -%}
-  The sign-off sits on the last photo, so the page ends on it. A dark
-  scrim rises behind the words (it is sized by the words, not the
-  photo), which keeps them readable over bright sky at any width.
+  Home has no footer (`footer: false`), so the sign-off is the end of
+  the page: the balloon draws itself as you reach it, then the email
+  and the links. Ink on the sheet, like everything above it.
 {%- endcomment -%}
 <section class="signoff" id="hi">
-  <img class="signoff__photo" src="{{ '/assets/images/watson/web/chile.jpg' | relative_url }}" alt="A wide view over Patagonia, Chile, from the Watson year" loading="lazy">
   <div class="signoff__copy" data-stage-group>
     {% include pen.html slug="high-altitude-balloon" stage=true %}
     <h2 data-stage>Say hello</h2>
