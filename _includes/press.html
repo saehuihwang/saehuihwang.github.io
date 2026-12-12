@@ -1,0 +1,10 @@
+{%- comment -%}
+  Production reads the configs saved out of /lab/press/ verbatim.
+  No config here: if a number needs changing, change it in the lab
+  and save again, so the saved file and the page never disagree.
+{%- endcomment -%}
+{%- if site.data.press -%}
+<script>window.PRESS = {{ site.data.press | jsonify }};</script>
+<script src="{{ '/assets/js/press-core.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/press-mount.js' | relative_url }}" defer></script>
+{%- endif -%}

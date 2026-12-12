@@ -1,8 +1,12 @@
 ---
-layout: page
+layout: default
 title: Tags
 permalink: /blog/tags
-page_title: true
 ---
-
-{% include blog/tags.html %}
+<header class="pg-head col" data-stage-group>
+  <p class="label" data-stage><a href="{{ '/stories/' | relative_url }}">Stories</a></p>
+  <h1 data-stage>Tags</h1>
+</header>
+<div class="pg-body col prose">
+  {% include blog/tags.html %}
+</div>

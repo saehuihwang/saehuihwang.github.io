@@ -1,0 +1,121 @@
+---
+layout: null
+title: "Image treatments"
+permalink: /lab/layouts/covers/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+{% include head.html %}
+<style>
+body{background:var(--cream);margin:0}
+.w{max-width:90rem;margin:0 auto;padding:2.4rem 56px 3rem}
+.row{margin-bottom:2.6rem}
+.rh{display:flex;align-items:baseline;gap:1.2rem;border-top:1px solid var(--fg);padding-top:.7rem;margin-bottom:1rem}
+.rh b{font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--fg)}
+.rh span{font:400 var(--step--1) var(--font-body);color:var(--fg-mute)}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem}
+.cell .m{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.cell .m img{width:100%;height:100%;object-fit:cover;display:block}
+.cell .m svg{display:block;width:100%;height:100%}
+.cell h3{font:400 var(--step-0)/1.2 var(--font-display);margin:.55rem 0 0;color:var(--fg)}
+.cut .m{background:var(--cream-3)}
+.cut .a{fill:var(--blue)}.cut .b{fill:var(--orange)}.cut .w{fill:#FFFDF8}
+.cut .l{fill:none;stroke:var(--blue-deep);stroke-width:3;stroke-linecap:round}
+.pen .m{background:var(--cream)}
+.pen .a,.pen .w,.pen .l{fill:none;stroke:var(--blue-deep);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.pen .b{fill:var(--orange);opacity:.9;transform:translate(5px,4px)}
+.cov .m{display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;box-sizing:border-box;box-shadow:none}
+.cov .k{font:500 11px var(--font-ui);letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between}
+.cov .t{font:600 30px/.95 var(--font-display);letter-spacing:-.02em}
+.c1{background:var(--blue)!important;color:#FFFCF5}.c2{background:var(--orange)!important;color:var(--ink)}
+.c3{background:var(--ink)!important;color:#FFFCF5}.c4{background:var(--cream-3)!important;color:var(--ink)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.big .m{aspect-ratio:4/3}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="torn" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feOffset in="d" dx="1.6" dy="2.2" result="o"/>
+    <feColorMatrix in="o" type="matrix" values="0 0 0 0 .09  0 0 0 0 .13  0 0 0 0 .2  0 0 0 .3 0" result="s"/>
+    <feMerge><feMergeNode in="s"/><feMergeNode in="d"/></feMerge>
+  </filter>
+  <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence id="wobN" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="w">
+  <div class="row"><div class="rh"><b>Now</b><span>Riso separations of whatever image each project had: photos, slides, diagrams, screenshots</span></div><div class="cells" id="r0"></div></div>
+  <div class="row cut"><div class="rh"><b>1 · Paper cutout</b><span>Flat cut shapes in the two inks plus white stock, torn edges, a thin real shadow</span></div><div class="cells" id="r1"></div></div>
+  <div class="row pen"><div class="rh"><b>2 · Pen line + one riso spot</b><span>Single-weight blue ink drawing, with the orange printed slightly off register</span></div><div class="cells" id="r2"></div></div>
+  <div class="row cov"><div class="rh"><b>3 · Printed cover</b><span>No picture at all: a colour field, the short name, the venue — like a zine or pamphlet series</span></div><div class="cells" id="r3"></div></div>
+  <div class="row"><div class="rh"><b>Up close</b><span>Silly Bots at card size in each style</span></div><div class="big" id="r4"></div></div>
+</div>
+
+<script>
+const P=[
+ {n:'CapSmith',s:'CapSmith',v:"C&C '26",img:'/assets/images/papers/capsmith-thumb.jpg',m:`
+  <rect class="a" x="40" y="34" width="220" height="146" rx="10"/>
+  <rect class="w" x="54" y="46" width="192" height="106"/>
+  <path class="a" d="M54 152 L108 100 L146 130 L184 92 L246 152 Z"/>
+  <circle class="b" cx="214" cy="76" r="12"/>
+  <g transform="rotate(-6 120 72)"><rect class="b" x="70" y="58" width="104" height="28"/>
+   <rect class="w" x="80" y="68" width="16" height="8"/><rect class="w" x="100" y="68" width="22" height="8"/><rect class="w" x="126" y="68" width="12" height="8"/><rect class="w" x="142" y="68" width="22" height="8"/></g>
+  <rect class="w" x="54" y="164" width="192" height="5"/><rect class="b" x="54" y="164" width="84" height="5"/>`},
+ {n:'Tactile statistics',s:'Tactile stats',v:"CHI '25",img:'/assets/images/papers/codesign-thumb.png',m:`
+  <rect class="w" x="38" y="36" width="224" height="156" rx="6"/>
+  <path class="l" d="M64 160 H238 M64 160 V56"/>
+  <rect class="a" x="80" y="112" width="26" height="48"/><rect class="a" x="120" y="82" width="26" height="78"/>
+  <rect class="a" x="160" y="98" width="26" height="62"/><rect class="b" x="200" y="64" width="26" height="96"/>
+  <g class="a"><circle cx="88" cy="174" r="2.8"/><circle cx="96" cy="174" r="2.8"/><circle cx="88" cy="181" r="2.8"/>
+  <circle cx="128" cy="174" r="2.8"/><circle cx="136" cy="181" r="2.8"/><circle cx="168" cy="174" r="2.8"/><circle cx="176" cy="174" r="2.8"/><circle cx="176" cy="181" r="2.8"/>
+  <circle cx="208" cy="174" r="2.8"/><circle cx="216" cy="181" r="2.8"/><circle cx="208" cy="181" r="2.8"/></g>`},
+ {n:'Vibrotactile model',s:'Vibro&shy;tactile',v:"CHI EA '25",img:'/assets/images/papers/vibrotactile-thumb.png',m:`
+  <rect class="a" x="74" y="26" width="152" height="176" rx="14"/>
+  <rect class="w" x="88" y="42" width="124" height="144" rx="4"/>
+  <path class="a" d="M104 168 L196 168 L196 80 Z"/>
+  <path class="l" d="M162 106 a24 24 0 0 1 46 0 M152 98 a36 36 0 0 1 66 0"/>
+  <path class="b" d="M176 124 q0 -12 9 -12 q9 0 9 12 v90 h-18 z"/>`},
+ {n:'Inflatable robot skin',s:'Inflatable skin',v:'Adv. Intell. Syst.',img:'/assets/images/SNUPPY.jpg',m:`
+  <ellipse class="b" cx="146" cy="100" rx="80" ry="42"/>
+  <rect class="a" x="92" y="86" width="108" height="26" rx="6"/>
+  <path class="a" d="M100 126 l-14 48 h12 l14 -42 z M128 132 l-6 44 h12 l6 -42z M168 132 l6 44 h12 l-6 -44z M196 126 l14 48 h-12 l-14 -42z"/>
+  <rect class="a" x="214" y="76" width="32" height="24" rx="5"/><circle class="w" cx="236" cy="87" r="4.5"/>
+  <path class="l" d="M28 196 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>`},
+ {n:'Silly Bots',s:'Silly Bots',v:'Project',img:'/assets/images/sillybots/slide-04.jpg',m:`
+  <rect class="a" x="36" y="178" width="76" height="16" rx="3"/>
+  <path class="a" d="M64 180 L82 108 L97 112 L79 184 Z"/>
+  <path class="a" d="M84 104 L150 82 L155 97 L90 119 Z"/>
+  <circle class="w" cx="89" cy="110" r="6"/><circle class="w" cx="152" cy="89" r="6"/>
+  <rect class="b" x="152" y="86" width="10" height="36" transform="rotate(-22 157 104)"/>
+  <circle class="w" cx="222" cy="108" r="46"/>
+  <circle class="a" cx="205" cy="96" r="4.5"/><circle class="a" cx="238" cy="96" r="4.5"/>
+  <circle class="b" cx="221" cy="114" r="11"/>
+  <path class="l" d="M200 132 q21 17 43 0"/>`},
+ {n:'My Watson year',s:'Watson year',v:'2023–24',img:'/assets/images/watson/ship.JPG',m:`
+  <circle class="b" cx="232" cy="58" r="20"/>
+  <path class="w" d="M146 38 L146 152 L92 152 Z"/><path class="w" d="M156 50 L156 152 L208 152 Z"/><path class="w" d="M118 72 L118 152 L80 152Z"/>
+  <path class="l" d="M146 30 V160 M156 42 V160 M118 66 V160"/>
+  <path class="a" d="M62 156 H238 L216 184 H86 Z"/>
+  <path class="l" d="M28 198 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>`}
+];
+const svg=(m,f)=>`<svg viewBox="0 0 300 225" aria-hidden="true"><g filter="url(#${f})">${m}</g></svg>`;
+const cell=(p,inner,cls='')=>`<div class="cell"><div class="m ${cls}">${inner}</div><h3>${p.n}</h3></div>`;
+const cols=['c1','c2','c3','c4','c1','c2'];
+r0.innerHTML=P.map(p=>cell(p,`<img src="${p.img}" alt="" data-press-plate>`)).join('');
+r1.innerHTML=P.map(p=>cell(p,svg(p.m,'torn'))).join('');
+r2.innerHTML=P.map(p=>cell(p,svg(p.m,'wob'))).join('');
+r3.innerHTML=P.map((p,i)=>cell(p,`<div class="k"><span>${p.v}</span><span>${String(i+1).padStart(2,'0')}</span></div><div class="t">${p.s}</div>`,cols[i])).join('');
+const sb=P[4];
+r4.innerHTML=`<div class="cell cut"><div class="m">${svg(sb.m,'torn')}</div><h3>Paper cutout</h3></div>
+<div class="cell pen"><div class="m">${svg(sb.m,'wob')}</div><h3>Pen line + riso spot</h3></div>
+<div class="cell cov"><div class="m c2"><div class="k"><span>Project</span><span>07</span></div><div class="t" style="font-size:64px">Silly Bots</div></div><h3>Printed cover</h3></div>`;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let s=0;setInterval(()=>{s=(s+1)%3;document.getElementById('wobN').setAttribute('seed',2+s)},160)}
+</script>
+{% include press.html %}
+</body>
+</html>

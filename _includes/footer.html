@@ -1,6 +1,12 @@
-<footer class="site-footer on-orange">
-  <div class="shell">
-    <div class="squiggle site-footer__squiggle" aria-hidden="true"></div>
-    {% include social.html %}
-  </div>
-</footer>
+{%- comment -%} The quiet footer on inner pages. The home page ends with its own sign-off instead. {%- endcomment -%}
+<div class="{% if page.collection == 'projects' %}foot-wrap{% else %}col{% endif %}">
+  <footer class="foot">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</span>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:{{ site.author.email }}">Email</a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+      <a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>
+      <a href="https://www.youtube.com/{{ site.author.youtube }}">YouTube</a>
+    </nav>
+  </footer>
+</div>

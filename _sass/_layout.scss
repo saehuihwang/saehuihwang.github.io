@@ -18,24 +18,36 @@ main { flex: 1 0 auto; }
 .slab { padding-block: clamp(3rem, 8vw, 7rem); position: relative; }
 .slab--tight { padding-block: clamp(2rem, 4vw, 3.5rem); }
 
-/* Centred section head: rule, label, rule */
+/* Section head: a hairline, then the title, with a count on the right.
+   The same rule-then-title rhythm a prose h2 uses, so an index page
+   and an article divide themselves the same way. */
 .section-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
+  justify-content: space-between;
   gap: var(--sp-4);
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  border-top: var(--border) solid var(--rule);
+  padding-top: var(--sp-4);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 .section-head__title {
-  font-size: var(--step-3);
-  letter-spacing: -.03em;
+  font-size: var(--step-2);
+  letter-spacing: -.02em;
+  line-height: 1.05;
+}
+.section-head__count {
   flex: none;
-  line-height: 1;
+  font-family: var(--font-ui);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
 }
-.section-head__rule {
-  flex: 1 1 4rem;
-  height: 1px;
-  background: var(--rule);
-}
+.section-head__rule { display: none; }
+/* Directly under a page head, whose own hairline already divides */
+.page-head + .project-section > .section-head:first-child,
+.page-head + section > .section-head:first-child { border-top: 0; padding-top: 0; }
 
 /* Reading layout: contents rail left of the text column */
 .reading {
@@ -60,33 +72,35 @@ main { flex: 1 0 auto; }
 .grid {
   display: grid;
   gap: clamp(1.25rem, 2.5vw, 2rem);
-  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  /* 18rem: three across on a desktop shell, so five papers sit 3+2 and
+     nine projects 3+3+3 instead of leaving a card alone on its row */
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
 }
 .grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); }
 
 /* The nav links straight at #research, so clear the sticky header */
 .project-section { scroll-margin-top: 6rem; }
-.project-section + .project-section { margin-top: clamp(3rem, 6vw, 5rem); }
+.project-section + .project-section { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 
-/* A tinted bed so stamp perforations read against the page */
-.grid--stamps {
-  background: var(--cream-3);
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  border-radius: var(--radius-2);
-}
 
-/* The reference floats its stamps on a sky; this is the same idea */
-.slab--sky {
-  background-color: var(--blue-soft);
-  background-image:
-    linear-gradient(180deg, rgba(255,252,245,0) 55%, rgba(255,252,245,.92) 100%),
-    var(--img-sky);
-  background-size: cover, cover;
-  background-position: center top, center top;
-  background-repeat: no-repeat, no-repeat;
+/* ---- A second sheet ----
+   The work sits on its own sheet laid over the page: warmer paper,
+   its own two edges. The only variation across it is a luminance
+   ramp, because that is what a sheet does under a light — a texture
+   here would be the printing pretending to be the paper. */
+.slab--sheet {
+  background-color: var(--cream-2);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, .20) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(0, 0, 0, .028) 100%);
+  border-block: var(--border) solid var(--rule);
 }
-[data-theme="dark"] .slab--sky {
-  background-image:
-    linear-gradient(180deg, rgba(18,22,31,.55) 0%, rgba(18,22,31,.92) 100%),
-    var(--img-sky);
+[data-theme="dark"] .slab--sheet {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, .04) 0%,
+    rgba(255, 255, 255, 0) 44%,
+    rgba(0, 0, 0, .18) 100%);
 }

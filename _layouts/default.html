@@ -1,21 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 {% include head.html %}
-<body class="{% if page.url == '/' %}is-home{% endif %}">
-
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  {% include navbar.html %}
-
-  <main id="main" tabindex="-1">
+<body class="{{ page.body_class }}{% if page.url == '/' %} is-home{% endif %}">
+  <a class="skip" href="#main">Skip to content</a>
+  {% include rail.html %}
+  <main class="sheet" id="main">
     {{ content }}
+    {%- unless page.footer == false -%}{% include footer.html %}{%- endunless -%}
   </main>
-
-  {% include footer.html %}
-
-  <!-- Film grain: one fixed overlay across the whole viewport -->
-  <div class="grain" aria-hidden="true"></div>
-
   {% include analytics.html %}
   {% include scripts.html %}
 </body>

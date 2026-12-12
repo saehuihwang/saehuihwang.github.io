@@ -4,6 +4,7 @@ category: Research
 layout: publication
 pdf: /assets/pdf/papers/inflatable-skin-ais23.pdf
 image: /assets/images/SNUPPY.jpg
+thumbnail: /assets/images/paper/legged-robots-cutaneous-inflation.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 year: 2023
 doi: "10.1002/aisy.202300172"
 title: >

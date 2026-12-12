@@ -1,18 +1,28 @@
-# Content for the /watson page. Add, remove or reorder a stop by editing
-# this file — the page template loops over `stops` and alternates the
-# layout automatically. No HTML required.
+# The Watson year, as a photo essay (after chicago-current.ryancalacsan.dev).
+# Add, remove or reorder a stop by editing this file; no HTML required.
 #
-# `map` is a static map image committed under assets/images/watson/maps/.
-# To add one, export a 600x600 PNG from
-# https://docs.mapbox.com/playground/static/ and drop it in that folder.
-# Deliberately not fetched from the Mapbox API at page load: that would
-# put an access token in the published HTML.
+# Each stop is a chapter:
+#   color   its background; the page crossfades between chapters
+#   tone    light or dark: which text colour sits on it
+#   layout  pair  — one photo set wide; a second sits beside it, lower
+#           strip — the chapter pins and its photos scroll sideways
+#                   (good once a stop has three or more photos)
+#   photos  as many as you like: src, alt, and an optional caption.
+#           Big originals go in assets/images/watson/, web copies
+#           (about 1600px wide, JPEG) in assets/images/watson/web/.
+#   quote   optional: one line set large between the photos and the text
+#   paragraphs  the writing. The first one opens the chapter.
+
+cover:
+  photo: /assets/images/watson/web/ship.jpg
+  alt: The tall ship under full sail at sunset
 
 fellowship:
   label: Thomas J. Watson Fellow 2022
   quote: >
-    "The Watson Fellowship is a rare window after college and pre-career to
-    engage your deepest interest on a global scale. " Watson Foundation
+    The Watson Fellowship is a rare window after college and pre-career to
+    engage your deepest interest on a global scale.
+  quote_source: Watson Foundation
 
 project:
   kicker: Project
@@ -20,7 +30,7 @@ project:
   countries: Bermuda, France, Kenya, Germany, Switzerland, Brazil, Uruguay, Chile, Ecuador
 
 intro:
-  photo: /assets/images/watson/profile.png
+  photo: /assets/images/watson/web/profile.jpg
   alt: Saehui sitting on a doorstep with a backpack before the trip
   paragraphs:
     - >
@@ -39,9 +49,12 @@ intro:
 
 stops:
   - place: Bermuda
-    map: /assets/images/watson/maps/bermuda.png
-    photo: /assets/images/watson/bermuda.jpeg
-    alt: Saehui teaching a robotics class in Bermuda
+    color: "#D7E8E2"
+    tone: light
+    layout: pair
+    photos:
+      - src: /assets/images/watson/web/bermuda.jpg
+        alt: Saehui teaching a robotics class in Bermuda
     paragraphs:
       - >
         In Bermuda, where there’s just a single two-way highway across the
@@ -56,9 +69,12 @@ stops:
         helped teach the courses.
 
   - place: Kenya
-    map: /assets/images/watson/maps/kenya.png
-    photo: /assets/images/watson/kenya.png
-    alt: Saehui with the EduTab team in Kitale, Kenya
+    color: "#EFDCC4"
+    tone: light
+    layout: pair
+    photos:
+      - src: /assets/images/watson/web/kenya.jpg
+        alt: Saehui with the EduTab team in Kitale, Kenya
     paragraphs:
       - >
         My time in Kenya starts with the realization that every facet of my
@@ -82,9 +98,10 @@ stops:
         warmest people I have ever met.
 
   - place: Brazil
-    map: /assets/images/watson/maps/brazil.png
-    photo: /assets/images/watson/ship.JPG
-    alt: The tall ship Saehui sailed on, under full sail
+    color: "#12324A"
+    tone: dark
+    layout: pair
+    photos: []   # add photos from Brazil and the ship here
     paragraphs:
       - >
         In Brazil, I hop on a 200-year-old tall ship that is making a global
@@ -97,21 +114,29 @@ stops:
         conservation-focused narratives.
 
   - place: Chile
-    map: /assets/images/watson/maps/chile.png
-    photo: /assets/images/watson/chile.jpg
-    alt: Filming in Patagonia, Chile
+    color: "#2D4636"
+    tone: dark
+    layout: strip
+    photos:
+      - src: /assets/images/watson/web/chile.jpg
+        alt: Filming in Patagonia, Chile
+      - src: /assets/images/watson/web/chile2.jpg
+        alt: Saehui and a teammate in Patagonia
     paragraphs:
       - >
         In Chile, I take on the director's seat and directed a documentary about
         the conservation of huemul. The people I work with in Patagonia are
         heroic people, ones who have shown me how much passion, dedication and
         love it takes to make a meaningful difference they've made in the realm
-        of cosnervation.
+        of conservation.
 
   - place: Ecuador
-    map: /assets/images/watson/maps/ecuador.png
-    photo: /assets/images/watson/ecuador.png
-    alt: Saehui in Riobamba, Ecuador
+    color: "#E6DFD0"
+    tone: light
+    layout: pair
+    photos:
+      - src: /assets/images/watson/web/ecuador.jpg
+        alt: Saehui in Riobamba, Ecuador
     paragraphs:
       - >
         When I landed in Ecuador, I learned that the boat I had arranged to live
@@ -129,11 +154,15 @@ stops:
         Matteo and Ragnar the crazy two-year-old for $3 haircuts, and laughing
         uncontrollably with Lisa at the stray dog that followed our car for
         miles. I learned to love without a common language.
+    quote: I learned to love without a common language.
 
   - place: France
-    map: /assets/images/watson/maps/france.png
-    photo: /assets/images/watson/france.JPG
-    alt: Saehui at the Cannes Film Festival
+    color: "#19191D"
+    tone: dark
+    layout: pair
+    photos:
+      - src: /assets/images/watson/web/france.jpg
+        alt: Saehui at the Cannes Film Festival
     paragraphs:
       - >
         In France, I had the opportunity to attend the Cannes Film Festival
@@ -143,12 +172,13 @@ stops:
         that I want to be more serious about being a good storyteller in science.
 
 outro:
-  photo: /assets/images/watson/profile.png
+  color: "#E3B78F"
+  photo: /assets/images/watson/web/profile.jpg
   alt: Saehui sitting on a doorstep with a backpack
   paragraphs:
     - >
       All my life, I had been on a full speed direct flight to a blurry
-      destination. My Watson Year was a rountrtip ticket with lots of stops so
+      destination. My Watson Year was a roundtrip ticket with lots of stops so
       that I could take a look at the map for once during my long layovers.
     - >
       And in doing so, I feel a step closer to knowing who I am, and that's how

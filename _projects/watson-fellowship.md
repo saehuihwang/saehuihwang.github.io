@@ -1,15 +1,22 @@
 ---
 order: 9
 category: Misc Projects
+layout: watson
+body_class: essay-page
 name: My Watson Year
-external_url: /watson/
 image: /assets/images/watson/ship.JPG
+thumbnail: /assets/images/paper/watson-fellowship.jpg   # made in /lab/paper/ — the series image
 description: >
-  Thomas J. Watson Fellow 2022 — Communicating Science from Classrooms to
-  Theaters, across Bermuda, France, Kenya, Germany, Switzerland, Brazil,
-  Uruguay, Chile and Ecuador.
+  Communicating science from classrooms to theaters, across Bermuda,
+  France, Kenya, Germany, Switzerland, Brazil, Uruguay, Chile and Ecuador.
+# The grid on the home page: `tags` are the filters, `photos` the
+# pictures (the first is the big one, up to three more go in the strip).
+tags: [Watson]
+year: 2022
+photos:
+  - "/assets/images/watson/ship.JPG"
+  - "/assets/images/watson/bermuda.jpeg"
+  - "/assets/images/watson/kenya.png"
+  - "/assets/images/watson/chile.jpg"
 ---
-
-# My Watson Year
-
-This project lives on its own page: [My Watson Year]({{ '/watson/' | relative_url }}).
+{%- comment -%} Everything on this page comes from _data/watson.yml. {%- endcomment -%}

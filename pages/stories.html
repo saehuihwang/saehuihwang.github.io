@@ -1,15 +1,14 @@
 ---
-layout: wide
+layout: default
 title: Stories
 permalink: /stories/
 weight: 1
 ---
-
-<div class="prose" style="max-width: 60ch">
-  <h2>Writing</h2>
-  I've always been attracted to stories. Here's a compilation of writing
-  everything from science, travels, or just random thoughts
+<header class="pg-head col" data-stage-group>
+  <h1 data-stage>Stories</h1>
+  <p class="dek" data-stage>I've always been attracted to stories. Here's a compilation of writing everything from science, travels, or just random thoughts.</p>
+</header>
+<div class="pg-body col">
+  {% include blog/search.html %}
+  {% include blog/index.html %}
 </div>
-<hr />
-
-{% include blog/search.html %} {% include blog/index.html %}

@@ -1,97 +1,166 @@
-# Design system — editorial
+# Design system: a sheet of paper on a table
 
-Cream ground, royal blue doing nearly all the talking, orange reserved for the
-one thing you want clicked. High-contrast serif at display size; everything
-else small and quiet. Work is presented as **postage stamps** with
-perforated edges and blue duotone imagery.
+One sheet of paper on a warm table. A fixed rail on the left (after
+Venice.inc), one calm reading column at a generous size, pen drawings for
+personality, films under one poster title (after NEON), and project pages
+on a visible 12-column grid. Things arrive in order as you reach them.
+Picked by the owner from the `/lab/v2/` prototype on 12 Dec 2026.
 
 ## Where things live
 
 | What | Where |
 |---|---|
-| Colour, type scale, spacing, edges | `_sass/_tokens.scss` |
-| Stamp cards + duotone | `_sass/_cards.scss` |
-| Halftone, grain, patterns | `_sass/_texture.scss` |
-| Hand-drawn SVGs | `assets/patterns/` |
-| Partial load order | `_sass/main.scss` |
-| Behaviour | `assets/js/site.js` |
+| All styles (tokens, dark mode, every component) | `assets/css/site.css` (plain CSS, copied as-is: no Sass) |
+| Behaviour (staging, pens, rail, clock, films, galleries, theme) | `assets/js/site.js` |
+| The shell: rail + sheet + footer | `_layouts/default.html`, `_includes/rail.html`, `_includes/footer.html` |
+| Rail items | `nav:` in `_config.yml` (`spy:` = home section that lights it) |
+| Home | `_includes/landing.html` |
+| Research list / project tiles | `_includes/work/research.html`, `_includes/work/tiles.html` |
+| Project pages | `_layouts/page.html` + `_includes/split.html` |
+| Paper pages | `_layouts/publication.html` |
+| The Watson year | `_layouts/watson.html`, words in `_data/watson.yml` |
+| Films | `_layouts/films.html`, list in `pages/Hobbies.md` front matter |
+| Pen drawings | `_data/pens.json` via `_includes/pen.html` |
+
+The old `_sass/` partials and `assets/css/style.scss` still exist but no
+page links them any more (only the older lab pages do).
 
 ## Colour
 
-| Token | Value | Use |
-|---|---|---|
-| `--cream` | `#FFFCF5` | Page ground |
-| `--paper` | `#FFFFFF` | Stamp paper — must differ from the ground or perforations vanish |
-| `--cream-3` | `#EFE7D3` | The tinted bed stamps sit on |
-| `--blue` | `#3465AE` | Primary. 5.7:1 on cream, so it carries body copy |
-| `--blue-mute` | `#5B7195` | Muted text, 4.8:1 |
-| `--orange` | `#E96629` | Actions only |
-| `--ink` | `#16233A` | Text sitting *on* orange (4.8:1) |
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--outer` | `#ECE5D6` | `#0C1118` | The table the sheet sits on |
+| `--sheet` | `#FFFCF5` | `#141A24` | The page |
+| `--ink` | `#16233A` | `#EDE6D6` | Text, primary pill |
+| `--ink-soft` | `#4A5870` | `#B8BFCB` | Secondary text |
+| `--ink-faint` | `#737D8F` | `#8D95A4` | Labels, meta (passes 4.5:1) |
+| `--rule` | `#E6DECD` | `#273040` | Hairlines |
+| `--blue-deep` | `#24477C` | `#A9C1EA` | Pen drawings, the name in the hello, links in prose |
+| `--orange` | `#E96629` | `#F07A44` | One stroke per drawing, venue labels (`--orange-text` when it is text) |
 
-Orange only reaches 3.2:1 on cream, so it never carries body text — it fills
-buttons, and anything on top of it uses `--ink`. Read `var(--fg)` and
-`var(--accent)` in components rather than naming a colour, so panels can
-retint themselves (`.on-blue`, `.on-cream-2`).
-
-## Stamps
-
-Perforated edges are four repeating `radial-gradient` masks intersected with
-`mask-composite`. Two consequences worth knowing:
-
-1. **A mask cuts the border too**, so stamps get depth from
-   `filter: drop-shadow()`, not `box-shadow`.
-2. **The notches show the page through the card.** A stamp on a background the
-   same colour as itself looks like a plain rectangle. That is why stamp grids
-   sit on `.grid--stamps` (a `--cream-3` bed) and the home carousel sits on
-   `.slab--sky`. If you add stamps somewhere new, give them a darker bed.
-
-Browsers without `mask-composite` union the layers instead, which resolves to
-a plain rectangle — so it degrades to a clean edge rather than breaking.
-
-## Duotone
-
-Blue behind, greyscale photo screened over the top: blacks become the blue,
-whites stay paper.
-
-```css
-.card__media      { background: var(--blue); }
-.card__media img  { filter: grayscale(1) contrast(1.45) brightness(.72);
-                    mix-blend-mode: screen; }
-```
-
-Hovering a card restores the real photograph. The `contrast`/`brightness`
-values matter — without them bright photos wash out to almost nothing.
-
-Projects with no image get a white halftone dot plate instead.
+Dark mode follows the system until the rail's sun/moon button is pressed;
+the choice is kept in `localStorage`.
 
 ## Type
 
-- **Instrument Serif** — display. One weight, high contrast, set large and tight.
-- **Newsreader** — body copy.
-- **Instrument Sans** — every label, tag, nav item and button, uppercase and letterspaced.
+| Role | Face | Where |
+|---|---|---|
+| Body | Newsreader, 19px | everything you read |
+| Display | Fraunces (SOFT, WONK axes) | the hello, titles, section heads |
+| Data | IBM Plex Mono, sentence case | tags, venues, dates: things that are data, nothing else |
+| Film titles | Anton, uppercase | films only |
+| Signature | Homemade Apple | the name over the workbench photo only |
 
-Sizes are fluid: `var(--step--2)` … `var(--step-6)`, never fixed px.
+**No small uppercase labels.** Section heads are real headings in Fraunces
+("Research", "Projects", "Films", "Background"), crumbs and meta are quiet
+serif. Uppercase is kept for the film titles and their chips only (the
+NEON reference). Tracked uppercase mono everywhere read as AI-generated
+(owner, 12 Dec 2026).
 
-`.bracket` wraps a label in `[ ]`, the reference's nav idiom.
-`.arrow-out` adds the ↗ on external links.
+**Tags, not kickers.** Projects carry one of five tags (`tags:` in front
+matter): AR, Hardware, Craft, Visual Design, Watson. They are the filters
+above the project grid and show as tags (`.tags`) under each entry, never
+as a line above a title. "Made with" (`tools:`) is a separate line on the
+project page. Posts use the same tag style for their own tags.
 
 ## Layout
 
-Centred: a sticky top bar, then a `--shell` column. Sections are
-`.section` / `.slab`, and `.slab--sky` is the gradient band the home
-carousel floats on.
+- **Rail** 232px, fixed, vertically centred: the scissors mark, the pages,
+  "Right now at Stanford" with a live Pacific clock, the theme button. The
+  lit bit of track follows the section you are in. Below 860px it becomes
+  a bar across the top.
+- **Reading column** 44rem. The project tiles break out to 58rem.
+- **Project grid** 12 columns, 28px gutter, up to 76rem, drawn as faint
+  hairlines (press **G** or the Grid button to show it in orange). Each
+  top-level markdown heading becomes a section: heading sticky in columns
+  1–5, text in 7–12. Text before the first heading sits in 7–12; pictures,
+  galleries and videos there span all 12.
+- **Projects, after jieruifang.com/explorations:** filter chips, then a
+  three-column masonry (CSS columns). Each entry: a hairline, the name,
+  the year (only when known), one line, then its real photos: `photos:` in
+  front matter, the first big, up to three more in a strip. Research stays
+  a list with a pen drawing per paper.
+- **The Watson year is one of the projects** (`/projects/watson-fellowship.html`);
+  `/watson/` redirects there.
 
-Project pages can set `wide: true` in front matter to drop the reading column
-and contents rail — used by Silly Bots, which is a headline plus a deck.
+## Motion
+
+- `data-stage` on an element: it blurs, fades and rises in when reached.
+  `data-stage-group` on a parent staggers its children 70ms apart.
+- Pen drawings draw their strokes in (`pathLength=1` + dashoffset).
+- Film titles clip up line by line, then the underline rules draw.
+- Everything is off under `prefers-reduced-motion`; without JS nothing is
+  hidden.
+- `#capture` on any URL makes everything arrive at once at a fixed height,
+  for full-page screenshots.
+
+## Pen drawings
+
+The papercut objects drawn as one ink line. `node lab/v2/export-pens.js`
+bakes them from `lab/paper/motifs.js` into `_data/pens.json`; rerun it when
+a motif changes. Production never loads the lab.
+
+## Films
+
+Each film is one still under one title treatment. In `pages/Hobbies.md`:
+`frame` picks one of the three stills YouTube keeps from inside the video
+(or `still:` for your own), `|` breaks the title, `c` is its colour, and
+`short` is the title on the home page strip (the first three films).
+
+## The Watson essay
+
+A photo essay after Chicago Current: one full-bleed cover, then one chapter
+per country. Each chapter has its own background colour, and the page fades
+between them as you scroll. Everything lives in `_data/watson.yml`:
+
+- `cover.photo`, the `fellowship` quote, then `intro` / `outro` (paragraphs and a photo; `outro` also takes a `color`).
+- Each stop has `place`, `color` (the chapter background), `tone`
+  (`light` or `dark`: which ink sits on that colour, and the rail turns white
+  on dark), `layout`, `photos`, an optional `quote` (a pull quote) and its
+  `paragraphs`.
+- `layout: pair` puts the first paragraph under the place name, then the
+  photos (one alone runs wide; a second sits beside it, lower), then the
+  remaining paragraphs. A stop with no photos yet shows only its writing.
+  `layout: strip` pins the chapter on wide screens and moves its photos
+  sideways while you scroll down; on a phone the photos sit in a row you
+  swipe.
+- A photo is `{src, alt, caption}`. Export web copies (about 2000px on the
+  long edge, JPEG) into `assets/images/watson/web/`; the originals stay in
+  `assets/images/watson/`.
+- In dark mode, light chapters mix 14% of their colour into the sheet, so
+  the order of the colours still reads at night.
+
+## Project thumbnails: one papercut series
+
+No longer shown on the project grid (replaced by real photos, owner,
+12 Dec 2026); kept here in case the series is used again. Every project
+has a cut-paper image from one series. Each is a deep-blue sheet with the project's object
+cut out of it, dark ink showing through, and one orange piece underneath.
+They were made in the paper lab and picked by the owner on 12 Dec 2026
+(Papercut mode).
+
+- **Front matter:** `thumbnail:` on each project. `image:` stays in the
+  social preview; `teaser:` (falling back to `image:`) is the wide figure
+  on a paper's page.
+- **Constraints:** `lab/paper/RULES.md`. Generator: `/lab/paper/` (see
+  `lab/paper/README.md`). Saved look: `_data/paper.json`.
+- **Re-render all fourteen** after changing the look or a motif:
+  `W=1000 H=1000 LAB=http://localhost:4711/lab/paper/ bash lab/paper/export.sh`
+  writes square `assets/images/paper/<slug>.jpg`.
+- **A new project** needs a motif in `lab/paper/motifs.js` (one object from
+  the actual work: no faces, lightbulbs, brains or text), then an export,
+  `node lab/v2/export-pens.js`, and a `thumbnail:` line.
 
 ## Accessibility
 
-- Every page has one `h1`, a `lang`, no duplicate ids, alt text on every image.
-- Motion is gated on `prefers-reduced-motion`.
-- Contents rail, carousels, galleries and the focus deck all work without JS.
-- Focus rings are orange, 2px, always visible; there is a skip link.
-- Duotone is decorative: hovering or focusing restores the true photo.
+- Every staged element is visible without JS and under reduced motion.
+- One `h1` per page; the films page has a visually hidden one.
+- Tap targets in the phone bar are 44px; focus rings are orange.
+- Drawings are decorative (`aria-hidden`); photos carry alt text.
 
-```bash
-bundle exec jekyll serve --livereload
-```
+## Copy still in draft
+
+Written during the prototype, waiting for the owner's own words: the
+scissors drawing in the hello (a stand-in for a hand-drawn one), "making
+*something out of paper*" in the rail, "Say hello" and its line, and the
+404 line.

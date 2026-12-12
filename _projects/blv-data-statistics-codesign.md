@@ -3,6 +3,8 @@ order: 3
 category: Research
 layout: publication
 image: /assets/images/papers/codesign-thumb.png
+teaser: /assets/images/papers/codesign-artefacts.png
+thumbnail: /assets/images/paper/blv-data-statistics-codesign.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 pdf: /assets/pdf/papers/blv-data-statistics-chi25.pdf
 title: "Promoting Comprehension and Engagement in Introductory Data and Statistics for Blind and Low-Vision Students: A Co-Design Study"
 year: 2025

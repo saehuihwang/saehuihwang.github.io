@@ -1,98 +1,93 @@
 /* ---------- Home hero ----------
-   The reference's lockup: one enormous display line, then a second
-   line with a small paragraph tucked to its left. Wide enough, and the
-   portrait sits beside the lockup rather than under it. */
+   A masthead on a sheet. The name is struck in the dark ink, the
+   note under it is the one place on this page that is simply read,
+   and the portrait is a separation like every other image on the
+   site — the single hand-made thing above the fold. Everything
+   lines up on the sheet's left edge. */
 
 .hero {
   position: relative;
-  text-align: center;
-  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 6vw, 4.5rem);
 }
 
 .hero__layout {
   display: grid;
   gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
+  align-items: end;
 }
+
+.hero__lockup { min-width: 0; }
 
 .hero__name {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3.2rem, 12vw, 9.5rem);
-  line-height: .9;
-  letter-spacing: -.035em;
-  color: var(--blue);
+  font-weight: 600;
+  font-size: clamp(2.7rem, 8vw, 6rem);
+  line-height: .95;
+  letter-spacing: -.025em;
+  color: var(--ink-strong);
   margin: 0;
 }
 .hero__line { display: block; }
 
-/* Line two: note on the left, the big word on the right */
-.hero__line--noted {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: clamp(1rem, 3vw, 2.5rem);
-}
-.hero__word { display: inline-block; }
-
-.hero__note {
-  flex: 0 1 22ch;
+/* 18px, not 14px: this is the only sentence on the page that says
+   what the work is, so it is set to be read rather than to balance the
+   name optically. */
+.hero__bio {
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
   font-family: var(--font-body);
-  font-size: var(--step--1);
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: 0;
-  text-align: right;
+  font-size: var(--step-0);
+  line-height: 1.5;
+  max-width: 44ch;
+  color: var(--ink-soft);
   text-wrap: pretty;
-  color: var(--blue-mute);
-  padding-bottom: .85em;
-}
-
-@media (max-width: 46rem) {
-  .hero__line--noted { flex-direction: column; align-items: center; gap: var(--sp-4); }
-  .hero__note { order: 2; text-align: center; flex: 0 1 auto; max-width: 34ch; padding-bottom: 0; }
-  .hero__word { order: 1; }
 }
 
 /* Two columns once there is room: the lockup left, the portrait right */
 @media (min-width: 62rem) {
-  .hero__layout { grid-template-columns: minmax(0, 1fr) clamp(16rem, 27vw, 22rem); }
+  .hero__layout { grid-template-columns: minmax(0, 1fr) clamp(14rem, 23vw, 18rem); }
   .portrait { width: 100%; margin: 0; }
 }
 
-/* ---- Portrait: in colour ---- */
+/* ---- Portrait: a print tipped onto the page ----
+   Same construction as a card: white stock, a paper margin, a
+   hairline rule, and the separation inside it. The photograph is
+   underneath and comes back on hover (see _press.scss). */
 .portrait {
   position: relative;
-  width: min(100%, 20rem);
-  aspect-ratio: 4 / 5;
-  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
-  justify-self: center;
-  overflow: hidden;
-  border-radius: var(--radius-2);
-  background: var(--cream-2);
+  width: min(100%, 17rem);
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  justify-self: start;
+  background: var(--paper);
+  padding: 9px;
+  box-shadow: inset 0 0 0 1px var(--rule);
 }
 .portrait__blob { display: none; }
+.portrait__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
 .portrait__img {
+  display: block;
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform var(--dur-3) var(--ease);
 }
-.portrait:hover .portrait__img { transform: scale(1.02); }
 
 /* ---------- Closing note ---------- */
-.closing { text-align: center; padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+/* Left edge, like the masthead: the page ends where it began. */
+.closing { text-align: left; padding-bottom: clamp(1rem, 2vw, 1.5rem); }
 .closing__text {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--step-2);
-  line-height: 1.18;
-  letter-spacing: -.02em;
-  color: var(--blue);
-  max-width: 24ch;
-  margin-inline: auto;
+  font-size: var(--step-3);
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  color: var(--fg);
+  max-width: 20ch;
+  margin-inline: 0;
   text-wrap: balance;
 }
-.closing .cluster { justify-content: center; margin-top: var(--sp-6); }
+.closing .cluster { justify-content: flex-start; margin-top: var(--sp-6); }
 
 /* ---- Field-note rows ---- */
 .notes {
@@ -115,7 +110,7 @@
   font-family: var(--font-ui);
   font-size: var(--step--2);
   font-weight: 500;
-  letter-spacing: .12em;
+  letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--orange);
 }
@@ -130,7 +125,7 @@
   font-family: var(--font-ui);
   font-size: var(--step--2);
   font-weight: 500;
-  letter-spacing: .1em;
+  letter-spacing: .05em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--blue);
@@ -148,10 +143,7 @@
   background: var(--blue);
   border-color: var(--blue);
   color: var(--cream);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-1);
 }
-.btn:active { transform: translateY(0); }
 
 /* The one orange thing on the page */
 .btn--solid {

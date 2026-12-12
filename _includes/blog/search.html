@@ -1,9 +1,7 @@
 <div class="search">
   <label class="visually-hidden" for="search-input">Search posts</label>
   <input id="search-input" class="search__input" type="search" placeholder="Search posts…" autocomplete="off">
-  <a class="btn btn--icon" href="{{ '/blog/tags' | relative_url }}" aria-label="Browse by tag" title="Browse by tag">
-    <i class="fas fa-tags" aria-hidden="true"></i>
-  </a>
+  <a class="pill pill--quiet" href="{{ '/blog/tags' | relative_url }}">Tags</a>
 </div>
 <div class="search__results" id="results-container"></div>
 
@@ -14,7 +12,7 @@
     searchInput: document.getElementById("search-input"),
     resultsContainer: document.getElementById("results-container"),
     searchResultTemplate: '<a href="{url}" class="search__result">{title}</a>',
-    noResultsText: '<p class="text-faint">No results found.</p>',
+    noResultsText: '<p class="label">No results found.</p>',
     json: '{{ "/search.json" | relative_url }}'
   });
 </script>

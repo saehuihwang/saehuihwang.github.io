@@ -4,8 +4,16 @@ category: Misc Projects
 name: High Altitude Balloon 
 tools: [ESP32]
 image: /assets/images/HAB.jpeg
+thumbnail: /assets/images/paper/high-altitude-balloon.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 description: Going to Space!
 #pdf: /assets/pdf/reports/portable-ecg.pdf
+# The grid on the home page: `tags` are the filters, `photos` the
+# pictures (the first is the big one, up to three more go in the strip).
+tags: [Hardware]
+photos:
+  - "/assets/images/HAB.jpeg"
+  - "/assets/images/recovery.jpeg"
+  - "/assets/images/Optimized-flight path.png"
 ---
 
 # Building Payloads to send to Space

@@ -9,10 +9,10 @@
   border-radius: var(--radius-pill);
   background: var(--cream);
   color: var(--fg);
-  font-family: var(--font-ui);
-  font-size: var(--step--1);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
 }
-.search__input::placeholder { color: var(--fg-soft); text-transform: uppercase; letter-spacing: .1em; font-size: .9em; }
+.search__input::placeholder { color: var(--fg-soft); font-style: italic; }
 .search__input:focus { outline: 2px solid var(--orange); outline-offset: 1px; border-color: transparent; }
 
 .search .btn { margin-left: calc(var(--border) * -1); box-shadow: none; }
@@ -55,7 +55,7 @@
   overflow: hidden;
   border: var(--border) solid var(--rule);
   border-radius: var(--radius-2);
-  background: var(--blue-soft);
+  background: var(--cream-2);
   aspect-ratio: 4 / 3;
 }
 .gallery__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -76,7 +76,7 @@
   font-family: var(--font-ui);
   font-size: var(--step--2);
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   margin-bottom: var(--sp-2);
 }
@@ -88,8 +88,8 @@
   margin-bottom: var(--sp-2);
   text-decoration: none;
   color: var(--fg);
-  font-family: var(--font-ui);
-  font-size: var(--step--1);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
 }
 .linklist__item:hover { background: var(--blue-soft); color: var(--blue); }
 
@@ -114,7 +114,7 @@
 
 /* Inline highlight */
 .highlight-mark {
-  background: var(--orange-soft); color: var(--ink);
+  background: var(--orange-soft); color: var(--fg);
   padding: 0 .3em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -128,7 +128,7 @@
   font-family: var(--font-ui);
   font-size: var(--step--2);
   text-transform: uppercase;
-  letter-spacing: .1em;
+  letter-spacing: .05em;
   color: var(--fg-soft);
 }
 
@@ -193,8 +193,8 @@ img.emoji {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--blue);
-  opacity: .55;
+  background: var(--cream);
+  opacity: .6;
   pointer-events: none;
   transition: opacity 420ms var(--ease);
 }
@@ -202,7 +202,7 @@ img.emoji {
 
 @media (prefers-reduced-motion: reduce) {
   .js .deck__slide { transform: none; }
-  .js .deck__slide::after { opacity: .55; }
+  .js .deck__slide::after { opacity: .6; }
   .js .deck__slide.is-focus::after { opacity: 0; }
 }
 
@@ -237,10 +237,28 @@ img.emoji {
   margin-top: var(--sp-3);
   font-family: var(--font-ui);
   font-size: var(--step--2);
-  letter-spacing: .08em;
+  letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--fg-mute);
   text-align: left;
 }
-.pdf__link { color: var(--blue); text-decoration: none; }
+.pdf__link { color: var(--fg); text-decoration: none; }
 .pdf__link:hover { color: var(--orange); }
+
+/* ---------- Venue label ----------
+   Where a paper was published, or where it stands. Set, not struck:
+   a quiet small-caps chip that reads like a line in a citation. */
+.venue {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--fg-mute);
+  border: var(--border) solid var(--rule);
+  border-radius: var(--radius-1);
+  padding: .14rem .55rem;
+  white-space: nowrap;
+}

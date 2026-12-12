@@ -1,5 +1,5 @@
 /* ---------- Code ---------- */
-code, kbd, samp, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+code, kbd, samp, pre { font-family: var(--font-ui); }
 
 :not(pre) > code {
   background: var(--blue-soft);
@@ -16,7 +16,7 @@ pre, .highlight, div.highlighter-rouge {
   overflow-x: auto;
   font-size: var(--step--1);
   line-height: 1.55;
-  color: var(--ink);
+  color: var(--fg);
 }
 pre { padding: var(--sp-4) var(--sp-5); }
 div.highlighter-rouge > .highlight { border: 0; background: transparent; }
@@ -27,7 +27,7 @@ pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
   .c, .cm, .c1, .cs, .cd { color: #7A8699; font-style: italic; }
   .k, .kc, .kd, .kn, .kp, .kr, .kt { color: var(--blue-deep); font-weight: 600; }
   .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr { color: #9A4415; }
-  .n, .na, .nb, .nd, .ne, .ni, .nl, .nn, .no, .nt, .nv { color: var(--ink); }
+  .n, .na, .nb, .nd, .ne, .ni, .nl, .nn, .no, .nt, .nv { color: var(--fg); }
   .nf, .nc { color: var(--blue); font-weight: 600; }
   .m, .mf, .mh, .mi, .mo, .il { color: #9A4415; }
   .o, .ow, .p { color: #5B7195; }

@@ -1,0 +1,119 @@
+---
+layout: null
+title: "Layout B — The sidebar CV"
+permalink: /lab/layouts/b/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+{% include head.html %}
+<style>
+body{background:var(--cream);margin:0}
+.cv{max-width:84rem;margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:19rem minmax(0,1fr);gap:4.5rem}
+.cv-rail{position:sticky;top:0;align-self:start;padding:3rem 0;height:max-content}
+.cv-port{position:relative;width:9rem;aspect-ratio:4/5;background:#fff;padding:5px;box-shadow:inset 0 0 0 1px var(--rule);margin-bottom:1.6rem}
+.cv-port>div{position:relative;width:100%;height:100%;overflow:hidden}
+.cv-port img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-name{font:600 var(--step-3)/.98 var(--font-display);letter-spacing:-.02em;margin:0;color:var(--fg)}
+.cv-role{font:500 var(--step--2)/1.6 var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-mute);margin:.9rem 0 1.1rem}
+.cv-bio{font:400 var(--step-0)/1.5 var(--font-body);color:var(--fg-mute);margin:0 0 1.6rem}
+.cv-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:2.2rem}
+.cv-links a{font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--fg);border:1px solid var(--rule);padding:.3rem .6rem;text-decoration:none}
+.cv-links a.is-solid{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.cv-toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.cv-toc li{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--rule);font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-mute)}
+.cv-toc li:first-child{color:var(--fg);box-shadow:inset 2px 0 0 var(--orange);padding-left:.7rem}
+.cv-main{padding:3rem 0 4rem}
+.cv-h{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--fg);padding-top:.9rem;margin:0 0 1.6rem}
+.cv-h h2{font:400 var(--step-2)/1 var(--font-display);margin:0}
+.cv-h span{font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-mute)}
+.cv-sec+.cv-sec{margin-top:3.5rem}
+.cv-pub{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.6rem;padding:1.2rem 0;border-bottom:1px solid var(--rule)}
+.cv-pub:first-of-type{padding-top:0}
+.cv-pimg{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.cv-pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-meta{display:flex;gap:.7rem;align-items:center;margin-bottom:.5rem;font:500 var(--step--2) var(--font-ui);letter-spacing:.04em;color:var(--fg-mute);text-transform:uppercase}
+.cv-pt{font:400 var(--step-1)/1.18 var(--font-display);margin:0 0 .45rem;color:var(--fg);letter-spacing:-.01em}
+.cv-au{font:400 var(--step--1)/1.5 var(--font-body);color:var(--fg-mute);margin:0 0 .6rem}
+.cv-au b{color:var(--fg);font-weight:600}
+.cv-act{display:flex;gap:1.1rem;font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase}
+.cv-act a{color:var(--blue);text-decoration:none;box-shadow:inset 0 -1px 0 currentColor}
+.cv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem 1.4rem}
+.cv-card .cv-pimg{aspect-ratio:3/2;margin-bottom:.7rem}
+.cv-card h3{font:400 var(--step-0)/1.2 var(--font-display);margin:0 0 .25rem}
+.cv-card p{font:400 var(--step--1)/1.4 var(--font-body);color:var(--fg-mute);margin:0}
+.cv-tl{list-style:none;margin:0;padding:0}
+.cv-tl li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.6rem;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+.cv-tl span{font:500 var(--step--2) var(--font-ui);letter-spacing:.04em;color:var(--fg-mute);padding-top:.3rem}
+.cv-tl b{font:400 var(--step-0) var(--font-display);color:var(--fg);font-weight:400}
+.cv-tl p{margin:.15rem 0 0;font:400 var(--step--1)/1.45 var(--font-body);color:var(--fg-mute)}
+@media (max-width:56rem){
+ .cv{grid-template-columns:1fr;gap:0}
+ .cv-rail{position:static;padding-bottom:1rem}
+ .cv-pub{grid-template-columns:1fr;gap:.8rem}
+ .cv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cv-toc{display:none}
+ .cv-tl li{grid-template-columns:1fr;gap:.2rem}
+}
+</style>
+<body>
+{%- assign research = site.projects | where: 'category', 'Research' | sort: 'order' -%}
+{%- assign misc = site.projects | where: 'category', 'Misc Projects' | sort: 'order' -%}
+<div class="cv">
+  <aside class="cv-rail">
+    <div class="cv-port"><div><img src="/assets/images/Saehui_Profile_square.png" alt="Saehui Hwang" data-press-plate></div></div>
+    <h1 class="cv-name">Saehui Hwang</h1>
+    <p class="cv-role">PhD candidate · Mechanical Eng.<br>Stanford University</p>
+    <p class="cv-bio">I design multimodal media applied to learning, entertainment, and accessibility.</p>
+    <div class="cv-links"><a class="is-solid">Email</a><a>CV</a><a>Scholar</a><a>GitHub</a></div>
+    <ul class="cv-toc">
+      <li><span>Publications</span><span>{{ research.size }}</span></li>
+      <li><span>Projects</span><span>{{ misc.size }}</span></li>
+      <li><span>Path</span><span>3</span></li>
+      <li><span>Creative</span><span>→</span></li>
+      <li><span>Watson year</span><span>→</span></li>
+    </ul>
+  </aside>
+
+  <main class="cv-main">
+    <section class="cv-sec">
+      <div class="cv-h"><h2>Publications</h2><span>{{ research.size }} papers · 2023–2026</span></div>
+      {%- for p in research -%}
+      <article class="cv-pub">
+        <div class="cv-pimg">{% if p.thumbnail %}<img src="{{ p.thumbnail }}" alt="">{% elsif p.image %}<img src="{{ p.image }}" alt="" data-press-plate>{% endif %}</div>
+        <div>
+          <div class="cv-meta"><span class="venue">{{ p.journal | default: p.status }}</span>{% if p.year %}<span>{{ p.year }}</span>{% endif %}</div>
+          <h3 class="cv-pt">{{ p.title }}</h3>
+          <p class="cv-au">{{ p.authors | join: ', ' | replace: 'Saehui Hwang', '<b>Saehui Hwang</b>' }}</p>
+          <div class="cv-act">{% if p.pdf %}<a>PDF</a>{% endif %}{% if p.doi %}<a>DOI</a>{% endif %}<a>Project page</a></div>
+        </div>
+      </article>
+      {%- endfor -%}
+    </section>
+
+    <section class="cv-sec">
+      <div class="cv-h"><h2>Projects</h2><span>{{ misc.size }} built things</span></div>
+      <div class="cv-grid">
+        {%- for p in misc -%}
+        <article class="cv-card">
+          <div class="cv-pimg">{% if p.thumbnail %}<img src="{{ p.thumbnail }}" alt="">{% elsif p.image %}<img src="{{ p.image }}" alt="" data-press-plate>{% endif %}</div>
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.description | strip_html | truncatewords: 12 }}</p>
+        </article>
+        {%- endfor -%}
+      </div>
+    </section>
+
+    <section class="cv-sec">
+      <div class="cv-h"><h2>Path</h2><span>Education and fellowships</span></div>
+      <ul class="cv-tl">
+        {%- for t in site.data.timeline -%}
+        <li><span>{{ t.from }} – {{ t.to }}</span><div><b>{{ t.title }}</b><p>{{ t.description | strip_html | truncatewords: 22 }}</p></div></li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  </main>
+</div>
+{% include press.html %}
+</body>
+</html>

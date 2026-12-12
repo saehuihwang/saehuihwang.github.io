@@ -1,0 +1,38 @@
+/* ---------- Press: the ink layer ----------
+   Risograph separations of project images, generated at runtime from
+   the plate config in _data/press.json. Everything here sits OVER content
+   that already works without it. */
+
+/* ---- Plates ---- */
+.card__media,
+.feature__media,
+.portrait__frame {
+  position: relative;
+}
+
+/* The separation IS the image, so it is opaque and covers the
+   photograph rather than tinting it. The <img> underneath stays in the
+   DOM for its alt text, for no-JS, and to show on hover. */
+.plate__ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The photograph underneath is what the separation was made from, so
+   it is also the honest thing to show on hover and on focus. */
+.plate--inked .plate__ink {
+  transition: opacity var(--dur-3) var(--ease);
+}
+.card:hover .plate--inked .plate__ink,
+.card:focus-visible .plate--inked .plate__ink,
+.feature:hover .plate--inked .plate__ink,
+.feature:focus-visible .plate--inked .plate__ink,
+.portrait:hover .plate--inked .plate__ink {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate--inked .plate__ink { transition: none; }
+}

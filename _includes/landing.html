@@ -1,97 +1,76 @@
 {%- comment -%}
-  Home page: a stack of full-bleed ink slabs. The name lives in the
-  fixed orange rail, which also serves as this page's <h1>.
+  Home: hello, the research, the things I've built, films, the path,
+  and a sign-off. Each part arrives as you reach it (data-stage).
 {%- endcomment -%}
-
-<section class="hero">
-  <div class="shell hero__layout">
-
-    <h1 class="hero__name" data-reveal>
-      <span class="hero__line">Saehui</span>
-      <span class="hero__line hero__line--noted">
-        <span class="hero__note">
-          I'm a PhD candidate in Mechanical Engineering at Stanford University,
-          working on designing multimodal media applied to learning,
-          entertainment, and accessibility.
-        </span>
-        <span class="hero__word">Hwang</span>
-      </span>
-    </h1>
-
-    <div class="portrait" data-reveal>
-      <img class="portrait__img"
-           src="{{ '/assets/images/Saehui_Profile_square.png' | relative_url }}"
-           alt="Saehui Hwang" width="600" height="750">
-    </div>
-
+<section class="hello col" id="hello" data-stage-group>
+  {%- comment -%} The personal drawing, after Venice's surfers: scissors on a cut line. A stand-in until there's one drawn by hand. {%- endcomment -%}
+  <svg class="pen hello__drawing" viewBox="0 0 210 92" aria-hidden="true" data-stage>
+    <path pathLength="1" d="M4 70 C 30 66, 52 74, 78 69 S 118 62, 132 66"/>
+    <path pathLength="1" d="M4 76 C 30 72, 52 80, 78 75 S 116 69, 130 72"/>
+    <path pathLength="1" class="hot" d="M132 66 C 140 60, 146 48, 140 40 C 135 34, 127 40, 131 47 C 134 52, 141 50, 143 45"/>
+    <path pathLength="1" d="M150 72 C 160 64, 176 52, 204 30"/>
+    <path pathLength="1" d="M150 72 C 162 70, 180 62, 206 46"/>
+    <path pathLength="1" d="M150 72 C 146 80, 138 86, 132 84 C 126 82, 128 74, 136 74 C 142 74, 146 74, 150 72"/>
+    <path pathLength="1" d="M150 72 C 152 81, 150 89, 143 90 C 137 91, 136 84, 141 81 C 145 79, 148 76, 150 72"/>
+  </svg>
+  <h1 data-stage>Hi, I’m <em>Saehui</em>.</h1>
+  <p data-stage>I’m a PhD candidate in Mechanical Engineering at Stanford University, working on designing multimodal media applied to learning, entertainment, and accessibility.</p>
+  <p data-stage>I am an avid crafter! I love pretty much anything that involves creating something with my hands.</p>
+  <div class="hello__meta" data-stage>
+    <a class="pill" href="#research">See the research</a>
+    <a class="pill pill--quiet" href="{{ '/assets/pdf/resume.pdf' | relative_url }}">Résumé</a>
   </div>
 </section>
 
+<section class="sec col" id="research">
+  <h2 class="sec-title" data-stage>Research</h2>
+  {% include work/research.html %}
+</section>
 
-{%- comment -%} ---------- Featured work: stamps only ---------- {%- endcomment -%}
-{%- comment -%} Papers only; everything else lives behind the + {%- endcomment -%}
-{%- assign featured = site.projects | where: 'category', 'Research' | sort: 'order' -%}
-{%- if featured.size > 0 -%}
-<section class="slab slab--sky">
-  <div class="shell">
-    <div class="carousel" data-carousel>
-      <div class="carousel__track" data-carousel-track tabindex="0" role="group" aria-label="Selected work">
-        {%- for project in featured -%}
-          {%- if project.layout == 'publication' -%}
-            {%- assign p_name = project.title -%}
-            {%- comment -%} Unpublished work has no venue, so it says where it stands {%- endcomment -%}
-            {%- assign p_desc = project.journal | default: project.status -%}
-          {%- else -%}
-            {%- assign p_name = project.name -%}{%- assign p_desc = project.description -%}
-          {%- endif -%}
-          <a class="feature" href="{{ project.url | relative_url }}">
-            <div class="feature__media{% unless project.image %} feature__media--empty{% endunless %}">
-              {%- if project.image -%}
-                <img src="{{ project.image }}" alt="" loading="lazy">
-              {%- else -%}
-                <span class="halftone" aria-hidden="true"></span>
-              {%- endif -%}
-            </div>
-            <h2 class="feature__title">{{ p_name }}</h2>
-            {%- if p_desc -%}<p class="feature__desc">{{ p_desc | strip_html }}</p>{%- endif -%}
-          </a>
-        {%- endfor -%}
+<section class="sec col--wide" id="projects">
+  <h2 class="sec-title" data-stage>Projects</h2>
+  {% include work/tiles.html %}
+</section>
 
-        <a class="strip-more" href="{{ '/projects/' | relative_url }}">
-          <span class="strip-more__circle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
-                 stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>
-          </span>
-          <span class="strip-more__label">All projects</span>
-        </a>
-      </div>
+{%- assign films = site.pages | where: 'permalink', '/videography/' | first -%}
+<section class="sec col" id="films">
+  <h2 class="sec-title" data-stage><a href="{{ '/videography/' | relative_url }}">Films <span aria-hidden="true">→</span></a></h2>
+  <div class="reel" data-stage-group>
+    {%- for f in films.films limit: 3 -%}
+    <a href="{{ '/videography/' | relative_url }}#f-{{ f.id }}" data-stage style="--c: {{ f.c }}">
+      <img src="{% if f.still %}{{ f.still | relative_url }}{% else %}https://i.ytimg.com/vi/{{ f.id }}/maxres{{ f.frame | default: 2 }}.jpg{% endif %}" alt="" loading="lazy">
+      <b>{{ f.short | default: f.title | replace: '|', ' ' }}</b>
+    </a>
+    {%- endfor -%}
+  </div>
+  <p class="more" data-stage><a href="{{ '/videography/' | relative_url }}">All {{ films.films.size }} films →</a></p>
+</section>
 
-      <div class="carousel__hint" data-carousel-nav>
-        <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous work">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 4 8l6 6"/></svg>
-        </button>
-        <button class="carousel__btn" type="button" data-carousel-next aria-label="More work">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2l6 6-6 6"/></svg>
-        </button>
-      </div>
+<section class="sec col" id="path">
+  <h2 class="sec-title" data-stage>Background</h2>
+  <ol class="path" data-stage-group>
+    {%- for t in site.data.timeline -%}
+    <li data-stage><time>{{ t.from }} – {{ t.to }}</time><div><h3 class="h4">{{ t.title }}</h3><p>{{ t.description | strip_html | truncatewords: 22 }}</p></div></li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+<section class="sec col signoff" id="hi" data-stage-group>
+  {% include pen.html slug="high-altitude-balloon" stage=true %}
+  <h2 data-stage>Say hello</h2>
+  <p data-stage>For research, collaborations, or just to talk about making things.</p>
+  <a class="pill" href="mailto:{{ site.author.email }}" data-stage>Email me</a>
+  <div class="contact" data-stage>
+    <div><h3>In person</h3><span>Stanford, California</span></div>
+    <div><h3>Online</h3>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+      <a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>
+      <a href="https://www.youtube.com/{{ site.author.youtube }}">YouTube</a>
     </div>
   </div>
 </section>
-{%- endif -%}
 
-
-{%- comment -%} ---------- Closing note ---------- {%- endcomment -%}
-<section class="section closing">
-  <div class="shell">
-    <p class="closing__text" data-reveal>
-      I like making things that are delightful and personal
-    </p>
-    <div class="cluster" data-reveal>
-      <a class="btn btn--solid" href="{{ '/videography/' | relative_url }}">
-        See my creative projects
-      </a>
-    </div>
-  </div>
-</section>
+<figure class="photo">
+  <img src="{{ '/assets/images/workbench.jpg' | relative_url }}" alt="A leather bag in progress on a cutting mat, with its strap and tools" loading="lazy">
+  <figcaption class="photo__sig" aria-hidden="true">Saehui</figcaption>
+</figure>

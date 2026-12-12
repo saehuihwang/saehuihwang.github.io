@@ -1,38 +1,17 @@
 ---
 layout: default
 ---
-
-<div class="shell">
-  <header class="page-head">
-    <h1 class="page-head__title">{{ page.title }}</h1>
-    <div class="page-head__meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
-      <span aria-hidden="true">·</span>
-      {%- assign words = content | number_of_words -%}
-      <span>{% if words < 360 %}1 min read{% else %}{{ words | divided_by: 180 }} min read{% endif %}</span>
-      {%- if page.tags != empty -%}
-        {%- for tag in page.tags -%}
-          <a class="tag" href="{{ tag | slugify | prepend: '/blog/tags#' | relative_url }}">{{ tag }}</a>
-        {%- endfor -%}
-      {%- endif -%}
-    </div>
-  </header>
-
-  <div class="reading">
-    <aside class="rail" data-toc>
-      <nav class="toc" aria-label="On this page">
-        <p class="toc__title">On this page</p>
-        <div class="toc__list" data-toc-list></div>
-      </nav>
-    </aside>
-
-    <article class="reading__body prose" data-toc-source>
-      {% include toc.html %}
-      {{ content }}
-
-      {%- if page.comments -%}
-        <div style="margin-top: var(--sp-8)">{% include blog/disqus.html %}</div>
-      {%- endif -%}
-    </article>
-  </div>
-</div>
+<header class="pg-head col" data-stage-group>
+  <p class="label" data-stage><a href="{{ '/stories/' | relative_url }}">Stories</a></p>
+  <h1 data-stage>{{ page.title }}</h1>
+  <p class="meta" data-stage>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+    {%- assign words = content | number_of_words -%}
+    <span>{% if words < 360 %}1 min read{% else %}{{ words | divided_by: 180 }} min read{% endif %}</span>
+  </p>
+  {%- if page.tags != empty -%}<ul class="tags" data-stage>{%- for tag in page.tags -%}<li><a href="{{ tag | slugify | prepend: '/blog/tags#' | relative_url }}">{{ tag }}</a></li>{%- endfor -%}</ul>{%- endif -%}
+</header>
+<article class="pg-body col prose" data-stage>
+  {{ content }}
+  {%- if page.comments -%}{% include blog/disqus.html %}{%- endif -%}
+</article>

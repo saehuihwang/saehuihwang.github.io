@@ -1,0 +1,94 @@
+---
+layout: default
+---
+{%- comment -%}
+  The Watson year as a photo essay, after chicago-current.ryancalacsan.dev:
+  a full-screen cover, then one chapter per stop, each with its own
+  colour (the page crossfades between them as you scroll). Every word,
+  photo, colour and layout lives in _data/watson.yml; nothing here needs
+  editing to add photos, writing or a whole new stop.
+{%- endcomment -%}
+{%- assign w = site.data.watson -%}
+<div class="es-progress" aria-hidden="true"><i></i></div>
+
+<article class="essay">
+  <header class="es-cover" data-tone="light">
+    <img src="{{ w.cover.photo | relative_url }}" alt="{{ w.cover.alt }}">
+    <div class="es-cover__copy" data-stage-group>
+      <h1 data-stage>{{ page.name }}</h1>
+      <p class="es-cover__sub" data-stage>{{ w.project.title }}</p>
+      <p class="es-cover__credit" data-stage>{{ w.fellowship.label }}<br>{{ w.project.countries }}</p>
+    </div>
+  </header>
+
+  {%- comment -%} Opening: the foundation's line, then why I went {%- endcomment -%}
+  <section class="es-ch" data-tone="light" style="--bg: var(--sheet)">
+    <div class="es-in">
+      <figure class="es-quote" data-stage>
+        <blockquote>{{ w.fellowship.quote | strip }}</blockquote>
+        {%- if w.fellowship.quote_source -%}<figcaption>{{ w.fellowship.quote_source }}</figcaption>{%- endif -%}
+      </figure>
+      <div class="es-pair es-pair--text">
+        <figure class="es-photo es-pair__a" data-stage><img src="{{ w.intro.photo | relative_url }}" alt="{{ w.intro.alt }}" loading="lazy"></figure>
+        <div class="es-body es-pair__b" data-stage-group>
+          {%- for p in w.intro.paragraphs -%}<p data-stage>{{ p }}</p>{%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- for stop in w.stops -%}
+  {%- assign lede = stop.paragraphs | first -%}
+  {%- capture head -%}
+    <p class="es-mark" data-stage>{{ forloop.index }} of {{ forloop.length }}</p>
+    <h2 data-stage>{{ stop.place }}</h2>
+    <p class="es-lede" data-stage>{{ lede }}</p>
+  {%- endcapture -%}
+
+  <section class="es-ch es-ch--{{ stop.layout | default: 'pair' }}" id="{{ stop.place | slugify }}" data-tone="{{ stop.tone | default: 'light' }}" style="--bg: {{ stop.color | default: 'var(--sheet)' }}">
+    {%- if stop.layout == 'strip' -%}
+    <div class="es-pin">
+      <div class="es-track" style="--n: {{ stop.photos.size }}">
+        <div class="es-track__head" data-stage-group>{{ head }}</div>
+        {%- for ph in stop.photos -%}
+        <figure class="es-photo"><img src="{{ ph.src | relative_url }}" alt="{{ ph.alt }}" loading="lazy">{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="es-in">
+    {%- else -%}
+    <div class="es-in">
+      <div class="es-head" data-stage-group>{{ head }}</div>
+      {%- if stop.photos.size > 0 -%}
+      <div class="es-pair">
+        {%- for ph in stop.photos -%}
+        <figure class="es-photo{% if forloop.first %} es-pair__a{% else %} es-pair__more{% endif %}" data-stage><img src="{{ ph.src | relative_url }}" alt="{{ ph.alt }}" loading="lazy">{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+    {%- endif -%}
+      {%- if stop.quote -%}<p class="es-pull" data-stage>“{{ stop.quote }}”</p>{%- endif -%}
+      {%- if stop.paragraphs.size > 1 -%}
+      <div class="es-body es-body--{% cycle 'r', 'l' %}" data-stage-group>
+        {%- for p in stop.paragraphs offset: 1 -%}<p data-stage>{{ p }}</p>{%- endfor -%}
+      </div>
+      {%- endif -%}
+    </div>
+  </section>
+  {%- endfor -%}
+
+  {%- if w.outro -%}
+  {%- assign last = w.outro.paragraphs | first -%}
+  <section class="es-ch es-ch--end" data-tone="light" style="--bg: {{ w.outro.color | default: 'var(--sheet)' }}">
+    <div class="es-in" data-stage-group>
+      <p class="es-statement" data-stage>{{ last }}</p>
+      {%- for p in w.outro.paragraphs offset: 1 -%}<p class="es-lede" data-stage>{{ p }}</p>{%- endfor -%}
+      {%- if w.outro.photo -%}<figure class="es-photo es-end__photo" data-stage><img src="{{ w.outro.photo | relative_url }}" alt="{{ w.outro.alt }}" loading="lazy"></figure>{%- endif -%}
+    </div>
+  </section>
+  {%- endif -%}
+</article>
+
+{%- assign extra = content | strip -%}
+{%- if extra != '' -%}<div class="es-in">{% include split.html body=content %}</div>{%- endif -%}
+<div class="es-in">{% include ph-next.html %}</div>

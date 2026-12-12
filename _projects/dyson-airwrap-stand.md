@@ -4,7 +4,17 @@ category: Misc Projects
 name: Dyson AirWrap &trade; Stand
 tools: [Turning, Sheet metal bending, Waterjet Cutting, Brazing, Polishing]
 image: /assets/images/dyson/HairDryerStand_1.jpg
+thumbnail: /assets/images/paper/dyson-airwrap-stand.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 description: A customizable display for the Dyson Airwrap hair dryer and its accompanying attachments
+# The grid on the home page: `tags` are the filters, `photos` the
+# pictures (the first is the big one, up to three more go in the strip).
+tags: [Hardware, Craft]
+year: 2023
+photos:
+  - "/assets/images/dyson/HairDryerStand-side.jpg"
+  - "/assets/images/dyson/fabrication/IMG_2843.jpg"
+  - "/assets/images/dyson/sketches/IMG_2442 2.jpg"
+  - "/assets/images/dyson/fabrication/welding.jpg"
 ---
 
 # Dyson AirWrap &trade; Stand

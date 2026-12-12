@@ -1,11 +1,17 @@
 ---
-layout: wide
-title: Projects
-page_head: hidden
+layout: default
+title: Work
 permalink: /projects/
-weight: 2
-remote_projects:
-# - hand_gesture_recognition
 ---
-
-{% include projects/index.html %}
+{%- comment -%} Everything in one place: the same research list and tiles the home page uses. {%- endcomment -%}
+<header class="pg-head col" data-stage-group>
+  <h1 data-stage>Work</h1>
+</header>
+<section class="sec col" id="research">
+  <h2 class="sec-title" data-stage>Research</h2>
+  {% include work/research.html %}
+</section>
+<section class="sec col--wide" id="projects">
+  <h2 class="sec-title" data-stage>Projects</h2>
+  {% include work/tiles.html %}
+</section>

@@ -13,12 +13,13 @@
   <section class="project-section" id="{{ section | slugify }}">
     <div class="section-head">
       <h2 class="section-head__title">{{ section }}</h2>
-      <span class="section-head__rule" aria-hidden="true"></span>
+      <span class="section-head__count">{{ group.size }} {% if group.size == 1 %}entry{% else %}entries{% endif %}</span>
     </div>
 
-    <div class="grid grid--stamps">
+    <div class="grid">
       {%- for project in group -%}
         {%- assign card_img = project.image -%}
+        {%- assign card_thumb = project.thumbnail -%}
         {%- assign card_journal = nil -%}
         {%- assign card_status  = nil -%}
         {%- assign card_authors = nil -%}
@@ -58,15 +59,16 @@
 <section class="project-section">
   <div class="section-head">
     <h2 class="section-head__title">Other</h2>
-    <span class="section-head__rule" aria-hidden="true"></span>
+    <span class="section-head__count">{{ uncategorised.size }} {% if uncategorised.size == 1 %}entry{% else %}entries{% endif %}</span>
   </div>
-  <div class="grid grid--stamps">
+  <div class="grid">
     {%- for project in uncategorised -%}
       {%- assign card_type = "local" -%}
       {%- assign card_url  = project.url | relative_url -%}
       {%- assign card_name = project.name | default: project.title -%}
       {%- assign card_desc = project.description -%}
       {%- assign card_img  = project.image -%}
+      {%- assign card_thumb = project.thumbnail -%}
       {%- assign card_tools = project.tools -%}
       {%- assign external = false -%}
       {%- include projects/project-card.html -%}

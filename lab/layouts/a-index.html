@@ -1,0 +1,100 @@
+---
+layout: null
+title: "Layout A — The index"
+permalink: /lab/layouts/a/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+{% include head.html %}
+<style>
+body{background:var(--cream);margin:0}
+.ix{max-width:84rem;margin:0 auto;padding:0 var(--gutter)}
+.ix-top{display:flex;justify-content:space-between;align-items:baseline;padding:1.4rem 0;border-bottom:1px solid var(--fg)}
+.ix-brand{font:600 var(--step-1)/1 var(--font-display);color:var(--fg);letter-spacing:-.01em}
+.ix-nav{display:flex;gap:1.6rem;font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase}
+.ix-nav a{color:var(--fg);text-decoration:none}
+.ix-intro{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:3rem;padding:4.5rem 0 4rem;align-items:end}
+.ix-state{font:400 clamp(2.2rem,1.2rem + 3.2vw,4.4rem)/1.04 var(--font-display);letter-spacing:-.02em;color:var(--fg);margin:0;text-wrap:balance}
+.ix-state em{color:var(--blue);font-style:italic}
+.ix-side{display:grid;grid-template-columns:7rem 1fr;gap:1.2rem;align-items:end}
+.ix-port{position:relative;aspect-ratio:4/5;background:#fff;padding:5px;box-shadow:inset 0 0 0 1px var(--rule)}
+.ix-port>div{position:relative;width:100%;height:100%;overflow:hidden}
+.ix-port img{width:100%;height:100%;object-fit:cover;display:block}
+.ix-facts{font:400 var(--step--2)/1.7 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--fg-mute);margin:0;padding:0;list-style:none}
+.ix-facts b{color:var(--fg);font-weight:500}
+.ix-theme{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:3rem;border-top:1px solid var(--fg);padding:2rem 0 3rem}
+.ix-theme h2{font:400 var(--step-3)/1 var(--font-display);margin:0 0 .8rem;letter-spacing:-.02em}
+.ix-theme h2 small{display:block;font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;color:var(--fg-mute);margin-bottom:.8rem}
+.ix-theme p{font:400 var(--step--1)/1.5 var(--font-body);color:var(--fg-mute);margin:0;max-width:30ch}
+.ix-rows{list-style:none;margin:0;padding:0}
+.ix-row{display:grid;grid-template-columns:5.5rem 3.5rem minmax(0,1fr) 9rem 5rem;gap:1.2rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+.ix-row:first-child{border-top:1px solid var(--rule)}
+.ix-thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--cream-2)}
+.ix-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ix-yr,.ix-kind{font:500 var(--step--2) var(--font-ui);letter-spacing:.04em;color:var(--fg-mute);text-transform:uppercase}
+.ix-kind{text-align:right}
+.ix-t{font:400 var(--step-0)/1.25 var(--font-display);color:var(--fg);text-decoration:none}
+.ix-t span{display:block;font:400 var(--step--1)/1.4 var(--font-body);color:var(--fg-mute);margin-top:.15rem}
+.ix-foot{border-top:1px solid var(--fg);padding:1.4rem 0 3rem;display:flex;justify-content:space-between;font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-mute)}
+@media (max-width:52rem){
+ .ix-nav{display:none}
+ .ix-intro,.ix-theme{grid-template-columns:1fr;gap:1.6rem}
+ .ix-intro{padding:2.5rem 0}
+ .ix-row{grid-template-columns:4.5rem minmax(0,1fr);row-gap:.2rem}
+ .ix-thumb{grid-row:span 2}
+ .ix-yr{order:3}.ix-kind{display:none}.ix-row .venue{display:none}
+}
+</style>
+<body>
+{%- assign all = site.projects | sort: 'order' -%}
+{%- capture themes -%}
+Access|Media people can reach without sight.|Most of my research asks how blind and low-vision people can follow data, video and touchscreens — and what the media has to change to let them.|event-driven-spatiotemporal-media,blv-data-statistics-codesign,vibrotactile-touchscreen-modeling,travel-assistant-blv
+;Story|Tools for telling things.|Captions, AR walks and memory palaces: ways of putting words and space around an experience so it lands.|capsmith,ar-sculpture-garden,flap-memory-tool,watson-fellowship
+;Machines|Things with motors, skins and batteries.|Before HCI I built robots and instruments. I still do, mostly for fun.|legged-robots-cutaneous-inflation,silly-bots,dyson-airwrap-stand,high-altitude-balloon,portable-electrocardiogram,cyclic-voltammetry
+{%- endcapture -%}
+<div class="ix">
+  <header class="ix-top">
+    <span class="ix-brand">Saehui Hwang</span>
+    <nav class="ix-nav"><a>Work</a><a>Creative</a><a>Teaching</a><a>Watson</a><a>CV</a><a>Contact</a></nav>
+  </header>
+
+  <section class="ix-intro">
+    <h1 class="ix-state">I design <em>multimodal media</em> for learning, entertainment and accessibility.</h1>
+    <div class="ix-side">
+      <div class="ix-port"><div><img src="/assets/images/Saehui_Profile_square.png" alt="Saehui Hwang" data-press-plate></div></div>
+      <ul class="ix-facts">
+        <li><b>PhD candidate</b></li><li>Mechanical Eng., Stanford</li>
+        <li><b>Watson Fellow</b> 2023–24</li><li>BS EE, Caltech</li>
+      </ul>
+    </div>
+  </section>
+
+  {%- assign tlist = themes | split: ';' -%}
+  {%- for t in tlist -%}
+    {%- assign f = t | strip | split: '|' -%}
+    {%- assign slugs = f[3] | strip | split: ',' -%}
+    <section class="ix-theme">
+      <div>
+        <h2><small>0{{ forloop.index }} / {{ slugs.size }} entries</small>{{ f[0] | strip }}</h2>
+        <p>{{ f[2] }}</p>
+      </div>
+      <ul class="ix-rows">
+        {%- for s in slugs -%}{%- assign p = all | where: 'slug', s | first -%}{%- if p -%}
+        <li class="ix-row">
+          <div class="ix-thumb">{% if p.thumbnail %}<img src="{{ p.thumbnail }}" alt="">{% elsif p.image %}<img src="{{ p.image }}" alt="" data-press-plate>{% endif %}</div>
+          <span class="ix-yr">{{ p.year | default: '—' }}</span>
+          <a class="ix-t">{% if p.layout == 'publication' %}{{ p.title }}{% else %}{{ p.name }}<span>{{ p.description | strip_html | truncatewords: 14 }}</span>{% endif %}</a>
+          <span>{% if p.journal or p.status %}<span class="venue">{{ p.journal | default: p.status }}</span>{% endif %}</span>
+          <span class="ix-kind">{% if p.layout == 'publication' %}Paper{% else %}Project{% endif %}</span>
+        </li>
+        {%- endif -%}{%- endfor -%}
+      </ul>
+    </section>
+  {%- endfor -%}
+
+  <footer class="ix-foot"><span>© 2026 Saehui Hwang</span><span>Email · Scholar · GitHub · LinkedIn</span></footer>
+</div>
+{% include press.html %}
+</body>
+</html>

@@ -13,7 +13,7 @@ html {
 body {
   min-height: 100svh;
   background-color: var(--cream);
-  color: var(--ink);
+  color: var(--fg);
   font-family: var(--font-body);
   font-size: var(--step-0);
   line-height: 1.6;
@@ -79,7 +79,7 @@ hr { border: 0; border-top: 1px solid var(--rule); }
   font-family: var(--font-ui);
   font-size: var(--step--2);
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: .06em;
   text-transform: uppercase;
   transform: translateY(-300%);
   transition: transform var(--dur-2) var(--ease);

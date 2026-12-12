@@ -1,0 +1,99 @@
+---
+layout: null
+permalink: /lab/v2/capsmith/
+---
+{%- assign p = site.projects | where_exp: "x", "x.url contains 'capsmith'" | first -%}
+<!doctype html>
+<html lang="en">
+<head>
+<title>CapSmith — v2 prototype</title>
+{% include lab/v2-head.html %}
+</head>
+<body>
+{% include lab/v2-rail.html page='project' %}
+<main class="sheet">
+  <div class="gridlines" aria-hidden="true"><div>{% for i in (1..12) %}<span></span>{% endfor %}</div></div>
+
+  <header class="grid12 ph ph-head" data-stage-group>
+    <p class="crumb" data-stage><a href="/lab/v2/#research">Research</a> / {{ p.journal }}</p>
+    <h1 data-stage>CapSmith</h1>
+    <p class="sub" data-stage>Contextual refinement of additive text captions for video storytelling</p>
+    <div class="ph-meta" data-stage>
+      <dl>
+        <dt>Venue</dt><dd>{{ p.journal }} · {{ p.year }}</dd>
+        <dt>Authors</dt><dd>{% for a in p.authors %}{% if a contains 'Saehui' %}<b>{{ a }}</b>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+      </dl>
+      <div class="btns">
+        <a class="pill" href="{{ p.pdf }}">PDF</a>
+        <a class="pill pill--quiet" href="https://doi.org/{{ p.doi }}">ACM DL ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid12 ph ph-fig" data-stage-group>
+    <figure data-stage>
+      <img src="/assets/images/papers/capsmith-teaser.jpg" alt="The CapSmith interface: a script panel beside the video, with caption variations">
+    </figure>
+  </div>
+
+  {%- comment -%} The abstract, split into the beats it already has. Headings are drafts. {%- endcomment -%}
+  <section class="grid12 ph ph-sec">
+    <h2 data-stage>Captions that move the story<small>What they are</small></h2>
+    <div class="body" data-stage-group>
+      <p data-stage>Additive Text Captions (ATC) are powerful storytelling devices that extend video narratives by progressing story (“meanwhile...”), focusing attention (“HUGE!”), and providing unspoken context (“crashing”).</p>
+      <p data-stage>ATC authoring is difficult because it requires balancing creative decisions (word choice, tone, etc.) against practical constraints (timing, readability, visual harmony). Current video-editing interfaces treat text as timeline-bound assets, prioritizing temporal manipulation over narrative function.</p>
+    </div>
+  </section>
+
+  <section class="grid12 ph ph-sec">
+    <h2 data-stage>Help refining, not writing<small>What creators told us</small></h2>
+    <div class="body" data-stage-group>
+      <p data-stage>While LLMs can support creative writing, our formative study (n=8) showed creators resisted LLMs that write ATCs from scratch, citing control and authenticity concerns, but wanted help refining drafts.</p>
+    </div>
+  </section>
+
+  <section class="grid12 ph ph-sec">
+    <h2 data-stage>What we built<small>Two parts</small></h2>
+    <div class="body" data-stage-group>
+      <div class="ph-pair">
+        <div data-stage>
+          <svg class="pen" viewBox="-50 -40 100 80" aria-hidden="true">
+            <path pathLength="1" d="M-44 -26 H 8 V 18 H -44 Z"/>
+            <path pathLength="1" class="hot" d="M-38 8 H 2"/>
+            <path pathLength="1" d="M16 -26 H 44 V 18 H 16 Z"/>
+            <path pathLength="1" d="M21 -18 H 39 M21 -10 H 35 M21 -2 H 39 M21 6 H 31"/>
+          </svg>
+          <h6>Script panel</h6>
+          <p>Externalizes narrative structure, so a caption is read against the story around it.</p>
+        </div>
+        <div data-stage>
+          <svg class="pen" viewBox="-50 -40 100 80" aria-hidden="true">
+            <path pathLength="1" d="M-40 -30 H 20 V -16 H -40 Z"/>
+            <path pathLength="1" class="hot" d="M-30 -8 H 30 V 6 H -30 Z"/>
+            <path pathLength="1" d="M-20 14 H 40 V 28 H -20 Z"/>
+            <path pathLength="1" d="M-34 -23 H 6 M-24 -1 H 18 M-14 21 H 26"/>
+          </svg>
+          <h6>Variation from example</h6>
+          <p>Proposes variants grounded in inferred intent and context.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid12 ph ph-sec">
+    <h2 data-stage>What we found<small>A comparative study, n=10</small></h2>
+    <div class="body" data-stage-group>
+      <p data-stage>The script panel contextualized ATCs against the narrative, and the variation-from-example workflow supported refinement without requiring creators to articulate tacit intent while preserving authorship.</p>
+    </div>
+  </section>
+
+  <nav class="grid12 ph ph-next" aria-label="Next">
+    <a href="/projects/blv-data-statistics-codesign.html" data-stage><small>Next paper</small><b>Promoting comprehension and engagement in introductory statistics for blind and low-vision students</b></a>
+  </nav>
+  <div style="height:30px"></div>
+</main>
+<button class="gridkey" type="button" aria-pressed="false">Grid <kbd>G</kbd></button>
+<script src="/lab/paper/motifs.js"></script>
+<script src="/lab/v2/v2.js?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>

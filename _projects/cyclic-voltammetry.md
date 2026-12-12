@@ -4,7 +4,15 @@ category: Misc Projects
 name: Open Source Hardware - Cyclic Voltammetry
 tools: [Arduino, Python]
 image: https://github.com/saehuihwang/cyclic_voltammetry/blob/main/media/CV_schematic_bb.png?raw=true
+thumbnail: /assets/images/paper/cyclic-voltammetry.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 description: An arduino based cyclic voltametry instrument (CV)
+# The grid on the home page: `tags` are the filters, `photos` the
+# pictures (the first is the big one, up to three more go in the strip).
+tags: [Hardware]
+photos:
+  - "https://github.com/saehuihwang/cyclic_voltammetry/blob/main/media/CV_schematic_bb.png?raw=true"
+  - "https://github.com/saehuihwang/cyclic_voltammetry/blob/main/media/UI.png?raw=true"
+  - "https://github.com/saehuihwang/cyclic_voltammetry/blob/main/media/scan_rate.png?raw=true"
 ---
 
 # Open Source Hardware Project : Cyclic Voltammetry

@@ -1,83 +1,82 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  A paper, on the same 12-column grid as every project. The title
+  splits at its colon when the part before it is a name ("CapSmith:
+  Contextual refinement…"): the name is the heading, the rest the
+  subtitle. Facts sit in the right-hand columns.
+  `teaser:` in front matter is the wide figure under the head
+  (falls back to `image:`).
+{%- endcomment -%}
+{%- assign t_name = page.title | split: ':' | first | strip -%}
+{%- assign t_name_len = t_name | size -%}
+{%- if page.title contains ':' and t_name_len <= 26 -%}
+  {%- assign t_sub = page.title | remove_first: t_name | remove_first: ':' | strip -%}
+{%- else -%}
+  {%- assign t_name = page.title | strip -%}
+  {%- assign t_sub = '' -%}
+{%- endif -%}
+{%- assign t_len = t_name | size -%}
+{%- assign venue = page.journal | default: page.status -%}
 
-<div class="shell">
-  <header class="page-head">
-    <h1 class="page-head__title page-head__title--paper">{{ page.title }}</h1>
-
-    <p class="card__authors" style="margin-top: var(--sp-4); max-width: 60ch">
-      {%- for auth in page.authors -%}
-        {%- if auth contains "Saehui Hwang" -%}<b>{{ auth }}</b>{%- else -%}{{ auth }}{%- endif -%}
-        {%- unless forloop.last -%}, {% endunless -%}
-      {%- endfor -%}
-    </p>
-
-    <div class="page-head__meta">
-      {%- if page.year -%}<span class="tag tag--quiet">{{ page.year }}</span>{%- endif -%}
-      {%- if page.status -%}<span class="tag tag--accent">{{ page.status }}</span>{%- endif -%}
-      {%- if page.journal -%}
-        {%- if page.journal contains 'xiv' -%}
-          <span class="tag tag--teal">Preprint · {{ page.journal }}</span>
-        {%- else -%}
-          <span class="tag tag--teal">{{ page.journal }}</span>
-        {%- endif -%}
-      {%- endif -%}
-      {%- if page.doi -%}
-        <a class="tag" href="https://doi.org/{{ page.doi }}" target="_blank" rel="noopener">DOI {{ page.doi }}</a>
-      {%- endif -%}
-    </div>
-
+{% include gridlines.html %}
+<header class="grid12 ph ph-head" data-stage-group>
+  <p class="crumb" data-stage><a href="{{ '/#research' | relative_url }}">Research</a>{% if venue %} / {{ venue }}{% endif %}</p>
+  <h1 data-stage{% if t_len > 26 %} class="is-long"{% endif %}>{{ t_name }}</h1>
+  {%- if t_sub != '' -%}<p class="sub" data-stage>{{ t_sub }}</p>{%- endif -%}
+  <div class="ph-meta" data-stage>
+    <dl>
+      {%- if venue -%}<dt>Venue</dt><dd>{% if page.journal contains 'xiv' %}Preprint · {% endif %}{{ venue }}{% if page.year %} · {{ page.year }}{% endif %}</dd>{%- endif -%}
+      <dt>Authors</dt><dd>{%- for a in page.authors -%}{%- if a contains 'Saehui Hwang' -%}<b>{{ a }}</b>{%- else -%}{{ a }}{%- endif -%}{%- unless forloop.last -%}, {% endunless -%}{%- endfor -%}</dd>
+      {%- if page.doi -%}<dt>DOI</dt><dd><a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a></dd>{%- endif -%}
+    </dl>
     {%- if page.buttons -%}
-    <div class="cluster" style="margin-top: var(--sp-5)">
+    <div class="btns">
       {%- for button in page.buttons -%}
-        {%- comment -%} Absolute paths and URLs are used as-is; a bare
-          filename is still resolved against the papers folder. {%- endcomment -%}
-        {%- if button.link contains "http" -%}
-          {%- assign blink = button.link -%}
-        {%- elsif button.link contains "/" -%}
-          {%- assign blink = button.link | relative_url -%}
-        {%- else -%}
-          {%- assign blink = button.link | prepend: '/assets/pdf/papers/' | relative_url -%}
-        {%- endif -%}
-        <a class="btn" href="{{ blink }}">
-          {%- if button.icon -%}<i class="{{ button.icon }}" aria-hidden="true"></i>{%- endif -%}
-          {{ button.name }}
-        </a>
+        {%- if button.link contains "http" -%}{%- assign blink = button.link -%}
+        {%- elsif button.link contains "/" -%}{%- assign blink = button.link | relative_url -%}
+        {%- else -%}{%- assign blink = button.link | prepend: '/assets/pdf/papers/' | relative_url -%}{%- endif -%}
+        <a class="pill{% unless forloop.first %} pill--quiet{% endunless %}" href="{{ blink }}">{{ button.name }}{% if button.link contains "http" %} ↗{% endif %}</a>
       {%- endfor -%}
     </div>
     {%- endif -%}
-  </header>
-
-  <div class="reading">
-    <aside class="rail" data-toc>
-      <nav class="toc" aria-label="On this page">
-        <p class="toc__title">On this page</p>
-        <div class="toc__list" data-toc-list></div>
-      </nav>
-    </aside>
-
-    <article class="reading__body prose" data-toc-source>
-      {%- if page.notes -%}
-        {%- for note in page.notes -%}<p class="text-muted"><em>{{ note }}</em></p>{%- endfor -%}
-      {%- endif -%}
-
-      {%- if page.summary -%}
-        <h2 id="non-expert-summary">Non-expert summary</h2>
-        <p>{{ page.summary }}</p>
-      {%- endif -%}
-
-      {%- if page.abstract -%}
-        <h2 id="abstract">Abstract</h2>
-        <p>{{ page.abstract }}</p>
-      {%- endif -%}
-
-      {{ content }}
-
-      {%- if page.pdf -%}
-        <h2 id="full-text">Full text</h2>
-        {% include elements/pdf.html src=page.pdf title=page.title %}
-      {%- endif -%}
-    </article>
   </div>
+</header>
+
+{%- assign teaser = page.teaser | default: page.image -%}
+{%- if teaser -%}
+<div class="grid12 ph ph-fig" data-stage-group>
+  <figure data-stage><img src="{{ teaser | relative_url }}" alt="{{ page.teaser_alt | default: '' }}"></figure>
 </div>
+{%- endif -%}
+
+{%- if page.notes -%}
+<section class="grid12 ph ph-intro"><div class="body prose" data-stage>{%- for note in page.notes -%}<p class="text-muted"><em>{{ note }}</em></p>{%- endfor -%}</div></section>
+{%- endif -%}
+
+{%- if page.summary -%}
+<section class="grid12 ph ph-sec">
+  <h2 id="summary" data-stage>Non-expert summary</h2>
+  <div class="body prose" data-stage><p>{{ page.summary }}</p></div>
+</section>
+{%- endif -%}
+
+{%- if page.abstract -%}
+<section class="grid12 ph ph-sec">
+  <h2 id="abstract" data-stage>Abstract</h2>
+  <div class="body prose" data-stage><p>{{ page.abstract }}</p></div>
+</section>
+{%- endif -%}
+
+{% include split.html body=content %}
+
+{%- if page.pdf -%}
+<section class="grid12 ph ph-sec ph-sec--wide">
+  <h2 id="full-text" data-stage>Full text</h2>
+  <div class="body" data-stage>{% include elements/pdf.html src=page.pdf title=page.title %}</div>
+</section>
+{%- endif -%}
+
+{% include ph-next.html %}
+<button class="gridkey" type="button" aria-pressed="false">Grid <kbd>G</kbd></button>

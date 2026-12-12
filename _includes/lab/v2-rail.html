@@ -1,0 +1,25 @@
+{%- comment -%} The rail, after Venice: a mark, the pages, and what it's like here right now. {%- endcomment -%}
+<aside class="rail">
+  <a href="/lab/v2/" aria-label="Saehui Hwang, home">
+    {%- comment -%} A crafter's mark: scissors, drawn in one pen line, orange pivot. {%- endcomment -%}
+    <svg class="rail__mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <circle cx="8" cy="25.5" r="4.6"/><circle cx="16.5" cy="29.2" r="3.6"/>
+      <path d="M11.4 22.4 C 17 17, 23 11, 31 5.6"/><path d="M19.4 27 C 21.5 20, 25.5 13, 30.6 8.4"/>
+      <circle cx="18.1" cy="17.4" r="1.1" fill="#E96629" stroke="none"/>
+    </svg>
+  </a>
+  <nav class="rail__nav" aria-label="Pages">
+    <i class="rail__dot" aria-hidden="true"></i>
+    <a href="/lab/v2/#hello" data-spy="hello" {% if include.page == 'home' %}aria-current="page"{% endif %}>Home</a>
+    <a href="/lab/v2/#research" data-spy="research" {% if include.page == 'project' %}aria-current="page"{% endif %}>Research</a>
+    <a href="/lab/v2/#built" data-spy="built">Projects</a>
+    <a href="/lab/v2/films/" data-spy="films" {% if include.page == 'films' %}aria-current="page"{% endif %}>Films</a>
+    <a href="/watson/">Watson year</a>
+    <a href="/assets/pdf/resume.pdf">CV</a>
+  </nav>
+  <div class="rail__now">
+    Right now at Stanford
+    <b><span class="sky" aria-hidden="true"></span><span class="clock">—</span></b>
+    <span>making <i>something out of paper</i></span>
+  </div>
+</aside>

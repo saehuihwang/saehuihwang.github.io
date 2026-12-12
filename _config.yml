@@ -12,14 +12,23 @@ plugins:
   - jemoji
 
 ### Navbar Settings ###
-# The header is this list, in order. `url` can be a page, a section
-# anchor, or a file. Nothing else appears in the header.
+# The rail is this list, in order. `url` can be a page, a section
+# anchor, or a file. `spy` is the id of the home-page section that
+# lights the item while you scroll past it. Nothing else appears in it.
 nav:
+  - title: Home
+    url: /
+    spy: hello
   - title: Research
-    url: /projects/#research
-  - title: Creative Projects
+    url: /#research
+    spy: research
+  - title: Projects
+    url: /#projects
+    spy: projects
+  - title: Films
     url: /videography/
-  - title: Résumé
+    spy: films
+  - title: CV
     url: /assets/pdf/resume.pdf
 
 

@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{%- comment -%}
+  Films, after NEON: each one a full-bleed still under one title
+  treatment. The list is `films:` in the page's front matter; the
+  page's own content (the crafts) follows the films.
+{%- endcomment -%}
+<h1 class="visually-hidden">{{ page.title }}</h1>
+<div class="films">
+  {%- for f in page.films -%}
+  {%- assign plain = f.title | replace: '|', ' ' -%}
+  <article class="film" id="f-{{ f.id }}" style="--c: {{ f.c }}" data-id="{{ f.id }}" aria-label="{{ plain }}">
+    <div class="film__still">
+      <img src="{% if f.still %}{{ f.still | relative_url }}{% else %}https://i.ytimg.com/vi/{{ f.id }}/maxres{{ f.frame | default: 2 }}.jpg{% endif %}" alt="" {% unless forloop.first %}loading="lazy"{% endunless %}
+           onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ f.id }}/hqdefault.jpg'">
+    </div>
+    <div class="film__copy">
+      <span class="film__chip">{{ f.kind }}</span>
+      <h2 class="film__title">{%- assign lines = f.title | split: '|' -%}{%- for l in lines -%}<span class="ln"><span>{{ l }}</span></span>{%- endfor -%}</h2>
+      <p class="film__where">{{ f.place }}</p>
+    </div>
+    <button class="film__play" type="button" aria-label="Play {{ plain }}">
+      <svg viewBox="0 0 54 62" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2 L52 31 L2 60 Z"/></svg>
+    </button>
+    <noscript><a class="film__chip" style="position:absolute;right:24px;bottom:34px;z-index:2" href="https://www.youtube.com/watch?v={{ f.id }}">Watch on YouTube</a></noscript>
+  </article>
+  {%- endfor -%}
+  <div class="film__dots" aria-hidden="true">{% for f in page.films %}<i></i>{% endfor %}</div>
+</div>
+
+<div class="col sec prose" data-stage-group>
+  {{ content }}
+</div>

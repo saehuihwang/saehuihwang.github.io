@@ -1,67 +1,50 @@
-/* ---------- Postage-stamp cards ----------
-   Perforated edges are four repeating radial-gradient masks
-   intersected. Browsers without mask-composite union the layers
-   instead, which resolves to a plain rectangle — so the card
-   degrades to a clean edge rather than breaking. */
+/* ---------- Work cards ----------
+   Plain paper. No perforations: these are ink stamps, not postage.
+   The mark a card carries is struck by press-mount.js and sits in
+   .card__body, where it says something. */
 
 .card {
-  --perf: 10px;
-  --step: 19px;
   display: flex;
   flex-direction: column;
   text-decoration: none;
   color: var(--fg);
   background: var(--paper);
   padding: 9px 9px 0;
-  transition: transform var(--dur-2) var(--ease), filter var(--dur-2) var(--ease);
-  filter: drop-shadow(0 2px 4px rgba(22,35,58,.10));
-
-  -webkit-mask:
-    radial-gradient(circle calc(var(--perf)/2) at 50% 0,    #0000 97%, #000) 50% 0    / var(--step) 100% repeat-x,
-    radial-gradient(circle calc(var(--perf)/2) at 50% 100%, #0000 97%, #000) 50% 100% / var(--step) 100% repeat-x,
-    radial-gradient(circle calc(var(--perf)/2) at 0 50%,    #0000 97%, #000) 0 50%    / 100% var(--step) repeat-y,
-    radial-gradient(circle calc(var(--perf)/2) at 100% 50%, #0000 97%, #000) 100% 50% / 100% var(--step) repeat-y;
-  -webkit-mask-composite: source-in;
-          mask-composite: intersect;
-  mask:
-    radial-gradient(circle calc(var(--perf)/2) at 50% 0,    #0000 97%, #000) 50% 0    / var(--step) 100% repeat-x,
-    radial-gradient(circle calc(var(--perf)/2) at 50% 100%, #0000 97%, #000) 50% 100% / var(--step) 100% repeat-x,
-    radial-gradient(circle calc(var(--perf)/2) at 0 50%,    #0000 97%, #000) 0 50%    / 100% var(--step) repeat-y,
-    radial-gradient(circle calc(var(--perf)/2) at 100% 50%, #0000 97%, #000) 100% 50% / 100% var(--step) repeat-y;
-  mask-composite: intersect;
+  /* A hairline, not a shadow. Drawn as an inset box-shadow so it stays
+     true at fractional device pixel ratios instead of thickening. */
+  box-shadow: inset 0 0 0 1px var(--rule);
+  transition: box-shadow var(--dur-2) var(--ease);
 }
 
 .card:hover, .card:focus-visible {
-  transform: translateY(-5px);
-  filter: drop-shadow(0 8px 16px rgba(22,35,58,.18));
+  box-shadow: inset 0 0 0 1px var(--fg-mute);
 }
 
-/* ---- Duotone image plate ----
-   Blue behind, greyscale photo screened over it: blacks become the
-   blue, whites stay paper. */
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
+
+/* ---- Image plate ----
+   The frame only. The separation itself is generated from the saved
+   riso config; the photograph underneath stays in the DOM and shows
+   on hover and on focus. */
 .card__media {
-  position: relative;          /* the empty-plate halftone anchors to this */
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--blue);
 }
 .card__media img {
   width: 100%; height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.45) brightness(.72);
-  mix-blend-mode: screen;
-  transition: filter var(--dur-3) var(--ease);
 }
-.card:hover .card__media img { filter: none; mix-blend-mode: normal; }
 
-.card__media--empty { display: grid; place-items: center; }
+.card__media--empty { display: grid; place-items: center; background: var(--cream-3); }
 .card__media--empty .halftone {
   position: absolute;
   inset: 0;
-  --halftone-ink: var(--paper);
+  --halftone-ink: var(--fg-mute);
   --halftone-size: 10px;
-  --halftone-opacity: .55;
-  mix-blend-mode: normal;
+  --halftone-opacity: .4;
+  mix-blend-mode: multiply;
 }
 
 .card__body {
@@ -75,20 +58,32 @@
 .card__title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--step-1);
-  line-height: 1.05;
-  letter-spacing: -.02em;
-  color: var(--blue);
+  /* One size for every card, paper or project, so a row reads as a row */
+  font-size: var(--step-card);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  color: var(--fg);
   transition: color var(--dur-2) var(--ease);
 }
-.card:hover .card__title { color: var(--orange); }
+.card:hover .card__title { color: var(--accent); }
 
-.card--paper .card__title { font-size: var(--step-0); line-height: 1.2; }
+
+/* Tools are facts about the work, not things to press: a quiet line */
+.card__meta {
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--step--2);
+  letter-spacing: .04em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+}
 
 .card__desc, .card__authors {
-  font-size: var(--step--2);
+  font-size: var(--step--1);
   color: var(--fg-mute);
-  font-family: var(--font-ui);
+  font-family: var(--font-body);
   line-height: 1.45;
 }
 
@@ -103,7 +98,7 @@
   gap: var(--sp-3);
   font-family: var(--font-ui);
   font-size: var(--step--2);
-  letter-spacing: .1em;
+  letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--fg-mute);
 }
@@ -112,7 +107,7 @@
   font-size: var(--step-1);
   letter-spacing: -.01em;
   text-transform: none;
-  color: var(--blue);
+  color: var(--fg);
 }
 
 /* Project stamps carry only the denomination; blog cards keep a date too */
@@ -124,7 +119,7 @@
   font-family: var(--font-ui);
   font-size: var(--step--2);
   font-weight: 500;
-  letter-spacing: .08em;
+  letter-spacing: .04em;
   text-transform: uppercase;
   padding: .18rem .6rem;
   border: var(--border) solid var(--rule);
@@ -137,7 +132,7 @@
 }
 a.tag:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
 .tag--accent { color: var(--blue); border-color: var(--blue-soft); background: var(--blue-soft); }
-.tag--teal   { color: var(--ink); border-color: var(--orange); background: var(--orange-soft); }
+.tag--teal   { color: var(--fg); border-color: var(--orange); background: var(--orange-soft); }
 .tag--quiet  { color: var(--fg-mute); }
 
 /* Image-less stamps sit next to each other; vary the screen so they

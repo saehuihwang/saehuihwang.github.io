@@ -4,7 +4,14 @@ category: Misc Projects
 name: Augmented Reality based Memory Tool
 tools: [Unity]
 image: /assets/images/FLAP-16-9-min.png
+thumbnail: /assets/images/paper/flap-memory-tool.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 description: We live, think, and remember in a 3D world – so why are we still using a 2D surface to store, collect, and sort our thoughts? 
+# The grid on the home page: `tags` are the filters, `photos` the
+# pictures (the first is the big one, up to three more go in the strip).
+tags: [AR]
+year: 2024
+photos:
+  - "/assets/images/FLAP-16-9-min.png"
 ---
 # 2024 Immerse the Bay Hackathon - Stanford
 

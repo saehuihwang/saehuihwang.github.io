@@ -1,0 +1,25 @@
+{%- comment -%}
+  Research: one row per paper, each with the pen drawing of its
+  papercut object. Order comes from each project's `order:`.
+{%- endcomment -%}
+{%- assign all = site.projects | sort: 'order' -%}
+<ul class="works" data-stage-group>
+  {%- for p in all -%}{%- if p.category == 'Research' -%}
+  {%- assign slug = p.url | split: '/' | last | remove: '.html' -%}
+  <li data-stage>
+    <a class="work" href="{{ p.url | relative_url }}">
+      {% include pen.html slug=slug %}
+      <div>
+        <span class="work__venue">{{ p.journal | default: p.status }}{% if p.year %} <span>· {{ p.year }}</span>{% endif %}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{%- assign others = '' -%}
+          {%- for a in p.authors -%}{%- unless a contains 'Saehui' -%}
+            {%- if others != '' -%}{%- assign others = others | append: ', ' -%}{%- endif -%}
+            {%- assign others = others | append: a -%}
+          {%- endunless -%}{%- endfor -%}
+          {%- if others != '' -%}With {{ others }}{%- else -%}Sole author{%- endif %} <span class="work__go" aria-hidden="true">→</span></p>
+      </div>
+    </a>
+  </li>
+  {%- endif -%}{%- endfor -%}
+</ul>

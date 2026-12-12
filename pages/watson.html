@@ -1,71 +1,18 @@
 ---
-layout: default
-title: My Watson Year
+layout: null
 permalink: /watson/
-weight: 6
+sitemap: false
 ---
-{%- comment -%}
-  All wording, photos and map coordinates live in _data/watson.yml.
-  To add a country, add an entry to `stops` there — the layout
-  alternates sides automatically. Nothing here needs editing.
-{%- endcomment -%}
-
-{%- assign w = site.data.watson -%}
-
-<div class="watson-hero">
-  <div class="shell watson-hero__grid">
-    <div class="fellow-info">
-      <h3>{{ w.fellowship.label }}</h3>
-      {{ w.fellowship.quote }}
-    </div>
-    <div class="panel-body">
-      <h4>{{ w.project.kicker }}</h4>
-      <h1>{{ w.project.title }}</h1>
-      <p>{{ w.project.countries }}</p>
-    </div>
-  </div>
-</div>
-
-<div class="shell">
-
-  {%- comment -%} Opening note {%- endcomment -%}
-  <section class="journey-note">
-    <div class="journey-note__photo">
-      <img src="{{ w.intro.photo | relative_url }}" alt="{{ w.intro.alt }}" loading="lazy">
-    </div>
-    <div class="journey-note__text">
-      {%- for p in w.intro.paragraphs -%}<p>{{ p }}</p>{%- endfor -%}
-    </div>
-  </section>
-
-  {%- comment -%} One block per stop, alternating sides {%- endcomment -%}
-  {%- for stop in w.stops -%}
-    {%- assign flip = forloop.index0 | modulo: 2 -%}
-    <section class="journey-block{% if flip == 1 %} journey-block--flip{% endif %}">
-      <div class="journey-block__text">
-        {%- for p in stop.paragraphs -%}<p>{{ p }}</p>{%- endfor -%}
-      </div>
-      <figure class="journey-block__media">
-        <div class="map-image-container">
-          <img class="img-circle-map" loading="lazy"
-               src="{{ stop.map | relative_url }}"
-               alt="Map showing {{ stop.place }}">
-          <img class="img-circle-photo" loading="lazy"
-               src="{{ stop.photo | relative_url }}" alt="{{ stop.alt }}">
-        </div>
-        <figcaption>{{ stop.place }}</figcaption>
-      </figure>
-    </section>
-  {%- endfor -%}
-
-  {%- comment -%} Closing note {%- endcomment -%}
-  <section class="journey-note journey-note--flip">
-    <div class="journey-note__photo">
-      <img src="{{ w.outro.photo | relative_url }}" alt="{{ w.outro.alt }}" loading="lazy">
-    </div>
-    <div class="journey-note__text">
-      {%- for p in w.outro.paragraphs -%}<p>{{ p }}</p>{%- endfor -%}
-    </div>
-  </section>
-
-</div>
+{%- comment -%} The Watson year is one of the projects now; old links land there. {%- endcomment -%}
+{%- assign w = site.projects | where_exp: "p", "p.url contains 'watson-fellowship'" | first -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My Watson Year · {{ site.title }}</title>
+  <link rel="canonical" href="{{ w.url | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ w.url | relative_url }}">
+  <meta name="robots" content="noindex">
+</head>
+<body><p>This page moved to <a href="{{ w.url | relative_url }}">My Watson Year</a>.</p></body>
+</html>

@@ -1,0 +1,37 @@
+{%- comment -%}
+  Lays rendered markdown onto the project grid: each top-level
+  heading (## if there are any, else ###) becomes a section with the
+  heading held in the left five columns and its text in the right
+  six. Whatever comes before the first heading goes first, text on
+  the right and pictures across the whole grid.
+    {% include split.html body=some_html %}
+{%- endcomment -%}
+{%- assign sp_body = include.body -%}
+{%- assign sp_open = '' -%}
+{%- if sp_body contains '<h2' -%}{%- assign sp_open = '<h2' -%}{%- assign sp_close = '</h2>' -%}
+{%- elsif sp_body contains '<h3' -%}{%- assign sp_open = '<h3' -%}{%- assign sp_close = '</h3>' -%}
+{%- endif -%}
+
+{%- if sp_open == '' -%}
+  {%- assign sp_parts = sp_body | split: '<!--never-->' -%}
+{%- else -%}
+  {%- assign sp_parts = sp_body | split: sp_open -%}
+{%- endif -%}
+
+{%- for part in sp_parts -%}
+  {%- if forloop.first -%}
+    {%- assign sp_intro = part | strip -%}
+    {%- if sp_intro != '' -%}
+    <section class="grid12 ph ph-intro">
+      <div class="body prose" data-stage>{{ part }}</div>
+    </section>
+    {%- endif -%}
+  {%- else -%}
+    {%- assign sp_head = part | split: sp_close | first -%}
+    {%- assign sp_rest = part | remove_first: sp_head | remove_first: sp_close -%}
+    <section class="grid12 ph ph-sec">
+      <h2 data-stage{{ sp_head }}</h2>
+      <div class="body prose" data-stage>{{ sp_rest }}</div>
+    </section>
+  {%- endif -%}
+{%- endfor -%}

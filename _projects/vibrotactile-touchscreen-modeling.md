@@ -3,6 +3,8 @@ order: 4
 category: Research
 layout: publication
 image: /assets/images/papers/vibrotactile-thumb.png
+teaser: /assets/images/papers/vibrotactile-overview.png
+thumbnail: /assets/images/paper/vibrotactile-touchscreen-modeling.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 pdf: /assets/pdf/papers/vibrotactile-modeling-chi25ea.pdf
 title: "Computational Modeling of Non-Visual Vibrotactile Touchscreen Exploration"
 year: 2025

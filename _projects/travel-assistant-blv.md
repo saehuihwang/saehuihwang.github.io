@@ -4,7 +4,15 @@ category: Misc Projects
 name: AI Powered Travel Assistant for BLV
 tools: [HTML, Javascript, chatGPT]
 image: /assets/images/AVEC/Project Slides/ME331ProjectSlides-33.jpg
+thumbnail: /assets/images/paper/travel-assistant-blv.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 description: With a fully BLV-accessible user interface, the traveler can use AVEC to generate a personalized, accessibility-centric itinerary and ask an AI chat assistant any questions that they may have.
+# The grid on the home page: `tags` are the filters, `photos` the
+# pictures (the first is the big one, up to three more go in the strip).
+tags: [Visual Design]
+photos:
+  - "/assets/images/AVEC/Project Slides/ME331ProjectSlides-29.jpg"
+  - "/assets/images/AVEC/Project Slides/ME331ProjectSlides-33.jpg"
+  - "/assets/images/AVEC/Project Slides/ME331ProjectSlides-30.jpg"
 ---
 
 # A fully BLV-accessible UI that provides customized accessibility-centric itinerary

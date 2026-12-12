@@ -3,6 +3,8 @@ order: 2
 category: Research
 layout: publication
 image: /assets/images/papers/capsmith-thumb.jpg
+teaser: /assets/images/papers/capsmith-teaser.jpg
+thumbnail: /assets/images/paper/capsmith.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 pdf: /assets/pdf/papers/capsmith-cc26.pdf
 title: "CapSmith: Contextual Refinement of Additive Text Captions for Video Storytelling"
 year: 2026

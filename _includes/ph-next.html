@@ -1,0 +1,12 @@
+{%- comment -%} The next project in the same group, wrapping round to the first. {%- endcomment -%}
+{%- assign nx_group = site.projects | where: 'category', page.category | sort: 'order' -%}
+{%- assign nx = nx_group | first -%}
+{%- for p in nx_group -%}{%- if p.url == page.url -%}
+  {%- assign nx_i = forloop.index -%}
+{%- endif -%}{%- endfor -%}
+{%- if nx_i and nx_i < nx_group.size -%}{%- assign nx = nx_group[nx_i] -%}{%- endif -%}
+{%- if nx and nx.url != page.url -%}
+<nav class="grid12 ph ph-next" aria-label="Next">
+  <a href="{{ nx.url | relative_url }}" data-stage><small>{% if page.category == 'Research' %}Next paper{% else %}Next project{% endif %}</small><b>{{ nx.name | default: nx.title }} <span aria-hidden="true">→</span></b></a>
+</nav>
+{%- endif -%}

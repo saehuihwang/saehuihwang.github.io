@@ -1,0 +1,105 @@
+---
+layout: null
+title: "Layout C — The front page"
+permalink: /lab/layouts/c/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+{% include head.html %}
+<style>
+body{background:var(--cream);margin:0}
+.fp{max-width:84rem;margin:0 auto;padding:0 var(--gutter)}
+.fp-strip{display:flex;justify-content:space-between;padding:.9rem 0;font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-mute)}
+.fp-strip nav{display:flex;gap:1.4rem}.fp-strip a{color:var(--fg)}
+.fp-mast{border-top:3px double var(--fg);border-bottom:1px solid var(--fg);padding:1.6rem 0 1.2rem;display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:2rem;align-items:end}
+.fp-name{font:600 clamp(3.4rem,1rem + 8vw,9rem)/.88 var(--font-display);letter-spacing:-.035em;margin:0;color:var(--fg)}
+.fp-dek{font:400 var(--step-0)/1.45 var(--font-body);color:var(--fg-mute);margin:0;padding-bottom:.4rem}
+.fp-dek b{display:block;font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--fg);margin-bottom:.4rem}
+.fp-lead{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0;border-bottom:1px solid var(--fg)}
+.fp-story{padding:2rem 2.4rem 2.4rem 0;border-right:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.8rem;align-items:start}
+.fp-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fff}
+.fp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.fp-kick{font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--orange);margin:0 0 .7rem}
+.fp-kick span{color:var(--fg-mute)}
+.fp-hl{font:400 var(--step-3)/1.02 var(--font-display);letter-spacing:-.02em;margin:0 0 1rem;color:var(--fg)}
+.fp-sf{font:400 var(--step-0)/1.5 var(--font-body);color:var(--fg-mute);margin:0 0 1rem}
+.fp-by{font:500 var(--step--2)/1.6 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--fg-mute)}
+.fp-also{padding:2rem 0 2rem 2.4rem}
+.fp-also h2{font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;margin:0 0 .6rem;color:var(--fg)}
+.fp-also article{padding:1rem 0;border-top:1px solid var(--rule)}
+.fp-also h3{font:400 var(--step-1)/1.15 var(--font-display);margin:.45rem 0 0;letter-spacing:-.01em}
+.fp-sec{display:flex;justify-content:space-between;align-items:baseline;padding:2.6rem 0 1.2rem}
+.fp-sec h2{font:400 var(--step-2)/1 var(--font-display);margin:0}
+.fp-sec span{font:500 var(--step--2) var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-mute)}
+.fp-shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.6rem;padding-bottom:2.6rem;border-bottom:1px solid var(--fg)}
+.fp-shop article:first-child{grid-column:span 2;grid-row:span 2}
+.fp-shop article:first-child h3{font-size:var(--step-2)}
+.fp-shop .fp-img{aspect-ratio:3/2;margin-bottom:.7rem}
+.fp-shop h3{font:400 var(--step-0)/1.2 var(--font-display);margin:0 0 .3rem}
+.fp-shop p{font:400 var(--step--1)/1.45 var(--font-body);color:var(--fg-mute);margin:0}
+.fp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:2rem 0 3rem}
+.fp-cols section{padding:0 1.8rem;border-left:1px solid var(--rule)}
+.fp-cols section:first-child{padding-left:0;border-left:0}
+.fp-cols .fp-img{aspect-ratio:16/9;margin:.8rem 0}
+.fp-cols h3{font:400 var(--step-1)/1.15 var(--font-display);margin:0}
+.fp-cols p:not(.fp-kick){font:400 var(--step--1)/1.5 var(--font-body);color:var(--fg-mute);margin:.4rem 0 0}
+@media (max-width:56rem){
+ .fp-strip nav{display:none}
+ .fp-mast,.fp-lead,.fp-story,.fp-cols{grid-template-columns:1fr}
+ .fp-story{padding-right:0;border-right:0}
+ .fp-also{padding-left:0}
+ .fp-shop{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fp-cols section{padding:1.2rem 0;border-left:0;border-top:1px solid var(--rule)}
+}
+</style>
+<body>
+{%- assign research = site.projects | where: 'category', 'Research' | sort: 'order' -%}
+{%- assign misc = site.projects | where: 'category', 'Misc Projects' | sort: 'order' -%}
+{%- assign lead = research | where: 'slug', 'capsmith' | first -%}
+<div class="fp">
+  <div class="fp-strip"><span>Stanford, California · Updated December 2026</span><nav><a>Research</a><a>Workshop</a><a>Creative</a><a>Watson</a><a>CV</a></nav></div>
+  <header class="fp-mast">
+    <h1 class="fp-name">Saehui Hwang</h1>
+    <p class="fp-dek"><b>PhD candidate, Stanford ME</b>Designing multimodal media for learning, entertainment, and accessibility.</p>
+  </header>
+
+  <div class="fp-lead">
+    <article class="fp-story">
+      <div class="fp-img"><img src="{{ lead.thumbnail | default: lead.image }}" alt=""></div>
+      <div>
+        <p class="fp-kick">New paper <span>· {{ lead.journal }}</span></p>
+        <h2 class="fp-hl">{{ lead.title | split: ':' | first }}</h2>
+        <p class="fp-sf">{{ lead.abstract | strip_html | truncatewords: 38 }}</p>
+        <p class="fp-by">{{ lead.authors | join: ' · ' }}</p>
+      </div>
+    </article>
+    <aside class="fp-also">
+      <h2>Also published</h2>
+      {%- for p in research -%}{%- if p.slug != 'capsmith' -%}
+      <article><span class="venue">{{ p.journal | default: p.status }}</span><h3>{{ p.title | truncatewords: 11 }}</h3></article>
+      {%- endif -%}{%- endfor -%}
+    </aside>
+  </div>
+
+  <div class="fp-sec"><h2>From the workshop</h2><span>5 of {{ misc.size }} projects · <u>See all</u></span></div>
+  <div class="fp-shop">
+    {%- assign shop = misc | where_exp: 'p', 'p.slug != "watson-fellowship"' -%}
+    {%- for p in shop limit: 5 -%}
+    <article>
+      <div class="fp-img">{% if p.thumbnail %}<img src="{{ p.thumbnail }}" alt="">{% elsif p.image %}<img src="{{ p.image }}" alt="" data-press-plate>{% endif %}</div>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.description | strip_html | truncatewords: 14 }}</p>
+    </article>
+    {%- endfor -%}
+  </div>
+
+  <div class="fp-cols">
+    <section><p class="fp-kick"><span>Fellowship</span></p><h3>A year at sea and on four continents</h3><div class="fp-img"><img src="/assets/images/paper/watson-fellowship.jpg" alt=""></div><p>Notes from the Watson year, by country.</p></section>
+    <section><p class="fp-kick"><span>Creative</span></p><h3>Documentary, vlogs, a cappella and crafts</h3><div class="fp-img"><img src="/assets/images/crafts/crafts-collage.png" alt="" data-press-plate></div><p>Things I make with my hands when I'm not writing papers.</p></section>
+    <section><p class="fp-kick"><span>Teaching</span></p><h3>Courses I've helped teach</h3><div class="fp-img"><img src="/assets/images/sillybots/slide-04.jpg" alt="" data-press-plate></div><p>Design and making at Stanford.</p></section>
+  </div>
+</div>
+{% include press.html %}
+</body>
+</html>

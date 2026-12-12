@@ -1,91 +1,33 @@
 /* ---------- /watson — the Watson year ----------
-   Content comes from _data/watson.yml; this is pure layout.
-   CSS grid throughout — the Bootstrap grid shim this page used to
-   depend on is gone. */
+   Content comes from _data/watson.yml; this is pure layout. The page
+   opens with the shared page head like every other page, and then
+   runs as alternating text-and-map blocks divided by hairlines. */
 
-.watson-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background-color: var(--blue-soft);
-  color: var(--blue);
-  --fg: var(--blue);
-  --rule: var(--rule);
-  --fg-mute: var(--blue-mute);
-  border-bottom: var(--border) solid var(--blue);
-  margin-bottom: clamp(2rem, 5vw, 4rem);
-  padding-block: clamp(2.5rem, 6vw, 5rem);
+/* The foundation's line, set as a pull-quote under the head */
+.watson-quote {
+  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
 }
-
-/* Contour map printed over the teal in orange: the two inks overprint.
-   Held back so the panels on top stay legible. */
-.watson-hero::before {
-  content: "";
-  position: absolute;
-  inset: -15% -8%;
-  z-index: -1;
-  background-color: var(--orange);
-  mix-blend-mode: multiply;
-  opacity: .45;
-  -webkit-mask-image: var(--pat-contour);
-          mask-image: var(--pat-contour);
-  -webkit-mask-size: cover;
-          mask-size: cover;
-  -webkit-mask-repeat: no-repeat;
-          mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-          mask-position: center;
-}
-
-.watson-hero__grid {
-  display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  grid-template-columns: minmax(0, 1fr);
-  align-items: stretch;
-}
-@media (min-width: 52rem) {
-  .watson-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
-}
-
-.fellow-info {
-  background: var(--blue);
-  color: var(--cream);
-  border-radius: var(--radius-2);
-  padding: clamp(1.25rem, 3vw, 2rem);
+.watson-quote blockquote {
+  max-width: 36ch;
+  border-left: 2px solid var(--fg);
+  padding: .1em 0 .1em var(--sp-5);
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--step-1);
+  font-size: var(--step-2);
   line-height: 1.15;
   letter-spacing: -.02em;
+  color: var(--fg);
 }
-.fellow-info h3 {
+.watson-quote figcaption {
+  margin-top: var(--sp-3);
+  padding-left: calc(var(--sp-5) + 2px);
+  text-align: left;
   font-family: var(--font-ui);
   font-size: var(--step--2);
-  font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: .06em;
   text-transform: uppercase;
-  color: var(--orange);
-  margin-bottom: var(--sp-4);
+  color: var(--fg-mute);
 }
-
-.panel-body {
-  background: var(--paper);
-  color: var(--blue);
-  border: var(--border) solid var(--rule);
-  border-radius: var(--radius-2);
-  box-shadow: var(--shadow-1);
-  padding: clamp(1.25rem, 3vw, 2rem);
-}
-.panel-body h4 {
-  font-family: var(--font-ui);
-  font-size: var(--step--2);
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--orange-text);
-}
-.panel-body h1 { font-size: var(--step-2); margin-top: var(--sp-3); line-height: .92; }
-.panel-body p { margin-top: var(--sp-4); font-size: var(--step--1); }
+.watson-quote figcaption::before { content: "\2014\00a0"; }
 
 /* ---- Journey blocks: text one side, map the other, alternating ---- */
 .journey-block {
@@ -103,25 +45,25 @@
   .journey-block--flip .journey-block__media { order: -1; }
 }
 
-.journey-block__text p { max-width: 56ch; }
+.journey-block__text p,
+.journey-note__text p { max-width: 58ch; font-family: var(--font-body); line-height: 1.65; }
 .journey-block__text p + p { margin-top: var(--sp-4); }
 
 .journey-block__media { margin: 0; justify-self: center; }
 
-/* ---- Opening and closing notes ---- */
+/* ---- Opening and closing notes ----
+   Not boxed: a hairline above and below, like every other division. */
 .journey-note {
   display: grid;
   gap: clamp(1.5rem, 4vw, 3rem);
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  border: var(--border) solid var(--blue);
-  box-shadow: var(--shadow-1);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  margin-block: clamp(2rem, 5vw, 3.5rem);
-  
+  border-block: var(--border) solid var(--rule);
+  padding-block: clamp(2rem, 4vw, 3rem);
+  margin-block: clamp(1rem, 3vw, 2rem);
 }
 @media (min-width: 48rem) {
-  .journey-note { grid-template-columns: 14rem minmax(0, 1fr); }
+  .journey-note { grid-template-columns: 12rem minmax(0, 1fr); }
   .journey-note--flip .journey-note__photo { order: 2; }
 }
 .journey-note__text p + p { margin-top: var(--sp-4); }
@@ -130,10 +72,13 @@
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  border: var(--border) solid var(--blue);
+  box-shadow: 0 0 0 1px var(--rule);
 }
 
-/* ---- Map with the photograph overlapping, printed with an offset ---- */
+/* ---- Map with the photograph overlapping ----
+   The orange disc behind the map is offset with zero blur: it reads as
+   a second ink printed out of register, which is the one shadow the
+   rules allow. */
 .map-image-container { position: relative; display: inline-block; }
 
 .map-image-container::before {
@@ -142,7 +87,7 @@
   inset: 0;
   border-radius: 50%;
   background: var(--orange);
-  transform: translate(10px, 10px);
+  transform: translate(8px, 8px);
   opacity: .85;
 }
 
@@ -153,8 +98,8 @@
   width: clamp(200px, 30vw, 300px);
   height: clamp(200px, 30vw, 300px);
   object-fit: cover;
-  border: var(--border) solid var(--blue);
   background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
   filter: grayscale(1) contrast(1.1);
 }
 
@@ -167,17 +112,20 @@
   height: clamp(100px, 15vw, 150px);
   object-fit: cover;
   transform: translate(10%, 10%);
-  border: var(--border) solid var(--blue);
+  /* A ring of paper separates the photo from the map under it */
+  border: 4px solid var(--cream);
   transition: transform var(--dur-2) var(--ease);
 }
-.map-image-container:hover .img-circle-photo { transform: translate(10%, 10%) scale(1.07); }
+.map-image-container:hover .img-circle-photo { transform: translate(10%, 10%) scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .img-circle-photo { transition: none; } }
 
 .journey-block__media figcaption {
   margin-top: var(--sp-5);
   text-align: center;
   font-family: var(--font-ui);
   font-size: var(--step--2);
-  font-weight: 700;
-  letter-spacing: .18em;
+  font-weight: 600;
+  letter-spacing: .08em;
   text-transform: uppercase;
+  color: var(--fg-mute);
 }

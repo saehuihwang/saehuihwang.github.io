@@ -4,8 +4,14 @@ category: Misc Projects
 name: Portable Electrocardiogram
 tools: [ESP32]
 image: /assets/images/EKG.png
+thumbnail: /assets/images/paper/portable-electrocardiogram.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 # description:
 pdf: /assets/pdf/reports/portable-ecg.pdf
+# The grid on the home page: `tags` are the filters, `photos` the
+# pictures (the first is the big one, up to three more go in the strip).
+tags: [Hardware]
+photos:
+  - "/assets/images/EKG.png"
 ---
 
 # Portable Electrocardiogram

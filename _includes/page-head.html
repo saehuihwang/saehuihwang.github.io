@@ -1,19 +1,28 @@
 {%- comment -%}
-  How a page's title is set. `page_head:` in front matter picks:
-    hidden  — kept for the document outline but off screen, for pages
-              whose own section heads read as the top level
-    section — set as a section head, for pages that are a run of
-              sections rather than one titled piece
-    unset   — the full-size page title
-  Shared by the `page` and `wide` layouts so the two agree.
+  The one way every page opens: a small-caps kicker, the title, an
+  optional standfirst, an optional meta line, then a hairline. Every
+  layout uses this, so no two pages start differently.
+
+  Params (all optional except title):
+    kicker  — what kind of page this is ("Project", "Research · 2025")
+    title   — HTML allowed
+    dek     — one sentence under the title
+    meta    — a quiet line of facts (tools, places)
+
+  `page_head: hidden` in front matter keeps the heading in the outline
+  but off screen.
 {%- endcomment -%}
-{%- if page.page_head == 'section' -%}
-<header class="section-head">
-  <h1 class="section-head__title">{{ include.title }}</h1>
-  <span class="section-head__rule" aria-hidden="true"></span>
-</header>
-{%- else -%}
+{%- assign ph_title = include.title | strip -%}
+{%- assign ph_len = ph_title | strip_html | size -%}
 <header class="page-head{% if page.page_head == 'hidden' %} visually-hidden{% endif %}">
-  <h1 class="page-head__title">{{ include.title }}</h1>
+  {%- if include.kicker and include.kicker != '' -%}
+    <p class="page-head__kicker">{{ include.kicker }}</p>
+  {%- endif -%}
+  <h1 class="page-head__title{% if ph_len > 44 %} page-head__title--long{% endif %}">{{ ph_title }}</h1>
+  {%- if include.dek and include.dek != '' -%}
+    <p class="page-head__dek">{{ include.dek }}</p>
+  {%- endif -%}
+  {%- if include.meta and include.meta != '' -%}
+    <p class="page-head__meta">{{ include.meta }}</p>
+  {%- endif -%}
 </header>
-{%- endif -%}

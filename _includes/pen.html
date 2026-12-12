@@ -1,0 +1,9 @@
+{%- comment -%}
+  A pen drawing of a project's papercut object, baked into
+  _data/pens.json by lab/v2/export-pens.js (rerun it if a motif changes).
+  {% include pen.html slug="capsmith" class="" stage=true %}
+{%- endcomment -%}
+{%- assign pen_paths = site.data.pens[include.slug] -%}
+<svg class="pen{% if include.class %} {{ include.class }}{% endif %}" viewBox="-50 -50 100 100" aria-hidden="true"{% if include.stage %} data-stage{% endif %}>
+  {%- for q in pen_paths -%}<path pathLength="1"{% if q.hot %} class="hot"{% endif %} d="{{ q.d }}"/>{%- endfor -%}
+</svg>

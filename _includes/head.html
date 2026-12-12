@@ -5,7 +5,9 @@
   {% assign image = page.image | default: site.author.image | absolute_url %}
 
   {% if page.name and page.collection == 'projects' %}
-    {% assign title = page.name | escape %}
+    {%- comment -%} Names may carry an entity (&trade;); decode it before
+      escaping or the tab reads "&amp;trade;" {%- endcomment -%}
+    {% assign title = page.name | strip_html | replace: '&trade;', '™' | escape %}
   {% endif %}
 
   <meta charset="utf-8">
@@ -23,7 +25,8 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="keywords" content="Saehui Hwang, Stanford, accessibility, HCI, haptics, Caltech, Knight-Hennessy, Watson Fellow">
-  <meta name="theme-color" content="#FFFCF5">
+  <meta name="theme-color" content="#FFFCF5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141A24" media="(prefers-color-scheme: dark)">
 
   <!-- Set the theme before first paint so there is no flash. -->
   <script>
@@ -39,14 +42,12 @@
     })();
   </script>
 
-  <!-- Type: Instrument Serif (display), Newsreader (body), Instrument Sans (UI) -->
+  <!-- Type: Fraunces (display), Newsreader (body), IBM Plex Mono (labels),
+       Anton (film titles), Homemade Apple (the signature) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,300..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Homemade+Apple&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
 
-  <!-- Font Awesome: still used by icons inside project and page content -->
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
-
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 </head>

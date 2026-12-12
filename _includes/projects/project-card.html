@@ -1,9 +1,14 @@
 <a class="card{% if card_type == "publication" %} card--paper{% endif %}" href="{{ card_url }}" data-reveal
    {%- if external and site.open_new_tab %} target="_blank" rel="noopener"{% endif -%}>
 
-  {%- if card_img -%}
+  {%- if card_thumb -%}
+  {%- comment -%} The series image: cut paper, made in /lab/paper/. Already final, so no riso plate over it. {%- endcomment -%}
+  <div class="card__media card__media--paper">
+    <img src="{{ card_thumb | relative_url }}" alt="" loading="lazy" width="1200" height="900">
+  </div>
+  {%- elsif card_img -%}
   <div class="card__media">
-    <img src="{{ card_img }}" alt="" loading="lazy">
+    <img src="{{ card_img }}" alt="" loading="lazy" data-press-plate>
   </div>
   {%- else -%}
   <div class="card__media card__media--empty" aria-hidden="true">
@@ -24,22 +29,23 @@
           {%- unless forloop.last -%}, {% endunless -%}
         {%- endfor -%}
       </p>
+      {%- comment -%} Where the work was published, or where it stands {%- endcomment -%}
       <div class="cluster">
-        {%- if card_status -%}<span class="tag tag--accent">{{ card_status }}</span>{%- endif -%}
+        {%- if card_status -%}
+          <span class="venue">{{ card_status }}</span>
+        {%- endif -%}
         {%- if card_journal -%}
           {%- if card_journal contains 'xiv' -%}
-            <span class="tag tag--teal">Preprint · {{ card_journal }}</span>
+            <span class="venue">Preprint · {{ card_journal }}</span>
           {%- else -%}
-            <span class="tag tag--teal">{{ card_journal }}</span>
+            <span class="venue">{{ card_journal }}</span>
           {%- endif -%}
         {%- endif -%}
       </div>
     {%- else -%}
       {%- if card_desc -%}<p class="card__desc">{{ card_desc | strip_html }}</p>{%- endif -%}
       {%- if card_tools -%}
-      <div class="cluster">
-        {%- for tool in card_tools -%}<span class="tag tag--accent">{{ tool }}</span>{%- endfor -%}
-      </div>
+        <p class="card__meta">{{ card_tools | join: ' &middot; ' }}</p>
       {%- endif -%}
     {%- endif -%}
 
