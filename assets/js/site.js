@@ -181,6 +181,25 @@
     layoutStrips(); move(); paint(true);
   }
 
+  /* ---- projects: masonry that reads left to right ----
+     Each entry spans as many 4px grid rows as it is tall, plus the gap,
+     so the grid packs like columns but keeps the `order` across rows. */
+  each('.ex', function (list) {
+    if (!window.ResizeObserver) return;
+    var GAP = 48, ROW = 4;
+    list.classList.add('is-rows');
+    function size(it) { it.style.gridRowEnd = 'span ' + Math.ceil((it.getBoundingClientRect().height + GAP) / ROW); }
+    function place() {
+      var n = getComputedStyle(list).gridTemplateColumns.split(' ').length, i = 0;
+      each('.ex__item', function (it) { if (!it.hidden) it.style.gridColumn = String(i++ % n + 1); }, list);
+    }
+    var ro = new ResizeObserver(function (es) { es.forEach(function (e) { size(e.target); }); });
+    each('.ex__item', function (it) { size(it); ro.observe(it); }, list);
+    place();
+    list.addEventListener('ex:filtered', place);
+    window.addEventListener('resize', place);
+  });
+
   /* ---- project filters: show only the projects with that tag ---- */
   each('.ex-filters', function (bar) {
     var list = bar.nextElementSibling;
@@ -195,6 +214,7 @@
         it.hidden = !show;
         if (show) { it.classList.add('is-in'); drawPens(it); }
       }, list);
+      list.dispatchEvent(new Event('ex:filtered'));
     });
   });
 

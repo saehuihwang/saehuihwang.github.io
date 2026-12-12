@@ -1,5 +1,5 @@
 ---
-order: 6.5
+order: 6
 category: Misc Projects
 name: A Love Letter to Seoul’s Food
 tools: [D3, Seoul Open Data Plaza, OpenStreetMap]

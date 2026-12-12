@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 6.5
 category: Misc Projects
 wide: true
 name: Silly Bots

@@ -1,5 +1,5 @@
 ---
-order: 8.4
+order: 6.4
 category: Misc Projects
 name: High Altitude Balloon 
 tools: [ESP32]

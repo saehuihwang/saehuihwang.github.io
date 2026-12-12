@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 6.9
 category: Misc Projects
 name: Leatherworking
 image: /assets/images/crafts/20210531_184139.jpg

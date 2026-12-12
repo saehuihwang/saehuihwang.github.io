@@ -4,6 +4,8 @@
   the name, the year, one line, and its real photos (the
   first big, up to three more in a strip). Filters are the `tags:`
   below, in this order; a project lists its own in front matter.
+  `order` reads left to right: 1, 2, 3 across the top, 4 back under 1
+  (site.js pins each entry to its column).
 {%- endcomment -%}
 {%- assign filters = "AR,Hardware,Craft,Watson,Other" | split: "," -%}
 {%- assign all = site.projects | sort: 'order' -%}

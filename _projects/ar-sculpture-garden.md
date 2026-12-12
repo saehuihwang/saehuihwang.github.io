@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 6.1
 category: Misc Projects
 name: A Voyage into the Sculpture Garden
 tools: [Unity]

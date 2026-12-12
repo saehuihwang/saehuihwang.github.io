@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 7
 category: Misc Projects
 layout: watson
 body_class: essay-page
