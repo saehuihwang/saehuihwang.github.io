@@ -281,10 +281,10 @@ file live reload doesn't pick up.
    `assets/profiles/Grays-Anatomy-hand-public-domain_1.png`, which isn't in the
    repo. The page is designed to work without it; drop the file in and it appears.
 
-(`_data/timeline.yml` is gone — it was out of date and nothing in the site read
-it. `_includes/about/timeline.html` and `_sass/_timeline.scss` are left behind
-and unused; the two `/lab/` prototypes that looped over the data now render that
-section empty.)
+(The timeline is gone entirely: `_data/timeline.yml` was out of date and nothing
+in the site read it, and `_includes/about/timeline.html` and `_sass/_timeline.scss`
+went with it. The two `/lab/` prototypes still loop over `site.data.timeline`, so
+they render that section empty.)
 
 ## If something breaks
 
