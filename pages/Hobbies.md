@@ -1,6 +1,6 @@
 ---
 layout: films
-title: Films
+title: Videography
 permalink: /videography/
 body_class: films-page
 description: Documentaries, vlogs, a cappella and musical theater.
@@ -10,7 +10,7 @@ weight: 5
 #   frame  which still to use: 1-3 are frames YouTube keeps from inside
 #          the video. To use a still you picked, add `still: /path.jpg`.
 #   title  `|` is where the title breaks onto a new line
-#   short  the title on the home page's strip (the first three films)
+#   short  the title on the home page's carousel (the first eight)
 #   c      the title colour
 films:
   - { id: "89TspaI5IoY", frame: 1, title: "Patagonia’s|guardian animal", short: "Patagonia’s guardian animal", kind: "Documentary", place: "Torres del Paine", c: "#F2B33D" }

@@ -1,11 +1,11 @@
 {%- comment -%}
   Projects, after jieruifang.com/explorations: filters across the top,
   then a three-column masonry of entries. Each entry is a hairline,
-  the name, the year, one line, its tags, and its real photos (the
+  the name, the year, one line, and its real photos (the
   first big, up to three more in a strip). Filters are the `tags:`
   below, in this order; a project lists its own in front matter.
 {%- endcomment -%}
-{%- assign filters = "AR,Hardware,Craft,Visual Design,Watson" | split: "," -%}
+{%- assign filters = "AR,Hardware,Craft,Watson,Other" | split: "," -%}
 {%- assign all = site.projects | sort: 'order' -%}
 <div class="ex-filters" role="group" aria-label="Show projects tagged" data-stage>
   <button type="button" aria-pressed="true" data-filter="">All</button>
@@ -17,16 +17,15 @@
   {%- assign pics = p.photos | default: p.image -%}
   {%- if pics.first -%}{%- assign main = pics.first -%}{%- else -%}{%- assign main = pics -%}{%- endif -%}
   <li class="ex__item" data-tags="{{ tagslugs | strip }}" data-stage>
-    <a class="ex__link" href="{{ p.url | relative_url }}">
+    <a class="ex__link" href="{% if p.link %}{{ p.link }}{% else %}{{ p.url | relative_url }}{% endif %}">
       <h3 class="ex__name">{{ p.name | default: p.title }}</h3>
       {%- if p.year -%}<p class="ex__year">{{ p.year }}</p>{%- endif -%}
       {%- if p.description -%}<p class="ex__desc">{{ p.description | strip_html | truncatewords: 22 }}</p>{%- endif -%}
-      <span class="ex__main"><img src="{{ main | relative_url }}" alt="" loading="lazy"></span>
+      <span class="ex__main">{% include work/media.html src=main %}</span>
       {%- if p.photos.size > 1 -%}
-      <span class="ex__strip">{%- for ph in p.photos offset: 1 limit: 3 -%}<span><img src="{{ ph | relative_url }}" alt="" loading="lazy"></span>{%- endfor -%}</span>
+      <span class="ex__strip">{%- for ph in p.photos offset: 1 limit: 3 -%}<span>{% include work/media.html src=ph %}</span>{%- endfor -%}</span>
       {%- endif -%}
     </a>
-    {%- if p.tags.size > 0 -%}<ul class="tags">{%- for t in p.tags -%}<li>{{ t }}</li>{%- endfor -%}</ul>{%- endif -%}
   </li>
   {%- endunless -%}{%- endfor -%}
 </ul>

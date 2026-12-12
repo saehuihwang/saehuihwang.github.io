@@ -19,7 +19,7 @@ Picked by the owner from the `/lab/v2/` prototype on 12 Dec 2026.
 | Project pages | `_layouts/page.html` + `_includes/split.html` |
 | Paper pages | `_layouts/publication.html` |
 | The Watson year | `_layouts/watson.html`, words in `_data/watson.yml` |
-| Films | `_layouts/films.html`, list in `pages/Hobbies.md` front matter |
+| Videography | `_layouts/films.html`, list in `pages/Hobbies.md` front matter |
 | Pen drawings | `_data/pens.json` via `_includes/pen.html` |
 
 The old `_sass/` partials and `assets/css/style.scss` still exist but no
@@ -49,18 +49,18 @@ the choice is kept in `localStorage`.
 | Display | Fraunces (SOFT, WONK axes) | the hello, titles, section heads |
 | Data | IBM Plex Mono, sentence case | tags, venues, dates: things that are data, nothing else |
 | Film titles | Anton, uppercase | films only |
-| Signature | Homemade Apple | the name over the workbench photo only |
+| Signature | Homemade Apple | the name over the bottom photo only |
 
 **No small uppercase labels.** Section heads are real headings in Fraunces
-("Research", "Projects", "Films", "Background"), crumbs and meta are quiet
+("Research", "Projects", "Videography"), crumbs and meta are quiet
 serif. Uppercase is kept for the film titles and their chips only (the
 NEON reference). Tracked uppercase mono everywhere read as AI-generated
 (owner, 12 Dec 2026).
 
 **Tags, not kickers.** Projects carry one of five tags (`tags:` in front
-matter): AR, Hardware, Craft, Visual Design, Watson. They are the filters
-above the project grid and show as tags (`.tags`) under each entry, never
-as a line above a title. "Made with" (`tools:`) is a separate line on the
+matter): AR, Hardware, Craft, Watson, Other. They are the filters
+above the project grid and nowhere else: no chips on the cards or the
+project pages, and never a line above a title. "Made with" (`tools:`) is a separate line on the
 project page. Posts use the same tag style for their own tags.
 
 ## Layout
@@ -78,7 +78,10 @@ project page. Posts use the same tag style for their own tags.
 - **Projects, after jieruifang.com/explorations:** filter chips, then a
   three-column masonry (CSS columns). Each entry: a hairline, the name,
   the year (only when known), one line, then its real photos: `photos:` in
-  front matter, the first big, up to three more in a strip. Research stays
+  front matter, the first big, up to three more in a strip. A `.mp4` there
+  plays muted on a loop like a GIF, with a `.jpg` of the same name as its
+  poster (`_includes/work/media.html`). `link:` sends a card straight to an
+  outside piece. Cards carry no tag chips; the tags only drive the filters. Research stays
   a list with a pen drawing per paper.
 - **The Watson year is one of the projects** (`/projects/watson-fellowship.html`);
   `/watson/` redirects there.
@@ -100,12 +103,12 @@ The papercut objects drawn as one ink line. `node lab/v2/export-pens.js`
 bakes them from `lab/paper/motifs.js` into `_data/pens.json`; rerun it when
 a motif changes. Production never loads the lab.
 
-## Films
+## Videography
 
 Each film is one still under one title treatment. In `pages/Hobbies.md`:
 `frame` picks one of the three stills YouTube keeps from inside the video
 (or `still:` for your own), `|` breaks the title, `c` is its colour, and
-`short` is the title on the home page strip (the first three films).
+`short` is the title on the home page carousel (the first eight, 16:9, swiped sideways).
 
 ## The Watson essay
 

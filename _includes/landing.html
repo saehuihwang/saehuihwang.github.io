@@ -1,5 +1,5 @@
 {%- comment -%}
-  Home: hello, the research, the things I've built, films, the path,
+  Home: hello, the research, the projects, videography,
   and a sign-off. Each part arrives as you reach it (data-stage).
 {%- endcomment -%}
 <section class="hello col" id="hello" data-stage-group>
@@ -14,8 +14,7 @@
     <path pathLength="1" d="M150 72 C 152 81, 150 89, 143 90 C 137 91, 136 84, 141 81 C 145 79, 148 76, 150 72"/>
   </svg>
   <h1 data-stage>Hi, I’m <em>Saehui</em>.</h1>
-  <p data-stage>I’m a PhD candidate in Mechanical Engineering at Stanford University, working on designing multimodal media applied to learning, entertainment, and accessibility.</p>
-  <p data-stage>I am an avid crafter! I love pretty much anything that involves creating something with my hands.</p>
+  <p data-stage>I’m a PhD candidate at Stanford University, working on designing multimodal media applied to learning, entertainment, and accessibility.</p>
   <div class="hello__meta" data-stage>
     <a class="pill" href="#research">See the research</a>
     <a class="pill pill--quiet" href="{{ '/assets/pdf/resume.pdf' | relative_url }}">Résumé</a>
@@ -33,26 +32,17 @@
 </section>
 
 {%- assign films = site.pages | where: 'permalink', '/videography/' | first -%}
-<section class="sec col" id="films">
-  <h2 class="sec-title" data-stage><a href="{{ '/videography/' | relative_url }}">Films <span aria-hidden="true">→</span></a></h2>
+<section class="sec col--wide" id="films">
+  <h2 class="sec-title" data-stage><a href="{{ '/videography/' | relative_url }}">Videography <span aria-hidden="true">→</span></a></h2>
   <div class="reel" data-stage-group>
-    {%- for f in films.films limit: 3 -%}
+    {%- for f in films.films limit: 8 -%}
     <a href="{{ '/videography/' | relative_url }}#f-{{ f.id }}" data-stage style="--c: {{ f.c }}">
       <img src="{% if f.still %}{{ f.still | relative_url }}{% else %}https://i.ytimg.com/vi/{{ f.id }}/maxres{{ f.frame | default: 2 }}.jpg{% endif %}" alt="" loading="lazy">
       <b>{{ f.short | default: f.title | replace: '|', ' ' }}</b>
     </a>
     {%- endfor -%}
   </div>
-  <p class="more" data-stage><a href="{{ '/videography/' | relative_url }}">All {{ films.films.size }} films →</a></p>
-</section>
-
-<section class="sec col" id="path">
-  <h2 class="sec-title" data-stage>Background</h2>
-  <ol class="path" data-stage-group>
-    {%- for t in site.data.timeline -%}
-    <li data-stage><time>{{ t.from }} – {{ t.to }}</time><div><h3 class="h4">{{ t.title }}</h3><p>{{ t.description | strip_html | truncatewords: 22 }}</p></div></li>
-    {%- endfor -%}
-  </ol>
+  <p class="more" data-stage><a href="{{ '/videography/' | relative_url }}">All {{ films.films.size }} videos →</a></p>
 </section>
 
 <section class="sec col signoff" id="hi" data-stage-group>
@@ -71,6 +61,6 @@
 </section>
 
 <figure class="photo">
-  <img src="{{ '/assets/images/workbench.jpg' | relative_url }}" alt="A leather bag in progress on a cutting mat, with its strap and tools" loading="lazy">
+  <img src="{{ '/assets/images/watson/web/chile.jpg' | relative_url }}" alt="A wide view over Patagonia, Chile, from the Watson year" loading="lazy">
   <figcaption class="photo__sig" aria-hidden="true">Saehui</figcaption>
 </figure>

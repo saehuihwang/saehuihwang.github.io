@@ -11,6 +11,7 @@ pdf: /assets/pdf/reports/portable-ecg.pdf
 # pictures (the first is the big one, up to three more go in the strip).
 tags: [Hardware]
 photos:
+  - "/assets/images/ecg.mp4"
   - "/assets/images/EKG.png"
 ---
 

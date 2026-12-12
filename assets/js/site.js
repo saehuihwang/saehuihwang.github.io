@@ -147,6 +147,9 @@
     });
   }
 
+  /* ---- grid clips play like GIFs, but hold still under reduced motion ---- */
+  if (reduce) [].forEach.call(document.querySelectorAll('.ex video'), function (v) { v.removeAttribute('autoplay'); v.pause(); });
+
   /* ---- the Watson essay: chapter colours, pinned strips ---- */
   var essay = document.querySelector('.essay');
   if (essay) {

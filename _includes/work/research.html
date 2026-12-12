@@ -12,12 +12,7 @@
       <div>
         <span class="work__venue">{{ p.journal | default: p.status }}{% if p.year %} <span>· {{ p.year }}</span>{% endif %}</span>
         <h3>{{ p.title }}</h3>
-        <p>{%- assign others = '' -%}
-          {%- for a in p.authors -%}{%- unless a contains 'Saehui' -%}
-            {%- if others != '' -%}{%- assign others = others | append: ', ' -%}{%- endif -%}
-            {%- assign others = others | append: a -%}
-          {%- endunless -%}{%- endfor -%}
-          {%- if others != '' -%}With {{ others }}{%- else -%}Sole author{%- endif %} <span class="work__go" aria-hidden="true">→</span></p>
+        <p class="work__by">{%- for a in p.authors -%}{%- if a contains 'Saehui' -%}<b>{{ a }}</b>{%- else -%}{{ a }}{%- endif -%}{%- unless forloop.last -%}, {% endunless -%}{%- endfor %} <span class="work__go" aria-hidden="true">→</span></p>
       </div>
     </a>
   </li>

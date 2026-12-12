@@ -12,10 +12,8 @@ description: Handwriting is outdated. Put on a clown nose instead.
 tags: [Hardware]
 year: 2026
 photos:
-  - "/assets/images/sillybots/slide-04.jpg"
-  - "/assets/images/sillybots/slide-09.jpg"
-  - "/assets/images/sillybots/slide-08.jpg"
-  - "/assets/images/sillybots/slide-03.jpg"
+  - "/assets/images/sillybots/nose.mp4"
+  - "/assets/images/sillybots/robot.mp4"
 ---
 
 # Handwriting is outdated. Put on a clown nose instead.

@@ -1,0 +1,10 @@
+{%- comment -%}
+  One grid picture. A .mp4 plays muted on a loop, like a GIF, with its
+  .jpg twin (same name) as the poster; anything else is an image.
+{%- endcomment -%}
+{%- assign ext = include.src | split: '.' | last | downcase -%}
+{%- if ext == 'mp4' -%}
+<video src="{{ include.src | relative_url }}" poster="{{ include.src | replace: '.mp4', '.jpg' | relative_url }}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+{%- else -%}
+<img src="{{ include.src | relative_url }}" alt="" loading="lazy">
+{%- endif -%}
