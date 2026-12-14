@@ -15,7 +15,7 @@ Picked by the owner from the `/lab/v2/` prototype on 12 Dec 2026.
 | The shell: rail + sheet + footer | `_layouts/default.html`, `_includes/rail.html`, `_includes/footer.html` |
 | Rail items | `nav:` in `_config.yml` (`spy:` = home section that lights it) |
 | Home | `_includes/landing.html` |
-| Research list / project tiles | `_includes/work/research.html`, `_includes/work/tiles.html` |
+| Research posters / project tiles | `_includes/work/research.html` (posters in `_includes/work/posters/`), `_includes/work/tiles.html` |
 | Project pages | `_layouts/page.html` + `_includes/split.html` |
 | Paper pages | `_layouts/publication.html` |
 | The Watson year | `_layouts/watson.html`, words in `_data/watson.yml` |
@@ -46,7 +46,7 @@ the choice is kept in `localStorage`.
 | Role | Face | Where |
 |---|---|---|
 | Body | Newsreader, 19px | everything you read |
-| Display | Fraunces (SOFT, WONK axes) | the hello, titles, section heads |
+| Display | Fraunces (SOFT, WONK axes, wght 300–900) | the hello, titles, section heads, the research posters |
 | Data | IBM Plex Mono, sentence case | tags, venues, dates: things that are data, nothing else |
 | Film titles | Anton, uppercase | films only |
 
@@ -86,8 +86,8 @@ project page. Posts use the same tag style for their own tags.
   front matter, the first big, up to three more in a strip. A `.mp4` there
   plays muted on a loop like a GIF, with a `.jpg` of the same name as its
   poster (`_includes/work/media.html`). `link:` sends a card straight to an
-  outside piece. Cards carry no tag chips; the tags only drive the filters. Research stays
-  a list with a pen drawing per paper.
+  outside piece. Cards carry no tag chips; the tags only drive the filters. Research is
+  one pinned poster per paper (see Research posters).
 - **The Watson year is one of the projects** (`/projects/watson-fellowship.html`);
   `/watson/` redirects there.
 
@@ -113,6 +113,27 @@ project page. Posts use the same tag style for their own tags.
 The papercut objects drawn as one ink line. `node lab/v2/export-pens.js`
 bakes them from `lab/paper/motifs.js` into `_data/pens.json`; rerun it when
 a motif changes. Production never loads the lab.
+
+## Research posters
+
+One poster per paper, pinned to the sheet at a slight tilt, two columns
+with the second dropped, one column on phones. The grid runs wider than the
+reading column (up to `--wide`) so the authors stay readable. Each poster is
+one ground (navy, orange or cream), the words the owner chose to emphasize
+set as wide as the poster, one picture of the paper's idea, then the rest
+of the title, the authors and the venue as text. Fraunces only; no Anton.
+
+The versions are drawn in `lab/research-posters/` (`posters.js`; `pick` on
+each paper is the one in use). `node lab/research-posters/export.js` bakes
+the picks into `_includes/work/posters/<slug>.html`, where the slug is the
+project page's file name. The big words get fixed `cqw` sizes from `SIZES`
+in export.js, so production runs no JS. When the words or the face change,
+re-measure them in the lab and update `SIZES`. Pictures live in
+`assets/images/research/`. A new Research project needs a poster, or its
+include is missing and the build fails.
+
+The poster is `aria-hidden`; the link around it names the paper and venue.
+Hovering straightens the tilt (not under reduced motion).
 
 ## Videography
 
@@ -170,7 +191,7 @@ They were made in the paper lab and picked by the owner on 12 Dec 2026
 - Every staged element is visible without JS and under reduced motion.
 - One `h1` per page; the films page has a visually hidden one.
 - Tap targets in the phone bar are 44px; focus rings are orange.
-- Drawings are decorative (`aria-hidden`); photos carry alt text.
+- Drawings and research posters are decorative (`aria-hidden`); photos carry alt text.
 
 ## Copy still in draft
 

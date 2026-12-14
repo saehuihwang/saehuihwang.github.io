@@ -186,6 +186,58 @@ button { font: inherit; color: inherit; }
   @keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(6px); } }
 }
 
+/* research: one pinned poster per paper, two columns, wider than the reading
+   column so the type on them stays readable. The posters are baked by
+   lab/research-posters/export.js into _includes/work/posters/; everything in
+   a poster is sized in cqw, so it reads the same at any width. */
+.posters { --w: min(var(--wide), calc(100vw - var(--rail) - var(--edge) - 64px)); width: var(--w); margin: 12px 0 0 calc((100% - var(--w)) / 2);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 88px 64px; list-style: none; padding: 0 0 24px; }
+.posters li:nth-child(even) { margin-top: 128px; }
+.pinned { position: relative; display: block; isolation: isolate; color: inherit; text-decoration: none; transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 1px 1px rgba(40, 30, 12, .06), 0 2px 4px rgba(40, 30, 12, .06), 0 16px 26px -12px rgba(40, 30, 12, .3);
+  transition: transform .5s var(--ease); }
+.pinned::after { content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; bottom: 10px; height: 24px; border-radius: 50%; box-shadow: 0 16px 18px rgba(40, 30, 12, .22); }
+/* on the dark sheet a navy poster needs an edge */
+:root[data-theme="dark"] .pinned { box-shadow: 0 0 0 1px rgba(237, 230, 214, .07), 0 2px 4px rgba(0, 0, 0, .25), 0 18px 30px -12px rgba(0, 0, 0, .6); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .pinned { box-shadow: 0 0 0 1px rgba(237, 230, 214, .07), 0 2px 4px rgba(0, 0, 0, .25), 0 18px 30px -12px rgba(0, 0, 0, .6); } }
+.pinned:focus-visible { outline: 2px solid var(--orange); outline-offset: 8px; }
+.pin { position: absolute; z-index: 5; top: 12px; left: 50%; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 9%, #dfe2e6 22%, #969ca5 56%, #50555d 82%); box-shadow: 2px 3px 2.5px rgba(0,0,0,.3), 5px 7px 7px rgba(0,0,0,.08); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .pinned:hover { transform: rotate(0deg) translateY(-4px); } }
+
+.poster { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--g); color: var(--t); text-align: left; }
+.poster[data-ground="navy"]   { --g: #16233A; --t: #FFF4E6; --a: #E96629; --m: rgba(255, 244, 230, .68); --f: rgba(255, 244, 230, .2); }
+.poster[data-ground="orange"] { --g: #E96629; --t: #16233A; --a: #FFF4E6; --m: rgba(22, 35, 58, .76); --f: rgba(22, 35, 58, .2); }
+.poster[data-ground="cream"]  { --g: #FFF4E6; --t: #16233A; --a: #E96629; --m: rgba(22, 35, 58, .66); --f: rgba(22, 35, 58, .14); }
+.poster .in { position: absolute; inset: 0; padding: 6cqw 6cqw 5.5cqw; display: flex; flex-direction: column; }
+.poster .fit { display: block; white-space: nowrap; font-family: var(--display); font-weight: 720; line-height: .8; letter-spacing: -.04em;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; margin-left: -.03em; }
+.poster .fit > span { display: inline-block; }
+.poster .stack .fit + .fit { margin-top: .4cqw; }
+.poster .soft .fit { font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; font-weight: 860; letter-spacing: -.03em; }
+.poster .ttl { font: 400 4cqw/1.12 var(--display); font-variation-settings: "opsz" 48; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.poster .ttl.s { font-size: 3.3cqw; }
+.poster .ttl em { font-style: italic; font-weight: 600; font-size: 1.8em; line-height: 1.02; letter-spacing: -.02em; }
+.poster .gap1 { margin-top: 2.2cqw; } .poster .gap2 { margin-top: 3.6cqw; } .poster .gap3 { margin-top: 5cqw; }
+.poster .p-foot { margin-top: auto; padding-top: 3cqw; }
+.poster .au { font: 400 max(2.5cqw, 10px)/1.38 var(--serif); color: var(--m); margin: 0; text-wrap: pretty; }
+.poster .au.many { font-size: max(2.05cqw, 9px); }
+.poster .au b { font-weight: 600; color: var(--t); }
+.poster .ven { font: 500 max(2.25cqw, 9px)/1 var(--mono); margin: 2cqw 0 0; display: flex; justify-content: space-between; }
+.poster .lbl { font: 500 2.1cqw/1.2 var(--mono); fill: var(--t); color: var(--t); }
+.poster .art { flex: 1; min-height: 0; position: relative; }
+.poster .art > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.poster .obj { position: absolute; display: block; height: auto; max-width: none; pointer-events: none; }
+.poster svg .ink { fill: var(--t); } .poster svg .acc { fill: var(--a); } .poster svg .gnd { fill: var(--g); }
+.poster svg .s-ink { fill: none; stroke: var(--t); } .poster svg .s-acc { fill: none; stroke: var(--a); } .poster svg .s-faint { fill: none; stroke: var(--f); }
+.poster .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; margin-top: 6cqw; }
+.poster .c-cell { position: relative; margin: 0; aspect-ratio: 276 / 194; overflow: hidden; border-radius: .9cqw; background: #111; }
+.poster .c-cell img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.poster .c-cell figcaption { position: absolute; left: 5%; top: 16%; color: #fff; font: 650 4.3cqw/1 var(--display); letter-spacing: -.01em; text-shadow: 0 .25cqw .9cqw rgba(0, 0, 0, .5); white-space: nowrap; }
+.poster .r-word { position: relative; }
+.poster .r-word .fit { position: relative; z-index: 1; }
+
+/* the old research list (still used by lab pages) */
 /* research: a list, one drawing each */
 .works { list-style: none; margin: 0; padding: 0; }
 .work {
@@ -633,6 +685,8 @@ body.on-dark .theme { color: rgba(255,255,255,.82); }
   .theme { margin: 0 0 0 4px; flex: none; width: 44px; height: 44px; }
   body.on-dark .rail { background: rgba(0,0,0,.32); border-color: transparent; }
   .hello { min-height: calc(100svh - 60px); }
+  .posters { width: auto; margin-left: 0; grid-template-columns: 1fr; gap: 56px; padding-inline: 4px; }
+  .posters li:nth-child(even) { margin-top: 0; }
   .work { grid-template-columns: 84px 1fr; gap: 18px; padding: 26px 0; }
   .work .pen { width: 84px; height: 63px; }
   .work h3 { font-size: 1.375rem; }

@@ -1,19 +1,20 @@
 {%- comment -%}
-  Research: one row per paper, each with the pen drawing of its
-  papercut object. Order comes from each project's `order:`.
+  Research: one pinned poster per paper, two columns, the second column
+  dropped. Each poster is baked by lab/research-posters/export.js into
+  _includes/work/posters/<slug>.html; every Research project needs one.
+  Order comes from each project's `order:`. The poster carries the title
+  and authors as text but is hidden from screen readers; the link names
+  the paper instead.
 {%- endcomment -%}
 {%- assign all = site.projects | sort: 'order' -%}
-<ul class="works" data-stage-group>
+<ul class="posters" data-stage-group>
   {%- for p in all -%}{%- if p.category == 'Research' -%}
   {%- assign slug = p.url | split: '/' | last | remove: '.html' -%}
+  {%- capture venue -%}{% if p.journal %}{{ p.journal }}{% unless p.journal contains "'" %}{% if p.year %} {{ p.year }}{% endif %}{% endunless %}{% else %}{{ p.status }}{% if p.year %} {{ p.year }}{% endif %}{% endif %}{%- endcapture -%}
   <li data-stage>
-    <a class="work" href="{{ p.url | relative_url }}">
-      {% include pen.html slug=slug %}
-      <div>
-        <span class="work__venue">{{ p.journal | default: p.status }}{% if p.year %} <span>· {{ p.year }}</span>{% endif %}</span>
-        <h3>{{ p.title }}</h3>
-        <p class="work__by">{%- for a in p.authors -%}{%- if a contains 'Saehui' -%}<b>{{ a }}</b>{%- else -%}{{ a }}{%- endif -%}{%- unless forloop.last -%}, {% endunless -%}{%- endfor %} <span class="work__go" aria-hidden="true">→</span></p>
-      </div>
+    <a class="pinned" href="{{ p.url | relative_url }}" aria-label="{{ p.title | strip | escape }}, {{ venue | escape }}" style="--tilt: {% cycle '-1.2deg', '1deg', '.6deg', '-.9deg', '1.4deg' %}">
+      <i class="pin" aria-hidden="true"></i>
+      <div aria-hidden="true">{% include work/posters/{{ slug }}.html %}</div>
     </a>
   </li>
   {%- endif -%}{%- endfor -%}

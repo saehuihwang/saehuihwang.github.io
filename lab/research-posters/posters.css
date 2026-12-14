@@ -1,0 +1,63 @@
+/* Research posters: one ground, the emphasized words as big as the sheet
+   allows, one picture that shows the paper's idea, title and authors as text.
+   Everything is sized in cqw so a poster reads the same at any width. */
+.poster { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--g); color: var(--t); }
+.poster[data-ground="navy"]   { --g: #16233A; --t: #FFF4E6; --a: #E96629; --m: rgba(255, 244, 230, .68); --f: rgba(255, 244, 230, .2); }
+.poster[data-ground="orange"] { --g: #E96629; --t: #16233A; --a: #FFF4E6; --m: rgba(22, 35, 58, .76); --f: rgba(22, 35, 58, .2); }
+.poster[data-ground="cream"]  { --g: #FFF4E6; --t: #16233A; --a: #E96629; --m: rgba(22, 35, 58, .66); --f: rgba(22, 35, 58, .14); }
+.poster .in { position: absolute; inset: 0; padding: 6cqw 6cqw 5.5cqw; display: flex; flex-direction: column; }
+
+/* the emphasized words: each line set exactly as wide as the column (fit() in posters.js) */
+.fit { display: block; white-space: nowrap; font-family: var(--display); font-weight: 720; line-height: .8; letter-spacing: -.04em;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; margin-left: -.03em; }
+.fit > span { display: inline-block; }
+.stack .fit + .fit { margin-top: .4cqw; }
+[data-type="anton"] .fit { font-family: var(--poster); font-weight: 400; letter-spacing: 0; line-height: .86; text-transform: uppercase; margin-left: 0; }
+.soft .fit { font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; font-weight: 860; letter-spacing: -.03em; }
+
+/* the rest of the title, the authors, the venue */
+.ttl { font: 400 4cqw/1.12 var(--display); font-variation-settings: "opsz" 48; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.ttl.s { font-size: 3.3cqw; }
+.gap1 { margin-top: 2.2cqw; } .gap2 { margin-top: 3.6cqw; } .gap3 { margin-top: 5cqw; }
+.p-foot { margin-top: auto; padding-top: 3cqw; }
+.au { font: 400 2.5cqw/1.38 var(--serif); color: var(--m); margin: 0; text-wrap: pretty; }
+.au.many { font-size: 2.05cqw; }
+.au b { font-weight: 600; color: var(--t); }
+.ven { font: 500 2.25cqw/1 var(--mono); margin: 2cqw 0 0; display: flex; justify-content: space-between; }
+.lbl { font: 500 2.1cqw/1.2 var(--mono); fill: var(--t); color: var(--t); }
+.art { flex: 1; min-height: 0; position: relative; }
+.art > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.obj { position: absolute; display: block; height: auto; pointer-events: none; }
+svg .ink { fill: var(--t); } svg .acc { fill: var(--a); } svg .gnd { fill: var(--g); }
+svg .s-ink { fill: none; stroke: var(--t); } svg .s-acc { fill: none; stroke: var(--a); } svg .s-faint { fill: none; stroke: var(--f); }
+
+/* ---- 1 · Event Driven Presentation ---- */
+.e-slices { position: relative; }
+.e-slices .slice { position: absolute; inset: 0; }
+.e-slices .slice:first-child { position: relative; }
+.e-slices .slice:nth-child(1) { clip-path: inset(-10% 64% -10% -5%); }
+.e-slices .slice:nth-child(2) { clip-path: inset(-10% 33% -10% 37%); transform: translateY(2.6cqw); }
+.e-slices .slice:nth-child(3) { clip-path: inset(-10% -5% -10% 68%); transform: translateY(-1.8cqw); }
+.e-slices .cut { position: absolute; top: -8cqw; bottom: -8cqw; width: 1.1cqw; background: var(--a); }
+
+/* ---- 2 · CapSmith ---- */
+.c-caps { position: absolute; right: 6cqw; bottom: 25cqw; text-align: right; font-family: var(--display); font-variation-settings: "opsz" 72; }
+.c-caps span { display: block; font-size: 3.6cqw; line-height: 1.24; font-style: italic; color: var(--a); opacity: .75; }
+.c-caps strong { display: block; font-size: 8.4cqw; line-height: 1; font-weight: 650; letter-spacing: -.02em; margin-top: 1.4cqw; color: #fff; }
+.c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; margin-top: 6cqw; }
+.c-cell { position: relative; margin: 0; aspect-ratio: 276 / 194; overflow: hidden; border-radius: .9cqw; background: #111; }
+.c-cell img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.c-cell figcaption { position: absolute; left: 5%; top: 16%; color: #fff; font: 650 4.3cqw/1 var(--display); letter-spacing: -.01em; text-shadow: 0 .25cqw .9cqw rgba(0, 0, 0, .5); white-space: nowrap; }
+.c-script { font: 400 4.7cqw/1.62 var(--serif); margin: 6cqw 0 0; color: var(--m); }
+.c-script .who { display: block; font: 500 2.6cqw/1 var(--mono); color: var(--t); margin-bottom: 1.6cqw; }
+.c-script .who i { font-style: normal; color: var(--a); margin-left: 1.5cqw; }
+.c-script mark { background: var(--a); color: #fff; font: italic 600 4.6cqw/1 var(--display); padding: .7cqw 1.8cqw; border-radius: 1.2cqw; margin: 0 .6cqw; white-space: nowrap; }
+
+/* ---- 3 · Data and Statistics, Co-Design ---- */
+.d-word { position: relative; }
+.d-word .obj.bars { right: 4cqw; bottom: calc(100% - 1.4cqw); width: 50cqw; }
+
+/* ---- 5 · Cutaneous Inflation and Sensation ---- */
+.r-word { position: relative; }
+.r-word .fit { position: relative; z-index: 1; }
+.ttl em { font-style: italic; font-weight: 600; font-size: 1.8em; line-height: 1.02; letter-spacing: -.02em; }

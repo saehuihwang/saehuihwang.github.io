@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research posters</title>
+<!--
+  Research as typographic posters (after danilodemarco.com's posters):
+  one ground, the emphasized words as big as the sheet allows, one picture
+  that shows the paper's idea, and the title and authors as text.
+  Three ideas per paper. Posters: posters.js + posters.css. Cut-outs: src/
+  (lifted with src/cutout.swift), upscaled into img/ by make_images.py.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="posters.css">
+<style>
+  :root { --card-shadow: 40, 30, 12; }
+  body { background: var(--outer); }
+  .lab-sheet { background: var(--sheet); margin: 0 var(--edge) var(--edge) 0; border-bottom-right-radius: 28px; padding-bottom: 140px; min-height: 100vh; }
+  .lab-bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 12px 24px; background: color-mix(in srgb, var(--sheet) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); font: 400 .9375rem/1.3 var(--serif); }
+  .lab-bar b { font-weight: 500; margin-right: 10px; }
+  .lab-bar .grp { display: flex; gap: 6px; align-items: center; }
+  .lab-bar .grp > span { color: var(--ink-faint); margin-right: 4px; }
+  .lab-bar button { font: inherit; color: var(--ink-soft); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+  .lab-bar button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+  .lab-bar a { color: var(--ink-soft); margin-left: auto; }
+  .wrap { width: min(72rem, 100% - 48px); margin: 0 auto; }
+  .intro { padding: 64px 0 8px; max-width: 44rem; }
+  .intro h1 { font: 400 2.25rem/1.1 var(--display); margin: 0 0 14px; }
+  .intro p { color: var(--ink-soft); margin: 0 0 10px; font-size: 1.0625rem; }
+
+  .pinned { position: relative; isolation: isolate; transform: rotate(var(--tilt, 0deg));
+    box-shadow: 0 1px 1px rgba(var(--card-shadow), .06), 0 2px 4px rgba(var(--card-shadow), .06), 0 16px 26px -12px rgba(var(--card-shadow), .3); }
+  .pinned::after { content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; bottom: 10px; height: 24px; border-radius: 50%; box-shadow: 0 16px 18px rgba(var(--card-shadow), .22); }
+  .pin { position: absolute; z-index: 5; top: 12px; left: 50%; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #fff 0 9%, #dfe2e6 22%, #969ca5 56%, #50555d 82%); box-shadow: 2px 3px 2.5px rgba(0,0,0,.3), 5px 7px 7px rgba(0,0,0,.08); }
+
+  /* chooser: one row per paper, three posters */
+  .row { padding-top: 80px; }
+  .row header { display: flex; gap: 18px; align-items: baseline; margin-bottom: 30px; }
+  .row header .num { font: 400 2rem/1 var(--display); color: var(--ink-faint); }
+  .row h2 { font: 400 1.6rem/1.2 var(--display); margin: 0; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; list-style: none; margin: 0; padding: 0; }
+  .opt button { all: unset; display: block; width: 100%; cursor: pointer; }
+  .opt .lbl2 { display: flex; gap: 10px; margin: 20px 2px 0; align-items: baseline; }
+  .opt .lbl2 b { font: 500 .8125rem/1 var(--mono); color: var(--ink-faint); }
+  .opt .lbl2 span { font: 400 1.0625rem/1.3 var(--display); }
+  .opt .note { margin: 6px 2px 0 26px; font-size: .9375rem; line-height: 1.45; color: var(--ink-soft); }
+  .opt button:focus-visible .pinned { outline: 2px solid var(--orange); outline-offset: 8px; }
+  .opt.is-picked .pinned { outline: 3px solid var(--orange); outline-offset: 8px; }
+  .opt.is-picked .lbl2 b { color: var(--orange-text); }
+  .opt.is-picked .lbl2 b::after { content: " · picked"; }
+
+  /* in place: direction A with the picks */
+  .inplace { padding-top: 120px; }
+  .inplace > .wrap > h2 { font: 400 2rem/1.15 var(--display); margin: 0 0 8px; }
+  .inplace > .wrap > p { color: var(--ink-soft); margin: 0 0 44px; }
+  .A { width: min(60rem, 100% - 48px); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px 64px; list-style: none; padding: 0; }
+  .A li:nth-child(even) { margin-top: 120px; }
+
+  @media (max-width: 980px) { .opts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .A { grid-template-columns: 1fr; } .A li:nth-child(even) { margin-top: 0; } }
+  @media (max-width: 520px) { .opts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-type="fraunces">
+<main class="lab-sheet">
+  <nav class="lab-bar" aria-label="Options">
+    <b>Research posters</b>
+    <div class="grp" role="group" aria-label="Big words"><span>Big words in</span>
+      <button type="button" data-set-type="fraunces" aria-pressed="true">Fraunces</button>
+      <button type="button" data-set-type="anton" aria-pressed="false">Anton</button>
+    </div>
+    <a href="#inplace">See picks in place ↓</a>
+  </nav>
+
+  <div class="wrap intro">
+    <h1>Research, as posters</h1>
+    <p>Three ideas per paper (four for CapSmith). Each poster sets the words you named as big as the sheet allows and shows the paper's main idea with one picture.</p>
+    <p>Click one poster per paper to pick it; your picks show together at the bottom.</p>
+  </div>
+
+  <div class="wrap" id="rows"></div>
+
+  <section class="inplace" id="inplace">
+    <div class="wrap"><h2>Research</h2><p>Your picks, pinned as on the home page.</p></div>
+    <ul class="A" id="a-list"></ul>
+  </section>
+</main>
+
+<script src="posters.js"></script>
+<script>
+(function () {
+  var P = window.RESEARCH_POSTERS;
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var picks = {}; try { picks = JSON.parse(store.get('rp-picks') || '{}'); } catch (e) { picks = {}; }
+  var pickOf = function (p) { return picks[p.slug] != null ? picks[p.slug] : (p.pick || 0); };
+  var tiltsO = [-1.1, .8, -.5, 1], tiltsA = [-1.2, 1, .6, -.9, 1.4];
+
+  document.getElementById('rows').innerHTML = P.map(function (p, pi) {
+    return '<section class="row" data-paper="' + p.slug + '"><header><span class="num">' + (pi + 1) + '</span><h2>' + p.name + '</h2></header><ul class="opts">' +
+      p.v.map(function (v, vi) {
+        return '<li class="opt" data-i="' + vi + '"><button type="button" aria-label="Pick ' + v.name + '"><div class="pinned" style="--tilt:' + tiltsO[vi] + 'deg"><i class="pin"></i>' + v.html() + '</div>' +
+          '<div class="lbl2"><b>' + String.fromCharCode(97 + vi) + '</b><span>' + v.name + '</span></div><p class="note">' + v.note + '</p></button></li>';
+      }).join('') + '</ul></section>';
+  }).join('');
+
+  function renderA() {
+    document.getElementById('a-list').innerHTML = P.map(function (p, pi) {
+      return '<li><div class="pinned" style="--tilt:' + tiltsA[pi] + 'deg"><i class="pin"></i>' + p.v[pickOf(p)].html() + '</div></li>';
+    }).join('');
+    document.querySelectorAll('.row').forEach(function (row) {
+      var i = pickOf(P.filter(function (p) { return p.slug === row.dataset.paper; })[0]);
+      row.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('is-picked', +o.dataset.i === i); });
+    });
+    fitPosters(document.getElementById('a-list'));
+  }
+  document.getElementById('rows').addEventListener('click', function (e) {
+    var opt = e.target.closest('.opt'); if (!opt) return;
+    picks[opt.closest('.row').dataset.paper] = +opt.dataset.i; store.set('rp-picks', JSON.stringify(picks)); renderA();
+  });
+  renderA();
+
+  var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { fitPosters(); }, 60); });
+  document.fonts.ready.then(function () { fitPosters(); }); fitPosters();
+
+  function setType(v) {
+    document.body.dataset.type = v; store.set('rp-type', v);
+    document.querySelectorAll('[data-set-type]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setType === v)); });
+    fitPosters(); // and again once that face has loaded (a font is only fetched when first used)
+    document.fonts.load(v === 'anton' ? '400 100px Anton' : '720 100px Fraunces').then(function () { fitPosters(); });
+  }
+  document.querySelectorAll('[data-set-type]').forEach(function (b) { b.addEventListener('click', function () { setType(b.dataset.setType); }); });
+  setType(new URLSearchParams(location.search).get('type') || store.get('rp-type') || 'fraunces');
+})();
+</script>
+</body>
+</html>
