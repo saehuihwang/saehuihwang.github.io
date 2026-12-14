@@ -188,20 +188,49 @@
     if (!window.ResizeObserver) return;
     var GAP = 48, ROW = 4;
     list.classList.add('is-rows');
-    function size(it) { it.style.gridRowEnd = 'span ' + Math.ceil((it.getBoundingClientRect().height + GAP) / ROW); }
+    // offsetHeight, not a bounding rect: a card measured while it is
+    // still growing in from scale(.6) would book 60% of the rows it
+    // needs and spill over the card below for good.
+    function size(it) { it.style.gridRowEnd = 'span ' + Math.ceil((it.offsetHeight + GAP) / ROW); }
     function place() {
-      var n = getComputedStyle(list).gridTemplateColumns.split(' ').length, i = 0;
-      each('.ex__item', function (it) { if (!it.hidden && !it.classList.contains('is-leaving')) it.style.gridColumn = String(i++ % n + 1); }, list);
+      // Drop our own columns before counting them. A `grid-column: 2` left
+      // over from a wider screen makes a second, implicit track, so reading
+      // the grid back would answer "two columns" on a one-column screen and
+      // keep answering it: the real track collapses to 0px and every entry
+      // in it grows tall enough to run over the one below.
+      var mine = [];
+      each('.ex__item', function (it) {
+        if (it.classList.contains('is-leaving')) return;
+        it.style.gridColumn = '';
+        if (!it.hidden) mine.push(it);
+      }, list);
+      var n = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+      mine.forEach(function (it, i) { it.style.gridColumn = String(i % n + 1); });
+      // Heights are measured after the columns are settled: a card is a
+      // different height in one column than in three, and its row span has
+      // to come from the width it actually has.
+      mine.forEach(size);
+      seenW = list.clientWidth;
     }
-    var ro = new ResizeObserver(function (es) { es.forEach(function (e) { size(e.target); }); });
-    each('.ex__item', function (it) { size(it); ro.observe(it); }, list);
+    // The grid watches its own width as well as each entry's height, so a
+    // column count that changes without a resize event -- a zoom, a
+    // scrollbar arriving, a font landing late -- is laid out again rather
+    // than left in the column count it had before.
+    var seenW = -1;
+    var ro = new ResizeObserver(function (es) {
+      var again = false;
+      es.forEach(function (e) {
+        if (e.target === list) { if (list.clientWidth !== seenW) again = true; }
+        else if (!e.target.hidden) size(e.target);
+      });
+      if (again) place();
+    });
+    each('.ex__item', function (it) { ro.observe(it); }, list);
+    ro.observe(list);
     place();
     // after a filter, lay the new set out now (not a frame later), so its
     // final places can be measured for the glide
-    list.addEventListener('ex:filtered', function () {
-      each('.ex__item', function (it) { if (!it.hidden) size(it); }, list);
-      place();
-    });
+    list.addEventListener('ex:filtered', place);
     window.addEventListener('resize', place);
   });
 
@@ -253,6 +282,12 @@
       if (!move) return;
       var h1 = list.getBoundingClientRect().height;
       if (Math.abs(h1 - h0) > 1) list._grow = list.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: DUR, easing: EASE });
+      // and once the motion stops, lay the settled set out again. A click
+      // part-way through measures cards that are still on their way, so the
+      // spans it works out can be short; this is the pass that is always
+      // taken with everything standing still.
+      clearTimeout(list._settle);
+      list._settle = setTimeout(function () { list.dispatchEvent(new Event('ex:filtered')); }, DUR + 60);
       items.forEach(function (it) {
         if (it.hidden || it.classList.contains('is-leaving')) return;
         var from = first.get(it), to = it.getBoundingClientRect();
