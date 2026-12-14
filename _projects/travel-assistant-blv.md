@@ -12,9 +12,6 @@ tags: [Other]
 year: 2022
 photos:
   - "/assets/images/AVEC/page/interface.jpg"
-  - "/assets/images/AVEC/page/team-saehui.jpg"
-  - "/assets/images/AVEC/page/team-chihling.jpg"
-  - "/assets/images/AVEC/page/team-aya.jpg"
 ---
 
 # A fully BLV-accessible UI that provides a customized, accessibility-centric itinerary

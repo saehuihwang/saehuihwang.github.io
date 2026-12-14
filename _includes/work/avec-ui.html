@@ -11,6 +11,13 @@
   that claims it can be filled in.
     {% include work/avec-ui.html %}
 
+  With tile=true it gives the short version used for the project grid's
+  thumbnail: the four profile questions and their boxes, each with a
+  picture in front of it, set large enough to survive being shrunk to a
+  tile. No running text, because at tile size a paragraph is grey mush.
+  Only lab/avec-shot/ asks for this; the page itself uses the full one.
+    {% include work/avec-ui.html tile=true %}
+
   The rules belong in assets/css/site.css and should move there; they sit
   here while that file is being rewritten elsewhere.
 {%- endcomment -%}
@@ -40,7 +47,39 @@
 .uimock .ask u { display: flex; gap: 8px; text-decoration: none; }
 .uimock .ask span { flex: 1 1 12rem; min-width: 0; padding: 6px 11px; border: 1px solid var(--rule); border-radius: 5px; color: var(--ink-faint); font-size: 12px; }
 @media (max-width: 860px) { .uimock .pane { padding: 18px 16px 20px; } }
+
+/* The thumbnail version: fewer lines, bigger type, a picture per question. */
+.uimock.is-tile .screen { font-size: 18px; line-height: 1.45; }
+.uimock.is-tile .bar { padding: 13px 22px; font-size: 14px; }
+.uimock.is-tile .bar i { width: 9px; height: 9px; }
+.uimock.is-tile .pane { padding: 26px 30px 32px; }
+.uimock.is-tile h4 { margin: 0 0 6px; font-size: 27px; }
+.uimock.is-tile dt { display: flex; align-items: baseline; gap: 14px; margin-top: 24px; }
+.uimock.is-tile dt b { flex: none; font-weight: 400; font-size: 24px; line-height: 1; }
+.uimock.is-tile dd { margin: 9px 0 0 38px; gap: 8px 26px; }
+.uimock.is-tile dd em { gap: 10px; }
+.uimock.is-tile dd em::before { width: 15px; height: 15px; border-radius: 3px; }
 </style>
+{%- if include.tile -%}
+<figure class="uimock is-tile">
+  <div class="screen">
+    <div class="bar"><i aria-hidden="true"></i>AVEC</div>
+    <div class="pane">
+      <h4>User Profile</h4>
+      <dl>
+        <dt><b aria-hidden="true">👆</b>Braille</dt>
+        <dd><em>Yes</em><em>No</em></dd>
+        <dt><b aria-hidden="true">🦮</b>Mobility-related Accessibility Aid</dt>
+        <dd><em>Guide Dog</em><em>White Cane</em></dd>
+        <dt><b aria-hidden="true">🧭</b>Directions</dt>
+        <dd><em>Cardinal</em><em>Clockwise</em></dd>
+        <dt><b aria-hidden="true">👣</b>Distance communication</dt>
+        <dd><em>Steps</em><em>Distance (feet/miles)</em></dd>
+      </dl>
+    </div>
+  </div>
+</figure>
+{%- else -%}
 <figure class="uimock">
   <div class="screen">
     <div class="bar"><i aria-hidden="true"></i>AVEC</div>
@@ -82,3 +121,4 @@
   </div>
   <figcaption>The profile, the trip, and the assistant beneath it, on one page.</figcaption>
 </figure>
+{%- endif -%}
