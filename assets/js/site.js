@@ -191,30 +191,77 @@
     function size(it) { it.style.gridRowEnd = 'span ' + Math.ceil((it.getBoundingClientRect().height + GAP) / ROW); }
     function place() {
       var n = getComputedStyle(list).gridTemplateColumns.split(' ').length, i = 0;
-      each('.ex__item', function (it) { if (!it.hidden) it.style.gridColumn = String(i++ % n + 1); }, list);
+      each('.ex__item', function (it) { if (!it.hidden && !it.classList.contains('is-leaving')) it.style.gridColumn = String(i++ % n + 1); }, list);
     }
     var ro = new ResizeObserver(function (es) { es.forEach(function (e) { size(e.target); }); });
     each('.ex__item', function (it) { size(it); ro.observe(it); }, list);
     place();
-    list.addEventListener('ex:filtered', place);
+    // after a filter, lay the new set out now (not a frame later), so its
+    // final places can be measured for the glide
+    list.addEventListener('ex:filtered', function () {
+      each('.ex__item', function (it) { if (!it.hidden) size(it); }, list);
+      place();
+    });
     window.addEventListener('resize', place);
   });
 
-  /* ---- project filters: show only the projects with that tag ---- */
+  /* ---- project filters: show only the projects with that tag ----
+     After jieruifang.com/explorations (MixItUp's defaults): cards that leave
+     fade and shrink where they stood, cards that arrive fade and grow, and
+     the ones that stay glide to their new places while the grid's height
+     follows. A click mid-way starts from wherever the cards are. */
   each('.ex-filters', function (bar) {
     var list = bar.nextElementSibling;
     if (!list) return;
+    var DUR = 550, EASE = 'cubic-bezier(.45, 0, .2, 1)', OUT = 'scale(.6)';
+    var settle = function (it) {            // a leaving card, done with at once
+      if (it._out) { it._out.cancel(); it._out = null; }
+      it.classList.remove('is-leaving');
+      it.style.position = it.style.left = it.style.top = it.style.width = '';
+    };
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button');
-      if (!b) return;
+      if (!b || b.getAttribute('aria-pressed') === 'true') return;
       var f = b.dataset.filter;
       each('button', function (x) { x.setAttribute('aria-pressed', String(x === b)); }, bar);
-      each('.ex__item', function (it) {
+      var items = [].slice.call(list.querySelectorAll('.ex__item'));
+      var move = !reduce && !!list.animate;
+      var lr = list.getBoundingClientRect(), h0 = lr.height, first = new Map();
+      // where everything is now, glides in flight included, then stop them
+      items.forEach(function (it) {
+        if (!it.hidden && !it.classList.contains('is-leaving')) first.set(it, it.getBoundingClientRect());
+        if (it._glide) { it._glide.cancel(); it._glide = null; }
+        if (it.classList.contains('is-leaving')) { settle(it); it.hidden = true; }
+      });
+      if (list._grow) { list._grow.cancel(); list._grow = null; }
+      items.forEach(function (it) {
         var show = !f || (' ' + it.dataset.tags + ' ').indexOf(' ' + f + ' ') > -1;
-        it.hidden = !show;
-        if (show) { it.classList.add('is-in'); drawPens(it); }
-      }, list);
+        if (!show && first.has(it) && move) {   // leaves from where it stands
+          var r = first.get(it);
+          it.classList.add('is-leaving');
+          it.style.position = 'absolute'; it.style.gridColumn = 'auto';
+          it.style.left = (r.left - lr.left) + 'px'; it.style.top = (r.top - lr.top) + 'px'; it.style.width = r.width + 'px';
+          it._out = it.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: OUT }], { duration: DUR * .55, easing: 'ease-out', fill: 'forwards' });
+          it._out.onfinish = function () { settle(it); it.hidden = true; };
+        } else it.hidden = !show;
+        if (show && !it.classList.contains('is-in')) {   // arrive without the page's blur-in on top
+          it.style.transition = 'none'; it.classList.add('is-in'); it.offsetWidth; it.style.transition = '';
+          drawPens(it);
+        }
+      });
       list.dispatchEvent(new Event('ex:filtered'));
+      if (!move) return;
+      var h1 = list.getBoundingClientRect().height;
+      if (Math.abs(h1 - h0) > 1) list._grow = list.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: DUR, easing: EASE });
+      items.forEach(function (it) {
+        if (it.hidden || it.classList.contains('is-leaving')) return;
+        var from = first.get(it), to = it.getBoundingClientRect();
+        if (!from) {
+          it._glide = it.animate([{ opacity: 0, transform: OUT }, { opacity: 1, transform: 'none' }], { duration: DUR, easing: EASE });
+        } else if (Math.abs(from.left - to.left) + Math.abs(from.top - to.top) > 1) {
+          it._glide = it.animate([{ transform: 'translate(' + (from.left - to.left) + 'px, ' + (from.top - to.top) + 'px)' }, { transform: 'none' }], { duration: DUR, easing: EASE });
+        }
+      });
     });
   });
 

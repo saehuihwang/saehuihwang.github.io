@@ -86,7 +86,12 @@ project page. Posts use the same tag style for their own tags.
   front matter, the first big, up to three more in a strip. A `.mp4` there
   plays muted on a loop like a GIF, with a `.jpg` of the same name as its
   poster (`_includes/work/media.html`). `link:` sends a card straight to an
-  outside piece. Cards carry no tag chips; the tags only drive the filters. Research is
+  outside piece. Cards carry no tag chips; the tags only drive the filters. With a mouse, card
+  pictures rest in black and white and colour in on hover or focus, the strip
+  just after the big picture; touch keeps colour. Filtering animates the way
+  jieruifang.com/explorations does (MixItUp's defaults): leaving cards fade
+  and shrink where they stood, arriving ones fade and grow, the rest glide to
+  their new places (550ms), and none of it under reduced motion. Research is
   one pinned poster per paper (see Research posters).
 - **The Watson year is one of the projects** (`/projects/watson-fellowship.html`);
   `/watson/` redirects there.
