@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stitch lab</title>
+<!--
+  A generator for hand embroidery on the torn print. Click the photo for a
+  new variation, move the knobs, save the keeper. The render lives in
+  stitch.js; saves go to _data/hello-stitch.json when save-server.js runs
+  (node lab/hello-photo/stitch/save-server.js), otherwise to the clipboard.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  body { background: var(--outer); }
+  .lab-sheet { background: var(--sheet); margin: 0 var(--edge) var(--edge) 0; border-bottom-right-radius: 28px; padding: 48px 0 120px; min-height: 100vh; }
+  .wrap { width: min(76rem, 100% - 48px); margin: 0 auto; }
+  h1 { font: 400 2rem/1.15 var(--display); letter-spacing: -.015em; margin: 0 0 8px; }
+  .lede { font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-soft); margin: 0 0 40px; max-width: 44em; }
+  .lab { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
+
+  .stage { position: sticky; top: 24px; }
+  .photo { position: relative; width: min(100%, 560px); margin: 18px auto 0; transform: rotate(-1.6deg);
+    filter: drop-shadow(0 18px 18px rgba(40,30,12,.16)) drop-shadow(0 2px 3px rgba(40,30,12,.1)); }
+  .photo canvas { display: block; width: 100%; height: auto; cursor: pointer; }
+  .tape { position: absolute; z-index: 4; height: 60px; width: 50%; left: 25%; top: -10px; transform: rotate(-3deg); pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.04)), rgba(219, 201, 154, .86);
+    clip-path: polygon(0 8%, 3% 0, 97% 5%, 100% 13%, 98% 31%, 100% 50%, 97% 71%, 100% 90%, 96% 100%, 2% 95%, 0 79%, 3% 60%, 0 41%, 2% 23%);
+    box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .tape::after { content: ""; position: absolute; inset: 0; opacity: .35; background: repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 2px, transparent 2px 7px); }
+  .meta { margin-top: 26px; text-align: center; font: 400 .8125rem/1.5 var(--mono); color: var(--ink-faint); }
+  .meta b { color: var(--ink); font-weight: 500; }
+
+  .panel { font: 400 .8125rem/1.4 var(--mono); color: var(--ink-soft); }
+  .group { padding: 16px 0 18px; border-top: 1px solid rgba(22,35,58,.1); }
+  .group:first-child { border-top: 0; padding-top: 0; }
+  .group > p { margin: 0 0 12px; color: var(--ink); font-weight: 500; }
+  .tabs, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tabs button, .chips button, .btn { font: inherit; color: var(--ink-soft); background: transparent; border: 1px solid rgba(22,35,58,.18); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .tabs button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+  .knob { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin-bottom: 10px; }
+  .knob label { color: var(--ink-soft); }
+  .knob output { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .knob input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--blue-deep); }
+  .knob select { grid-column: 1 / -1; font: inherit; padding: 5px 6px; border-radius: 6px; border: 1px solid rgba(22,35,58,.2); background: var(--sheet); color: var(--ink); }
+  .check { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+  .save { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn--primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+  #status { margin-top: 10px; min-height: 1.4em; color: var(--ink-faint); word-break: break-word; }
+  #rail button { display: block; width: 100%; text-align: left; border-radius: 6px; margin-bottom: 4px; }
+  #rail button span { color: var(--ink-faint); }
+  .loupe { width: 100%; aspect-ratio: 1; border-radius: 8px; display: block; background: #E9E6E0; }
+
+  @media (max-width: 960px) { .lab { grid-template-columns: 1fr; } .stage { position: static; } }
+</style>
+</head>
+<body>
+<main class="lab-sheet">
+  <div class="wrap">
+    <h1>Stitch lab</h1>
+    <p class="lede">Click the photo for a new variation. Move the knobs to tweak it. Save keeps the exact settings. Hover the photo to see the stitches up close.</p>
+    <div class="lab">
+      <div class="stage">
+        <div class="photo"><canvas id="cv" width="1680" height="2040" aria-label="The torn print with embroidery"></canvas><i class="tape"></i></div>
+        <p class="meta" id="meta"></p>
+      </div>
+      <div class="panel" id="panel">
+        <div class="group"><p>Tradition</p><div class="tabs" id="modes"></div></div>
+        <div class="group"><p>Subjects</p><div class="chips" id="subjects"></div></div>
+        <div class="group"><p>Up close</p><canvas class="loupe" id="loupe" width="480" height="480"></canvas></div>
+        <div id="knobs"></div>
+        <div class="group">
+          <p>Keep it</p>
+          <div class="save"><button class="btn btn--primary" id="save" type="button">Save</button><button class="btn" id="copy" type="button">Copy config</button></div>
+          <div id="status"></div>
+          <div id="rail" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="stitch.js"></script>
+<script>
+var S = window.Stitch;
+var KNOBS = [
+  { group: 'Stitches', items: [
+    { key: 'outline', label: 'outline stitch', type: 'select', options: [['stem', 'stem'], ['split', 'split'], ['back', 'back stitch'], ['chain', 'chain'], ['running', 'running (sashiko)']] },
+    { key: 'fill', label: 'fill', type: 'select', options: [['longshort', 'long-and-short'], ['satin', 'satin'], ['seed', 'seed stitch'], ['outline', 'outline only']] },
+    { key: 'knots', label: 'dots as French knots', type: 'check' } ] },
+  { group: 'Thread', items: [
+    { key: 'strands', label: 'strands', min: 1, max: 6, step: 1 },
+    { key: 'stitchMM', label: 'stitch length (mm)', min: 1.2, max: 4.5, step: .1 },
+    { key: 'curve', label: 'shorter on curves', min: 0, max: 1, step: .01 },
+    { key: 'jitter', label: 'hand variation', min: 0, max: .35, step: .01 },
+    { key: 'tension', label: 'tension', min: .6, max: 1, step: .01 },
+    { key: 'sheen', label: 'sheen', min: 0, max: 1, step: .01 },
+    { key: 'fuzz', label: 'wool fuzz', min: 0, max: 1, step: .01 } ] },
+  { group: 'Colour and fill', items: [
+    { key: 'greying', label: 'greyed', min: 0, max: .7, step: .01 },
+    { key: 'shading', label: 'shading', min: 0, max: 1, step: .01 },
+    { key: 'slant', label: 'satin slant (°)', min: 0, max: 75, step: 1 },
+    { key: 'bend', label: 'fill turns with shape', min: 0, max: 1, step: .01 },
+    { key: 'seedDensity', label: 'seed density', min: 0, max: 1, step: .01 } ] },
+  { group: 'On the print', items: [
+    { key: 'shadow', label: 'shadow', min: 0, max: 1, step: .01 },
+    { key: 'holes', label: 'holes', min: 0, max: 1, step: .01 },
+    { key: 'stray', label: 'unused holes', min: 0, max: 20, step: 1 },
+    { key: 'tails', label: 'loose tails', min: 0, max: 3, step: 1 },
+    { key: 'size', label: 'size', min: .6, max: 1.3, step: .01 },
+    { key: 'place', label: 'placement wobble', min: 0, max: 1, step: .01 } ] }
+];
+
+var cfg = Object.assign({}, S.DEFAULTS);
+try { var last = JSON.parse(localStorage.getItem('hello-stitch-current') || 'null'); if (last) cfg = Object.assign(cfg, last); } catch (e) {}
+
+var cv = document.getElementById('cv'), img = new Image(), ready = false, queued = false;
+function draw() {
+  if (!ready || queued) return; queued = true;
+  requestAnimationFrame(function () {
+    queued = false;
+    var t = performance.now(), r = S.render(cfg, cv, img);
+    document.getElementById('meta').innerHTML = 'seed <b>' + cfg.seed + '</b> · ' + S.MODES[cfg.mode].name.toLowerCase() + ' · ' + r.stitches + ' stitches' + (r.knots ? ', ' + r.knots + ' knots' : '') + ' · ' + Math.round(performance.now() - t) + 'ms';
+    try { localStorage.setItem('hello-stitch-current', JSON.stringify(cfg)); } catch (e) {}
+  });
+}
+img.onload = function () { ready = true; draw(); };
+img.src = '../img/portrait-deckle.png';
+
+/* ---- panel ---- */
+var modes = document.getElementById('modes'), subjects = document.getElementById('subjects'), knobs = document.getElementById('knobs');
+modes.innerHTML = Object.keys(S.MODES).map(function (k) { return '<button type="button" data-mode="' + k + '">' + S.MODES[k].name + '</button>'; }).join('');
+subjects.innerHTML = S.MOTIFS.map(function (m) { return '<button type="button" data-id="' + m.id + '">' + m.name + '</button>'; }).join('');
+knobs.innerHTML = KNOBS.map(function (g) {
+  return '<div class="group"><p>' + g.group + '</p>' + g.items.map(function (k) {
+    if (k.type === 'select') return '<div class="knob"><label for="k-' + k.key + '">' + k.label + '</label><span></span><select id="k-' + k.key + '" data-key="' + k.key + '">' +
+      k.options.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></div>';
+    if (k.type === 'check') return '<label class="check"><input type="checkbox" id="k-' + k.key + '" data-key="' + k.key + '">' + k.label + '</label>';
+    return '<div class="knob"><label for="k-' + k.key + '">' + k.label + '</label><output id="o-' + k.key + '"></output>' +
+      '<input type="range" id="k-' + k.key + '" data-key="' + k.key + '" min="' + k.min + '" max="' + k.max + '" step="' + k.step + '"></div>';
+  }).join('') + '</div>';
+}).join('');
+var all = [].concat.apply([], KNOBS.map(function (g) { return g.items; }));
+function sync() {
+  [].forEach.call(modes.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === cfg.mode)); });
+  [].forEach.call(subjects.children, function (b) { b.setAttribute('aria-pressed', String(cfg.motifs.indexOf(b.dataset.id) >= 0)); });
+  all.forEach(function (k) {
+    var el = document.getElementById('k-' + k.key);
+    if (k.type === 'check') el.checked = !!cfg[k.key]; else el.value = cfg[k.key];
+    var o = document.getElementById('o-' + k.key); if (o) o.textContent = (+cfg[k.key]).toFixed(k.step < 1 ? (k.step < .1 ? 2 : 1) : 0);
+  });
+}
+knobs.addEventListener('input', function (e) {
+  var el = e.target, key = el.dataset.key; if (!key) return;
+  cfg[key] = el.type === 'checkbox' ? el.checked : el.tagName === 'SELECT' ? el.value : +el.value;
+  sync(); draw();
+});
+modes.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  cfg.mode = b.dataset.mode; Object.assign(cfg, S.MODES[cfg.mode].preset); sync(); draw();
+});
+subjects.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  var id = b.dataset.id, i = cfg.motifs.indexOf(id);
+  cfg.motifs = i >= 0 ? cfg.motifs.filter(function (x) { return x !== id; }) : cfg.motifs.concat(id);
+  sync(); draw();
+});
+cv.addEventListener('click', function () { cfg.seed = 1 + Math.floor(Math.random() * 999999); draw(); });
+
+/* ---- up close ---- */
+var loupe = document.getElementById('loupe'), lx = loupe.getContext('2d');
+function look(px, py) { lx.imageSmoothingEnabled = false; lx.clearRect(0, 0, 480, 480); lx.drawImage(cv, px - 240, py - 240, 480, 480, 0, 0, 480, 480); }
+cv.addEventListener('mousemove', function (e) {
+  var r = cv.getBoundingClientRect();
+  look((e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height);
+});
+
+/* ---- keep it ---- */
+var SERVER = 'http://127.0.0.1:4718', note = document.getElementById('status'), rail = document.getElementById('rail'), saved = [];
+function showRail() {
+  rail.innerHTML = saved.map(function (c, i) {
+    return '<button class="btn" type="button" data-i="' + i + '">' + S.MODES[c.mode].name.toLowerCase() + ' <span>· ' + c.seed + ' · ' + c.outline + ', ' + c.fill + '</span></button>';
+  }).join('');
+}
+rail.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  cfg = Object.assign({}, S.DEFAULTS, saved[+b.dataset.i]); sync(); draw();
+});
+function local() { try { return JSON.parse(localStorage.getItem('hello-stitch-saved') || '[]'); } catch (e) { return []; } }
+fetch(SERVER + '/saved').then(function (r) { return r.json(); }).then(function (d) { saved = d.saved || []; showRail(); })
+  .catch(function () { saved = local(); showRail(); });
+function copy() {
+  var text = JSON.stringify(cfg, null, 2);
+  return navigator.clipboard ? navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
+}
+document.getElementById('copy').addEventListener('click', function () { copy().then(function (ok) { note.textContent = ok ? 'Config copied.' : 'Copy failed: the page needs focus.'; }); });
+document.getElementById('save').addEventListener('click', function () {
+  var snap = JSON.parse(JSON.stringify(cfg));
+  saved = [snap].concat(saved.filter(function (s) { return JSON.stringify(s) !== JSON.stringify(snap); })).slice(0, 40); showRail();
+  try { localStorage.setItem('hello-stitch-saved', JSON.stringify(saved)); } catch (e) {}
+  copy();
+  fetch(SERVER + '/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snap) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { note.textContent = 'Saved to ' + d.path + ' (and copied).'; })
+    .catch(function () { note.textContent = 'Copied to the clipboard. Start save-server.js to write _data/hello-stitch.json.'; });
+});
+
+sync();
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello photo</title>
+<!--
+  Options for a taped photo on the home page, after urjasrivastava.com:
+  four photo + tape treatments and eleven stickers in four drawing styles.
+  Photos: make_photos.py. Stickers: drawn here as SVG (STICKERS below),
+  each subject once, styled four ways.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  body { background: var(--outer); }
+  .lab-sheet { background: var(--sheet); margin: 0 var(--edge) var(--edge) 0; border-bottom-right-radius: 28px; padding: 64px 0 140px; }
+  .wrap { width: min(70rem, 100% - 48px); margin: 0 auto; }
+  .lab-sec { margin-top: 96px; }
+  .lab-sec:first-child { margin-top: 0; }
+  .lab-sec > p.k { margin: 0 0 6px; font: 500 .8125rem/1.4 var(--mono); color: var(--orange-text); }
+  .lab-sec > p.note { font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-soft); max-width: 42em; margin: 0 0 44px; }
+  .lab-sec h2 { font: 400 2rem/1.15 var(--display); letter-spacing: -.015em; margin: 0 0 12px; }
+
+  /* ---------- photo + tape ---------- */
+  .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 88px 64px; }
+  .frame { position: relative; width: min(100%, 400px); margin: 0 auto; }
+  .frame figcaption { margin-top: 30px; font: 400 1rem/1.45 var(--serif); color: var(--ink-soft); text-align: center; }
+  .frame figcaption b { display: block; font: 500 .8125rem/1.4 var(--mono); color: var(--ink); margin-bottom: 4px; }
+  .photo { position: relative; transform: rotate(var(--tilt, 0deg)); }
+  .photo img.pic { display: block; width: 100%; height: auto; }
+  .tape { position: absolute; z-index: 4; height: 46px; width: 50%; left: 25%; top: -22px; transform: rotate(var(--r, -3deg));
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.04)), rgba(219, 201, 154, .86);
+    clip-path: polygon(0 8%, 3% 0, 97% 5%, 100% 13%, 98% 31%, 100% 50%, 97% 71%, 100% 90%, 96% 100%, 2% 95%, 0 79%, 3% 60%, 0 41%, 2% 23%);
+    box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .tape::after { content: ""; position: absolute; inset: 0; opacity: .35; background: repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 2px, transparent 2px 7px); }
+  .tape--stitch { background: rgba(244, 238, 222, .88); }
+  .tape--stitch::after { opacity: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='4'%3E%3Cpath d='M1.6 3.1 6.4.9' fill='none' stroke='%23C4A982' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") left 50% / 9px 4px repeat-x; }
+  .tape--orange { background: rgba(233, 102, 41, .62); mix-blend-mode: multiply; }
+  .sticker { position: absolute; z-index: 5; width: var(--s, 30%); left: var(--x); top: var(--y); transform: rotate(var(--rot, 0deg)); }
+  .sticker svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* 1: the torn print */
+  .f1 .tape { top: -8px; }
+  .f1 .photo { --tilt: -1.6deg; filter: drop-shadow(0 18px 18px rgba(40,30,12,.16)) drop-shadow(0 2px 3px rgba(40,30,12,.1)); }
+  /* 2: instant film */
+  .f2 .photo { --tilt: 2deg; background: #FBFAF6; padding: 16px 16px 62px; box-shadow: 0 2px 4px rgba(40,30,12,.08), 0 22px 30px -16px rgba(40,30,12,.32); }
+  .f2 .tape { width: 34%; left: -9%; top: 10px; --r: -38deg; }
+  .f2 .tape + .tape { left: auto; right: -9%; --r: 38deg; }
+  /* 3: a plain print, orange tape across two corners */
+  .f3 .photo { --tilt: -2.4deg; background: #fff; padding: 10px; box-shadow: 0 2px 4px rgba(40,30,12,.08), 0 22px 28px -16px rgba(40,30,12,.3); }
+  .f3 .tape { width: 38%; left: -10%; top: 14px; --r: -40deg; }
+  .f3 .tape + .tape { left: auto; right: -10%; top: auto; bottom: 18px; --r: -40deg; }
+  /* 4: sewn onto the page with the site's saddle stitch */
+  .f4 .photo { --tilt: 1.2deg; padding: 14px; background: #FBFAF6; box-shadow: 0 2px 4px rgba(40,30,12,.08), 0 20px 26px -16px rgba(40,30,12,.28); }
+  .f4 .photo::before { content: ""; position: absolute; inset: 6px; z-index: 3; pointer-events: none; background: var(--thread);
+    -webkit-mask: var(--stitch-x) top left / 9px 4px repeat-x, var(--stitch-x) bottom left / 9px 4px repeat-x, var(--stitch-y) top left / 4px 9px repeat-y, var(--stitch-y) top right / 4px 9px repeat-y;
+    mask: var(--stitch-x) top left / 9px 4px repeat-x, var(--stitch-x) bottom left / 9px 4px repeat-x, var(--stitch-y) top left / 4px 9px repeat-y, var(--stitch-y) top right / 4px 9px repeat-y; }
+  .f4 .tape { width: 30%; left: 35%; top: -18px; height: 38px; --r: 4deg; }
+
+  /* ---------- the sticker sheet ---------- */
+  .style-row { margin-top: 56px; }
+  .style-row h3 { font: 400 1.375rem/1.2 var(--display); margin: 0 0 4px; }
+  .style-row p { margin: 0 0 22px; color: var(--ink-soft); font-size: 1rem; }
+  .sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 26px 18px; padding: 28px; border-radius: 14px; background: var(--card-bg, #F4EFE4); }
+  .cell { text-align: center; }
+  .cell svg { width: 100%; max-width: 104px; height: auto; overflow: visible; display: block; margin: 0 auto; }
+  .cell span { display: block; margin-top: 10px; font: 400 .75rem/1.3 var(--mono); color: var(--ink-faint); }
+
+  /* ---------- word and sticker ---------- */
+  .pair { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .pair .frame { margin: 0; }
+  .pair .words { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+  .pair .words button { font: italic 400 1.25rem/1.3 var(--serif); color: var(--ink-soft); background: none; border: 0; padding: 4px 0; cursor: pointer;
+    background: var(--stitch-link) left bottom / 7px 3px repeat-x; }
+  .pair .words button[aria-pressed="true"] { color: var(--ink); background-image: var(--stitch-link-hover); }
+
+  @media (max-width: 860px) { .frames { grid-template-columns: 1fr; } .pair { grid-template-columns: 1fr; gap: 36px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- marker: wobbly ink, a white die-cut border and a soft shadow -->
+    <filter id="diecut" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feMorphology in="ink" operator="dilate" radius="3.6" result="fat"/>
+      <feFlood flood-color="#fff"/><feComposite in2="fat" operator="in" result="white"/>
+      <feGaussianBlur in="fat" stdDeviation="1.8"/><feOffset dx="1.2" dy="2.4" result="blur"/>
+      <feFlood flood-color="rgba(30,24,10,.32)"/><feComposite in2="blur" operator="in" result="shadow"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 4.2 -3.15" result="specks"/>
+      <feComposite in="specks" in2="ink" operator="in" result="speckled"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="ink"/><feMergeNode in="speckled"/></feMerge>
+    </filter>
+    <!-- cut paper: a crisp shadow, as if lifted off the page -->
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2"/><feOffset dx="1.6" dy="2.2" result="b"/>
+      <feFlood flood-color="rgba(20,20,30,.3)"/><feComposite in2="b" operator="in" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="patchshadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="rgba(20,20,30,.28)"/>
+    </filter>
+    <pattern id="twill" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="4" height="4" fill="#F1EBDD"/><path d="M0 2h4" stroke="#E2D9C6" stroke-width="1"/>
+    </pattern>
+  </defs>
+</svg>
+
+<main class="lab-sheet">
+  <div class="wrap">
+
+    <section class="lab-sec">
+      <p class="k">Hello photo · options</p>
+      <h2>Photo and tape</h2>
+      <p class="note">Four ways to tape a photo of you onto the page. The stickers on each are only examples: any sticker below works on any of them.</p>
+      <div class="frames" id="frames"></div>
+    </section>
+
+    <section class="lab-sec">
+      <h2>Stickers</h2>
+      <p class="note">Eleven things from your own site: the crafts, the films, the balloon, the robot dog, braille, the Watson year, the sea, Bordeaux. Each is drawn once and shown in four styles. Pick the subjects, then the style.</p>
+      <div id="sheets"></div>
+    </section>
+
+    <section class="lab-sec">
+      <h2>Word and sticker</h2>
+      <p class="note">On Urja’s page, the sticker changes with the word that ends her intro. Click a word to see it here. These words are only the sticker names; the line would be yours to write.</p>
+      <div class="pair">
+        <figure class="frame f1" id="pairFrame"></figure>
+        <div class="words" id="words"></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+/* ---- the eleven subjects, drawn on a 100 x 100 grid ----
+   classes: f = main fill, f2 = second fill, l = detail line,
+   a = accent line, d = dots, h = highlight. */
+var STICKERS = [
+  { id: 'sparkles', name: 'sparkles', c: '#F2B630', c2: '#F2B630', k: '#A86F0C', ac: '#A86F0C', svg:
+    '<path class="f" d="M42 8C45 34 52 41 78 44C52 47 45 54 42 80C39 54 32 47 6 44C32 41 39 34 42 8Z"/>' +
+    '<path class="f" d="M78 58C79.6 68 82 70.4 92 72C82 73.6 79.6 76 78 86C76.4 76 74 73.6 64 72C74 70.4 76.4 68 78 58Z"/>' +
+    '<path class="h" d="M35 41C37 38 40 37 43 38"/>' },
+  { id: 'needle', name: 'needle & thread', c: '#C9CED6', k: '#5E6673', ac: '#E96629', svg:
+    '<path class="f" d="M80 10C84 9 89 13 88 17L30 87C28 89 24 89 23 87C22 86 22 84 23 83Z"/>' +
+    '<path class="l" d="M80.5 18.5L85.5 13"/>' +
+    '<path class="a" d="M83 16C97 30 74 44 58 40C40 36 28 52 41 62C52 70 67 63 63 78C60 89 45 93 35 88"/>' },
+  { id: 'scissors', name: 'scissors', c: '#E96629', k: '#8E3410', ac: '#24477C', svg:
+    '<path class="f" fill-rule="evenodd" d="M19 78a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM24.5 78a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0Z"/>' +
+    '<path class="f" fill-rule="evenodd" d="M59 78a11 11 0 1 0 22 0a11 11 0 1 0-22 0ZM64.5 78a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0Z"/>' +
+    '<path class="f" d="M36 69L49 53L78 9L83 11L56 56L41 73Z"/>' +
+    '<path class="f" d="M64 69L51 53L22 9L17 11L44 56L59 73Z"/>' +
+    '<path class="a" d="M50 50.5a2.2 2.2 0 1 0 .1 0Z"/>' },
+  { id: 'leather', name: 'leather & stitch', c: '#B5743E', k: '#6B3E17', ac: '#F3E3C3', svg:
+    '<path class="f" d="M16 22H68C78 22 86 30 86 40V60C86 70 78 78 68 78H16Z"/>' +
+    '<path class="l" d="M70 50a6 6 0 1 0 .1 0Z"/>' +
+    '<path class="a" d="M24 30l3-2.4M31 30l3-2.4M38 30l3-2.4M45 30l3-2.4M52 30l3-2.4M59 30l3-2.4M24 72l3-2.4M31 72l3-2.4M38 72l3-2.4M45 72l3-2.4M52 72l3-2.4M59 72l3-2.4"/>' },
+  { id: 'clapper', name: 'clapperboard', c: '#2B2F36', k: '#F4F1EA', ac: '#E96629', svg:
+    '<path class="f" d="M16 46H84V84H16Z"/>' +
+    '<path class="f" d="M15 41L80 22L83.5 33L18.5 52Z"/>' +
+    '<path class="l" d="M30 37.5L35 47.5M45 33L50 43M60 28.6L65 38.6M16 58H84M27 46L31 58M43 46L47 58M59 46L63 58M75 46L79 58"/>' +
+    '<path class="a" d="M26 71H58"/>' },
+  { id: 'balloon', name: 'weather balloon', c: '#F4F1EA', c2: '#E96629', k: '#5E6673', ac: '#5E6673', svg:
+    '<path class="f" d="M50 6C70 6 81 22 81 37C81 53 63 63 55 67H45C37 63 19 53 19 37C19 22 30 6 50 6Z"/>' +
+    '<path class="l" d="M47 67L50 82L53 67"/>' +
+    '<path class="f2" d="M42 82H58V95H42Z"/>' +
+    '<path class="h" d="M32 26C34 19 40 15 47 14"/>' },
+  { id: 'robot', name: 'robot dog', c: '#ECE9E3', c2: '#E96629', k: '#2B2F36', ac: '#2B2F36', svg:
+    '<path class="l" d="M27 57L21 73L27 90M39 57L35 73L41 90M58 57L64 73L58 90M69 57L75 73L71 90"/>' +
+    '<path class="f" d="M24 33H70C74 33 76 35 76 39V52C76 56 74 58 70 58H24C20 58 18 56 18 52V39C18 35 20 33 24 33Z"/>' +
+    '<path class="f" d="M71 27H85C88 27 90 29 90 32V42C90 45 88 47 85 47H71Z"/>' +
+    '<path class="f2" d="M27 38H39V53H27ZM44 38H56V53H44Z"/>' +
+    '<path class="l" d="M80 33V36"/>' },
+  { id: 'braille', name: 'braille “hi”', c: '#F2B630', k: '#24477C', ac: '#24477C', svg:
+    '<path class="f" d="M14 24H86C90 24 92 26 92 30V70C92 74 90 76 86 76H14C10 76 8 74 8 70V30C8 26 10 24 14 24Z"/>' +
+    '<circle class="d" cx="30" cy="36" r="4.6"/><circle class="d" cx="30" cy="50" r="4.6"/><circle class="d" cx="43" cy="50" r="4.6"/>' +
+    '<circle class="d" cx="61" cy="50" r="4.6"/><circle class="d" cx="74" cy="36" r="4.6"/>' },
+  { id: 'plane', name: 'paper plane', c: '#FFFFFF', k: '#5E6673', ac: '#3465AE', svg:
+    '<path class="f" d="M8 46L92 14L60 86L46 60Z"/>' +
+    '<path class="l" d="M92 14L46 60L42 77L55 66"/>' +
+    '<path class="a" stroke-dasharray="4 4" d="M5 74C15 66 22 78 33 70"/>' },
+  { id: 'sailboat', name: 'sailboat', c: '#FFFFFF', c2: '#24477C', k: '#4A5870', ac: '#3465AE', svg:
+    '<path class="l" d="M54 10V66"/>' +
+    '<path class="f" d="M51 14V60H21Z"/><path class="f" d="M57 22V60H79Z"/>' +
+    '<path class="f2" d="M16 64H84L73 79H27Z"/>' +
+    '<path class="a" d="M6 89C14 83 22 95 30 89S46 83 54 89S70 95 78 89S90 84 96 88"/>' },
+  { id: 'croissant', name: 'croissant', c: '#E3A24D', k: '#99601B', ac: '#99601B', svg:
+    '<path class="f" d="M10 68C12 41 33 27 50 27C67 27 88 41 90 68C82 61 71 60 63 65L50 51L37 65C29 60 18 61 10 68Z"/>' +
+    '<path class="l" d="M31 33L39 60M50 27V50M69 33L61 60M19 47L33 62M81 47L67 62"/>' +
+    '<path class="h" d="M40 33C44 31 48 30 52 30"/>' }
+];
+
+/* ---- the four drawing styles ---- */
+var STYLES = [
+  { id: 'marker', name: 'Die-cut marker', note: 'Coloured in with a marker, cut out with a white border, like Urja’s stars.', bg: '#F4EFE4' },
+  { id: 'pen', name: 'Pen line', note: 'Your site’s own pen drawings: one blue line, one stroke of orange. Looks like a doodle on the photo.', bg: '#F4EFE4' },
+  { id: 'paper', name: 'Cut paper', note: 'Cut from the site’s deep blue paper with an orange piece, after the papercut series. Lifted a little off the page.', bg: '#F4EFE4' },
+  { id: 'patch', name: 'Embroidered patch', note: 'A sewn patch with a satin edge and running stitches, for the sewing and leatherwork.', bg: '#F4EFE4' }
+];
+
+function draw(st, style) {
+  var g, wrap;
+  var css = {
+    marker: '.f{fill:C;stroke:K;stroke-width:1.2;stroke-linejoin:round}.f2{fill:C2;stroke:K;stroke-width:1.2}.l{fill:none;stroke:K;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.a{fill:none;stroke:AC;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.d{fill:K}.h{fill:none;stroke:rgba(255,255,255,.8);stroke-width:3.2;stroke-linecap:round}',
+    pen: '.f,.f2,.l{fill:none;stroke:#24477C;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.a{fill:none;stroke:#E96629;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.d{fill:#24477C}.h{display:none}',
+    paper: '.f{fill:#24477C}.f2{fill:#E96629}.l{fill:none;stroke:#FFFCF5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.a{fill:none;stroke:#E96629;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.d{fill:#FFFCF5}.h{display:none}',
+    patch: '.f{fill:C;stroke:K;stroke-width:1.2}.f2{fill:C2;stroke:K;stroke-width:1.2}.l{fill:none;stroke:K;stroke-width:2.2;stroke-dasharray:3.6 1.8;stroke-linecap:round}.a{fill:none;stroke:AC;stroke-width:2.4;stroke-dasharray:3.6 1.8;stroke-linecap:round}.d{fill:K}.h{fill:none;stroke:rgba(255,255,255,.75);stroke-width:2.6;stroke-linecap:round}'
+  }[style].replace(/C2/g, st.c2 || st.c).replace(/AC/g, st.ac).replace(/\bC\b/g, st.c).replace(/\bK\b/g, st.k);
+  var scope = 's' + Math.random().toString(36).slice(2, 7);
+  css = css.replace(/(^|\})\s*\.([a-z0-9]+)/g, '$1.' + scope + ' .$2').replace(/,\./g, ',.' + scope + ' .');
+  var body = '<g class="' + scope + '">' + st.svg + '</g>';
+  if (style === 'marker') body = '<g filter="url(#diecut)">' + body + '</g>';
+  if (style === 'paper') body = '<g filter="url(#lift)">' + body + '</g>';
+  if (style === 'patch') body = '<g filter="url(#patchshadow)"><circle cx="50" cy="50" r="47" fill="url(#twill)" stroke="#24477C" stroke-width="5"/>' +
+    '<circle cx="50" cy="50" r="47" fill="none" stroke="#F3E3C3" stroke-width="1" stroke-dasharray="2.4 2.4"/>' +
+    '<g transform="translate(50 50) scale(.66) translate(-50 -50)">' + body + '</g></g>';
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="' + st.name + '"><style>' + css + '</style>' + body + '</svg>';
+}
+var byId = function (id) { return STICKERS.filter(function (s) { return s.id === id; })[0]; };
+var sticker = function (id, style, x, y, s, rot) {
+  return '<div class="sticker" style="--x:' + x + '%;--y:' + y + '%;--s:' + s + '%;--rot:' + rot + 'deg">' + draw(byId(id), style) + '</div>';
+};
+
+/* ---- photo + tape ---- */
+var FRAMES = [
+  { cls: 'f1', title: '1 · Torn print, masking tape', note: 'Closest to Urja: black and white, a torn cream border, one strip of tape.',
+    photo: '<img class="pic" src="img/portrait-deckle.png" alt="">', tape: '<i class="tape"></i>',
+    stickers: [['sparkles', 'marker', 2, 16, 30, -8], ['sparkles', 'marker', 70, 40, 24, 14], ['needle', 'marker', 66, 72, 28, 6]] },
+  { cls: 'f2', title: '2 · Instant film, stitched tape', note: 'In colour, in an instant-film frame. The tape carries the site’s saddle stitch.',
+    photo: '<img class="pic" src="img/portrait-color.jpg" alt="">', tape: '<i class="tape tape--stitch"></i><i class="tape tape--stitch"></i>',
+    stickers: [['scissors', 'paper', 70, 60, 26, 18], ['leather', 'paper', -6, 70, 26, -12]] },
+  { cls: 'f3', title: '3 · Plain print, orange tape', note: 'The sailing photo in black and white, held at two corners with orange tape. Die-cut stickers stand out on a dark photo; pen lines don’t.',
+    photo: '<img class="pic" src="img/sailing-bw.jpg" alt="">', tape: '<i class="tape tape--orange"></i><i class="tape tape--orange"></i>',
+    stickers: [['sailboat', 'marker', 8, 10, 28, -6], ['plane', 'marker', 62, 4, 26, 8], ['croissant', 'marker', 6, 72, 26, -10]] },
+  { cls: 'f4', title: '4 · Sewn on', note: 'Stitched to the page with the saddle stitch, a scrap of tape on top, embroidered patches.',
+    photo: '<img class="pic" src="img/sailing-color.jpg" alt="">', tape: '<i class="tape"></i>',
+    stickers: [['robot', 'patch', 66, 66, 30, 8], ['braille', 'patch', -8, 58, 28, -10]] }
+];
+document.getElementById('frames').innerHTML = FRAMES.map(function (f) {
+  return '<figure class="frame ' + f.cls + '"><div class="photo">' + f.photo + f.tape +
+    f.stickers.map(function (s) { return sticker.apply(null, s); }).join('') + '</div>' +
+    '<figcaption><b>' + f.title + '</b>' + f.note + '</figcaption></figure>';
+}).join('');
+
+/* ---- the sticker sheets ---- */
+document.getElementById('sheets').innerHTML = STYLES.map(function (sty, i) {
+  return '<div class="style-row"><h3>' + String.fromCharCode(65 + i) + ' · ' + sty.name + '</h3><p>' + sty.note + '</p>' +
+    '<div class="sheet-grid">' + STICKERS.map(function (st) { return '<div class="cell">' + draw(st, sty.id) + '<span>' + st.name + '</span></div>'; }).join('') + '</div></div>';
+}).join('');
+
+/* ---- word and sticker ---- */
+var pairFrame = document.getElementById('pairFrame'), words = document.getElementById('words');
+function pick(id) {
+  pairFrame.innerHTML = '<div class="photo"><img class="pic" src="img/portrait-deckle.png" alt=""><i class="tape"></i>' + sticker(id, 'marker', 58, 6, 38, 10) + '</div>';
+  [].forEach.call(words.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === id)); });
+}
+words.innerHTML = STICKERS.map(function (s) { return '<button type="button" data-id="' + s.id + '">' + s.name + '</button>'; }).join('');
+words.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.id); });
+pick('needle');
+</script>
+</body>
+</html>

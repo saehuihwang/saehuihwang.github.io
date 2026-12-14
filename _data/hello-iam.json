@@ -1,0 +1,14 @@
+{
+  "keepers": {
+    "fitness": {
+      "word": "fitness",
+      "seed": 1402
+    },
+    "stem": {
+      "word": "stem",
+      "seed": 1001,
+      "motif": "tag"
+    }
+  },
+  "updated": "2026-12-14T07:01:46.937Z"
+}

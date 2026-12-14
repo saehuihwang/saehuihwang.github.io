@@ -1,5 +1,5 @@
 {%- comment -%}
-  Research: one pinned poster per paper, two columns, the second column
+  Research: one poster per paper, hung by a clothespin, two columns, the second column
   dropped. Each poster is baked by lab/research-posters/export.js into
   _includes/work/posters/<slug>.html; every Research project needs one.
   Order comes from each project's `order:`. The poster carries the title
@@ -13,7 +13,7 @@
   {%- capture venue -%}{% if p.journal %}{{ p.journal }}{% unless p.journal contains "'" %}{% if p.year %} {{ p.year }}{% endif %}{% endunless %}{% else %}{{ p.status }}{% if p.year %} {{ p.year }}{% endif %}{% endif %}{%- endcapture -%}
   <li data-stage>
     <a class="pinned" href="{{ p.url | relative_url }}" aria-label="{{ p.title | strip | escape }}, {{ venue | escape }}" style="--tilt: {% cycle '-1.2deg', '1deg', '.6deg', '-.9deg', '1.4deg' %}">
-      <i class="pin" aria-hidden="true"></i>
+      <i class="clip" aria-hidden="true"></i>
       <div aria-hidden="true">{% include work/posters/{{ slug }}.html %}</div>
     </a>
   </li>

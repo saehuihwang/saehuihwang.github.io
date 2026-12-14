@@ -24,11 +24,11 @@
   --orange-text: #B9481A; /* orange that passes as text on the sheet */
   --pen: var(--blue-deep);
   --shade: 0 0 0 1px var(--rule);
-  --thread: #C4A982;       /* waxed tan thread: the saddle stitch */
-  --stitch-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='4'%3E%3Cpath d='M1.6 3.1 6.4.9' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
-  --stitch-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='9'%3E%3Cpath d='M.9 1.6 3.1 6.4' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
-  --stitch-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='3'%3E%3Cpath d='M1.3 2.4 5.1.8' fill='none' stroke='%237B90B4' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
-  --stitch-link-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='3'%3E%3Cpath d='M1.3 2.4 5.1.8' fill='none' stroke='%2324477C' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  --thread: #C4A982;       /* tan embroidery thread: the stem stitch */
+  --stitch-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='4'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M0 3.11 9.1 0.72' stroke-width='1.16'/%3E%3Cpath d='M6.05 3.16 16.29 0.83' stroke-width='1.29'/%3E%3Cpath d='M11.06 3.3 20.77 0.6' stroke-width='1.26'/%3E%3Cpath d='M16.61 3.07 28.03 0.56' stroke-width='1.22'/%3E%3Cpath d='M22.44 3.19 33.2 0.84' stroke-width='1.22'/%3E%3Cpath d='M27.49 2.81 38.82 0.64' stroke-width='1.32'/%3E%3Cpath d='M33.28 3.07 42.41 1.12' stroke-width='1.31'/%3E%3Cpath d='M37.95 3.47 48.76 0.72' stroke-width='1.42'/%3E%3Cpath d='M42.48 3.37 53.59 1.16' stroke-width='1.24'/%3E%3Cpath d='M47.28 3.46 58.62 1.01' stroke-width='1.45'/%3E%3Cpath d='M53.22 2.98 63.53 0.93' stroke-width='1.16'/%3E%3Cpath d='M59.44 3.05 70.87 1.11' stroke-width='1.15'/%3E%3Cpath d='M65.14 3.18 76.9 0.98' stroke-width='1.3'/%3E%3Cpath d='M71.17 3.45 81.49 1.2' stroke-width='1.28'/%3E%3Cpath d='M77.13 2.96 87.65 0.53' stroke-width='1.17'/%3E%3Cpath d='M83.12 3.05 92.53 0.89' stroke-width='1.26'/%3E%3Cpath d='M88.47 3.07 97.87 0.62' stroke-width='1.32'/%3E%3Cpath d='M93.96 2.87 105.65 1.19' stroke-width='1.45'/%3E%3Cpath d='M99.86 3.06 110.54 1.1' stroke-width='1.34'/%3E%3Cpath d='M105.26 3.17 115.22 0.68' stroke-width='1.44'/%3E%3Cpath d='M110.79 2.9 122.43 0.61' stroke-width='1.44'/%3E%3Cpath d='M116.53 3.38 126.44 0.75' stroke-width='1.41'/%3E%3Cpath d='M121.9 2.96 132.42 0.57' stroke-width='1.39'/%3E%3Cpath d='M127.97 3.33 137.81 0.74' stroke-width='1.41'/%3E%3Cpath d='M133.25 2.81 142.36 0.52' stroke-width='1.32'/%3E%3Cpath d='M138.29 3.02 149.65 0.95' stroke-width='1.45'/%3E%3Cpath d='M143.67 2.92 154.89 0.96' stroke-width='1.3'/%3E%3Cpath d='M148.61 3.15 158.45 0.94' stroke-width='1.29'/%3E%3Cpath d='M153.65 3.16 164.13 0.58' stroke-width='1.34'/%3E%3Cpath d='M159.62 3.19 170.11 0.65' stroke-width='1.38'/%3E%3Cpath d='M164.8 3.2 174.19 0.77' stroke-width='1.21'/%3E%3Cpath d='M170.22 3.08 181.9 0.61' stroke-width='1.4'/%3E%3Cpath d='M176.22 2.97 187.35 0.7' stroke-width='1.22'/%3E%3Cpath d='M181.28 3.28 192.95 0.89' stroke-width='1.28'/%3E%3Cpath d='M186.7 3.32 197.05 0.51' stroke-width='1.39'/%3E%3Cpath d='M192.61 3.35 201.76 0.84' stroke-width='1.33'/%3E%3Cpath d='M197.13 3.48 208.59 1.13' stroke-width='1.22'/%3E%3Cpath d='M201.93 3.13 212.06 1.2' stroke-width='1.38'/%3E%3Cpath d='M207.27 3.2 216.89 0.92' stroke-width='1.45'/%3E%3Cpath d='M212.34 3.13 221.68 1.17' stroke-width='1.4'/%3E%3Cpath d='M216.97 3.31 227.69 1.1' stroke-width='1.3'/%3E%3Cpath d='M222.12 3.44 231.74 0.96' stroke-width='1.19'/%3E%3Cpath d='M227.62 3.25 237.69 1.09' stroke-width='1.16'/%3E%3Cpath d='M-6.87 3.37 4.68 1.04' stroke-width='1.2'/%3E%3Cpath d='M233.13 3.37 244.68 1.04' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+  --stitch-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='240'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M0.72 0 3.11 9.1' stroke-width='1.16'/%3E%3Cpath d='M0.83 6.05 3.16 16.29' stroke-width='1.29'/%3E%3Cpath d='M0.6 11.06 3.3 20.77' stroke-width='1.26'/%3E%3Cpath d='M0.56 16.61 3.07 28.03' stroke-width='1.22'/%3E%3Cpath d='M0.84 22.44 3.19 33.2' stroke-width='1.22'/%3E%3Cpath d='M0.64 27.49 2.81 38.82' stroke-width='1.32'/%3E%3Cpath d='M1.12 33.28 3.07 42.41' stroke-width='1.31'/%3E%3Cpath d='M0.72 37.95 3.47 48.76' stroke-width='1.42'/%3E%3Cpath d='M1.16 42.48 3.37 53.59' stroke-width='1.24'/%3E%3Cpath d='M1.01 47.28 3.46 58.62' stroke-width='1.45'/%3E%3Cpath d='M0.93 53.22 2.98 63.53' stroke-width='1.16'/%3E%3Cpath d='M1.11 59.44 3.05 70.87' stroke-width='1.15'/%3E%3Cpath d='M0.98 65.14 3.18 76.9' stroke-width='1.3'/%3E%3Cpath d='M1.2 71.17 3.45 81.49' stroke-width='1.28'/%3E%3Cpath d='M0.53 77.13 2.96 87.65' stroke-width='1.17'/%3E%3Cpath d='M0.89 83.12 3.05 92.53' stroke-width='1.26'/%3E%3Cpath d='M0.62 88.47 3.07 97.87' stroke-width='1.32'/%3E%3Cpath d='M1.19 93.96 2.87 105.65' stroke-width='1.45'/%3E%3Cpath d='M1.1 99.86 3.06 110.54' stroke-width='1.34'/%3E%3Cpath d='M0.68 105.26 3.17 115.22' stroke-width='1.44'/%3E%3Cpath d='M0.61 110.79 2.9 122.43' stroke-width='1.44'/%3E%3Cpath d='M0.75 116.53 3.38 126.44' stroke-width='1.41'/%3E%3Cpath d='M0.57 121.9 2.96 132.42' stroke-width='1.39'/%3E%3Cpath d='M0.74 127.97 3.33 137.81' stroke-width='1.41'/%3E%3Cpath d='M0.52 133.25 2.81 142.36' stroke-width='1.32'/%3E%3Cpath d='M0.95 138.29 3.02 149.65' stroke-width='1.45'/%3E%3Cpath d='M0.96 143.67 2.92 154.89' stroke-width='1.3'/%3E%3Cpath d='M0.94 148.61 3.15 158.45' stroke-width='1.29'/%3E%3Cpath d='M0.58 153.65 3.16 164.13' stroke-width='1.34'/%3E%3Cpath d='M0.65 159.62 3.19 170.11' stroke-width='1.38'/%3E%3Cpath d='M0.77 164.8 3.2 174.19' stroke-width='1.21'/%3E%3Cpath d='M0.61 170.22 3.08 181.9' stroke-width='1.4'/%3E%3Cpath d='M0.7 176.22 2.97 187.35' stroke-width='1.22'/%3E%3Cpath d='M0.89 181.28 3.28 192.95' stroke-width='1.28'/%3E%3Cpath d='M0.51 186.7 3.32 197.05' stroke-width='1.39'/%3E%3Cpath d='M0.84 192.61 3.35 201.76' stroke-width='1.33'/%3E%3Cpath d='M1.13 197.13 3.48 208.59' stroke-width='1.22'/%3E%3Cpath d='M1.2 201.93 3.13 212.06' stroke-width='1.38'/%3E%3Cpath d='M0.92 207.27 3.2 216.89' stroke-width='1.45'/%3E%3Cpath d='M1.17 212.34 3.13 221.68' stroke-width='1.4'/%3E%3Cpath d='M1.1 216.97 3.31 227.69' stroke-width='1.3'/%3E%3Cpath d='M0.96 222.12 3.44 231.74' stroke-width='1.19'/%3E%3Cpath d='M1.09 227.62 3.25 237.69' stroke-width='1.16'/%3E%3Cpath d='M1.04 -6.87 3.37 4.68' stroke-width='1.2'/%3E%3Cpath d='M1.04 233.13 3.37 244.68' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+  --stitch-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='3'%3E%3Cpath d='M1.5 1.79 7.39 1.32M11.46 1.51 17.72 1.49M21.32 1.31 25.22 1.62M29.46 1.62 36.2 1.92M40.65 1.88 45.18 1.58M49.14 1.84 54.84 1.35M59.26 1.48 62.52 1.94M66.54 1.8 73.11 1.25M75.63 1.25 80.65 1.61M84.46 1.59 89.49 1.43M92.43 1.33 98.5 1.28M102.98 1.9 107.64 1.5M110.91 1.44 117.32 1.58' fill='none' stroke='%237B90B4' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --stitch-link-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='3'%3E%3Cpath d='M1.5 1.79 7.39 1.32M11.46 1.51 17.72 1.49M21.32 1.31 25.22 1.62M29.46 1.62 36.2 1.92M40.65 1.88 45.18 1.58M49.14 1.84 54.84 1.35M59.26 1.48 62.52 1.94M66.54 1.8 73.11 1.25M75.63 1.25 80.65 1.61M84.46 1.59 89.49 1.43M92.43 1.33 98.5 1.28M102.98 1.9 107.64 1.5M110.91 1.44 117.32 1.58' fill='none' stroke='%2324477C' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
 
   --serif: "Newsreader", Georgia, serif;
   --display: "Fraunces", Georgia, serif;
@@ -55,8 +55,8 @@
   --orange: #F07A44;
   --orange-text: #F28A5A;
   --thread: #7E6A4E;
-  --stitch-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='3'%3E%3Cpath d='M1.3 2.4 5.1.8' fill='none' stroke='%236F84A8' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
-  --stitch-link-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='3'%3E%3Cpath d='M1.3 2.4 5.1.8' fill='none' stroke='%23A9C1EA' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  --stitch-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='3'%3E%3Cpath d='M1.5 1.79 7.39 1.32M11.46 1.51 17.72 1.49M21.32 1.31 25.22 1.62M29.46 1.62 36.2 1.92M40.65 1.88 45.18 1.58M49.14 1.84 54.84 1.35M59.26 1.48 62.52 1.94M66.54 1.8 73.11 1.25M75.63 1.25 80.65 1.61M84.46 1.59 89.49 1.43M92.43 1.33 98.5 1.28M102.98 1.9 107.64 1.5M110.91 1.44 117.32 1.58' fill='none' stroke='%236F84A8' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --stitch-link-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='3'%3E%3Cpath d='M1.5 1.79 7.39 1.32M11.46 1.51 17.72 1.49M21.32 1.31 25.22 1.62M29.46 1.62 36.2 1.92M40.65 1.88 45.18 1.58M49.14 1.84 54.84 1.35M59.26 1.48 62.52 1.94M66.54 1.8 73.11 1.25M75.63 1.25 80.65 1.61M84.46 1.59 89.49 1.43M92.43 1.33 98.5 1.28M102.98 1.9 107.64 1.5M110.91 1.44 117.32 1.58' fill='none' stroke='%23A9C1EA' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -64,21 +64,22 @@
     --outer: #0C1118; --sheet: #141A24; --ink: #EDE6D6; --ink-soft: #B8BFCB; --ink-faint: #8D95A4;
     --rule: #273040; --hair: rgba(127, 163, 221, .08); --blue: #7FA3DD; --blue-deep: #A9C1EA;
     --orange: #F07A44; --orange-text: #F28A5A; color-scheme: dark;
-    --thread: #7E6A4E; --stitch-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='3'%3E%3Cpath d='M1.3 2.4 5.1.8' fill='none' stroke='%236F84A8' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E"); --stitch-link-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='3'%3E%3Cpath d='M1.3 2.4 5.1.8' fill='none' stroke='%23A9C1EA' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+    --thread: #7E6A4E; --stitch-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='3'%3E%3Cpath d='M1.5 1.79 7.39 1.32M11.46 1.51 17.72 1.49M21.32 1.31 25.22 1.62M29.46 1.62 36.2 1.92M40.65 1.88 45.18 1.58M49.14 1.84 54.84 1.35M59.26 1.48 62.52 1.94M66.54 1.8 73.11 1.25M75.63 1.25 80.65 1.61M84.46 1.59 89.49 1.43M92.43 1.33 98.5 1.28M102.98 1.9 107.64 1.5M110.91 1.44 117.32 1.58' fill='none' stroke='%236F84A8' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); --stitch-link-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='3'%3E%3Cpath d='M1.5 1.79 7.39 1.32M11.46 1.51 17.72 1.49M21.32 1.31 25.22 1.62M29.46 1.62 36.2 1.92M40.65 1.88 45.18 1.58M49.14 1.84 54.84 1.35M59.26 1.48 62.52 1.94M66.54 1.8 73.11 1.25M75.63 1.25 80.65 1.61M84.46 1.59 89.49 1.43M92.43 1.33 98.5 1.28M102.98 1.9 107.64 1.5M110.91 1.44 117.32 1.58' fill='none' stroke='%23A9C1EA' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
   }
 }
 
-/* ---------- the saddle stitch ----------
-   The one line on the site, from the leatherwork: slanted stitches in tan
-   thread wherever a rule would go. --stitch-x/-y are masks, so the thread
+/* ---------- the stem stitch ----------
+   The one line on the site, from the embroidery: overlapping slanted
+   stitches, uneven like a hand's, in tan thread wherever a rule would go.
+   Links get a running stitch. --stitch-x/-y are masks, so the thread
    colour follows the theme. */
 .work, .ex__item, .path li, .ph-next a, .foot, .post { position: relative; }
 .work::before, .ex__item::before, .path li::before, .ph-next a::before, .foot::before, .post::before,
 .works li:last-child .work::after, .posts li:last-child .post::after {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none;
   background: var(--thread);
-  -webkit-mask: var(--stitch-x) left center / 9px 4px round no-repeat; -webkit-mask-repeat: round no-repeat;
-  mask: var(--stitch-x) left center / 9px 4px; mask-repeat: round no-repeat;
+  -webkit-mask: var(--stitch-x) left center / 240px 4px repeat-x;
+  mask: var(--stitch-x) left center / 240px 4px repeat-x;
 }
 .works li:last-child .work::after, .posts li:last-child .post::after { top: auto; bottom: 0; }
 .es-ch[data-tone="dark"] { --thread: rgba(243, 238, 228, .4); }
@@ -122,10 +123,10 @@ button { font: inherit; color: inherit; }
   transition: color .3s;
 }
 .rail__nav { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: 18px; }
-.rail__nav::before { content: ""; position: absolute; left: -1.5px; top: 4px; bottom: 4px; width: 4px; background: var(--thread); -webkit-mask: var(--stitch-y) center top / 4px 9px repeat-y; mask: var(--stitch-y) center top / 4px 9px repeat-y; }
+.rail__nav::before { content: ""; position: absolute; left: -1.5px; top: 4px; bottom: 4px; width: 4px; background: var(--thread); -webkit-mask: var(--stitch-y) center top / 4px 240px repeat-y; mask: var(--stitch-y) center top / 4px 240px repeat-y; }
 .rail__dot {                              /* the bit of track that is lit */
   position: absolute; left: -1.5px; top: 0; width: 4px; height: 0; background: currentColor;
-  -webkit-mask: var(--stitch-y) center top / 4px 9px repeat-y; mask: var(--stitch-y) center top / 4px 9px repeat-y;
+  -webkit-mask: var(--stitch-y) center top / 4px 240px repeat-y; mask: var(--stitch-y) center top / 4px 240px repeat-y;
   transition: transform .45s var(--ease), height .45s var(--ease), opacity .3s;
 }
 .rail__nav a { text-decoration: none; color: var(--ink-faint); font: 400 1.125rem/1.35 var(--serif); transition: color .2s; }
@@ -177,6 +178,27 @@ button { font: inherit; color: inherit; }
   font-variation-settings: "SOFT" 60, "WONK" 1;
 }
 .hello p { font-size: 1.375rem; line-height: 1.55; color: var(--ink-soft); max-width: 34em; margin: 0 0 14px; text-wrap: pretty; }
+/* The photo, wearing one identity at a time (assets/js/hello-iam.js). The canvas is the photo
+   plus the margin its embroidery runs into, so the photo itself sits inset in the frame. */
+.hello { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); column-gap: 64px; align-content: center; align-items: center; }
+.hello__photo { position: relative; aspect-ratio: 1240 / 1480; margin: 0; }
+.hello__photo img { position: absolute; left: 11.29%; top: 9.46%; width: 77.42%; height: 81.08%; object-fit: cover; }
+.hello__photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.hello__photo canvas.is-on { opacity: 1; }
+/* "I am ___" at the end of the bio: the word rolls up out of its slot and the next one rises in.
+   The slot clips with clip-path (overflow would knock the baseline) and eases to each word's width. */
+.hello__word { position: relative; display: inline-block; white-space: nowrap; vertical-align: baseline; color: var(--ink);
+  clip-path: inset(-.1em -.15em -.28em -.15em); }
+.hello__word > span { display: inline-block; }
+.hello__word > .is-out { position: absolute; left: 0; top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hello__photo canvas { transition: opacity .45s cubic-bezier(.2,.7,.2,1); }
+  .hello__word { transition: width .5s cubic-bezier(.19,1,.22,1); }
+}
+@media (max-width: 860px) {
+  .hello { grid-template-columns: 1fr; row-gap: 28px; }
+  .hello__photo { width: min(340px, 82%); }
+}
 /* The way on: a pen arrow at the foot of the hello, nudging once in a while. */
 .hello__down { position: absolute; left: -10px; bottom: 28px; display: grid; place-items: center; width: 44px; height: 56px; color: var(--ink-faint); border-radius: 8px; transition: color .2s; }
 .hello__down:hover { color: var(--ink); }
@@ -201,9 +223,16 @@ button { font: inherit; color: inherit; }
 :root[data-theme="dark"] .pinned { box-shadow: 0 0 0 1px rgba(237, 230, 214, .07), 0 2px 4px rgba(0, 0, 0, .25), 0 18px 30px -12px rgba(0, 0, 0, .6); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .pinned { box-shadow: 0 0 0 1px rgba(237, 230, 214, .07), 0 2px 4px rgba(0, 0, 0, .25), 0 18px 30px -12px rgba(0, 0, 0, .6); } }
 .pinned:focus-visible { outline: 2px solid var(--orange); outline-offset: 8px; }
-.pin { position: absolute; z-index: 5; top: 12px; left: 50%; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #fff 0 9%, #dfe2e6 22%, #969ca5 56%, #50555d 82%); box-shadow: 2px 3px 2.5px rgba(0,0,0,.3), 5px 7px 7px rgba(0,0,0,.08); }
+.clip { position: absolute; z-index: 5; top: -24px; left: 50%; width: 16px; height: 58px; margin-left: -8px;   /* a wooden clothespin on the top edge */
+  transform: rotate(calc(var(--tilt, 0deg) * -2.5)); filter: drop-shadow(1.5px 3px 2px rgba(40, 30, 12, .32)); }
+.clip::before { content: ""; position: absolute; inset: 0; border-radius: 3px 3px 2px 2px;
+  background: repeating-linear-gradient(177deg, transparent 0 6px, rgba(110, 72, 36, .13) 6px 7px, transparent 7px 11px),
+              linear-gradient(90deg, #B0814D, #DABB8A 38%, #CDA571 66%, #A57A47);
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 82% 100%, 18% 100%, 0 72%); }
+.clip::after { content: ""; position: absolute; left: -2px; right: -2px; top: 19px; height: 7px; border-radius: 2px;   /* the spring */
+  background: repeating-linear-gradient(180deg, #7E848B 0 1px, #CDD2D7 1px 2.2px); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .pinned:hover { transform: rotate(0deg) translateY(-4px); } }
+.posters li { padding-top: 24px; }   /* room for the clothespin above the poster */
 
 .poster { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--g); color: var(--t); text-align: left; }
 .poster[data-ground="navy"]   { --g: #16233A; --t: #FFF4E6; --a: #E96629; --m: rgba(255, 244, 230, .68); --f: rgba(255, 244, 230, .2); }
@@ -259,14 +288,22 @@ button { font: inherit; color: inherit; }
    three-column masonry of entries, each with its real photos */
 .ex-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 34px; }
 .no-js .ex-filters, html:not(.js) .ex-filters { display: none; }
+/* the filters are woven labels, sewn down at both ends */
 .ex-filters button {
-  font: 400 .9375rem/1 var(--serif); color: var(--ink-soft); background: none; border: 0; cursor: pointer;
-  padding: 10px 15px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule);
-  transition: background .2s, color .2s, box-shadow .2s, transform .16s var(--ease);
+  --cloth: #EEE6D4; --weft: rgba(96, 74, 42, .07); --sewn: #B79B72;
+  position: relative; font: 400 .9375rem/1 var(--serif); color: #4E4434; border: 0; cursor: pointer;
+  padding: 10px 19px 11px; border-radius: 1.5px;
+  background-color: var(--cloth);
+  background-image: repeating-linear-gradient(0deg, var(--weft) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, var(--weft) 0 1px, transparent 1px 3px);
+  box-shadow: 0 1px 1px rgba(40, 30, 12, .12), 0 2px 4px -1px rgba(40, 30, 12, .12);
+  transition: background-color .2s, color .2s, transform .16s var(--ease);
 }
-.ex-filters button:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-faint); }
+.ex-filters button::before, .ex-filters button::after { content: ""; position: absolute; top: 4px; bottom: 4px; width: 1.5px; left: 6px;
+  background: repeating-linear-gradient(180deg, var(--sewn) 0 3px, transparent 3px 5.5px); }
+.ex-filters button::after { left: auto; right: 6px; }
+.ex-filters button:hover { --cloth: #E7DCC5; color: #2E271D; }
 .ex-filters button:active { transform: scale(.97); }
-.ex-filters button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); box-shadow: none; }
+.ex-filters button[aria-pressed="true"] { --cloth: #24477C; --weft: rgba(255, 255, 255, .08); --sewn: #9DB2D4; color: #F6EFE2; }
 .ex { position: relative; overflow-anchor: none; list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 40px; }
 /* With JS the masonry fills left to right, in `order`: entry 1 in column 1,
    2 in column 2, 3 in column 3, 4 back in column 1, each stacked under the
@@ -329,7 +366,7 @@ button { font: inherit; color: inherit; }
 .signoff__links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 40px; font-size: 1rem; }
 .signoff__links a {
   color: var(--ink-soft); text-decoration: none; padding-bottom: 4px;
-  background: var(--stitch-link) left bottom / 7px 3px repeat-x;
+  background: var(--stitch-link) left bottom / 120px 3px repeat-x;
 }
 .signoff__links a:hover { color: var(--ink); background-image: var(--stitch-link-hover); }
 
@@ -350,7 +387,7 @@ button { font: inherit; color: inherit; }
 .prose h3 { font: 400 1.4375rem/1.25 var(--display); margin: 1.8em 0 .5em; text-wrap: balance; }
 .prose h4, .prose h5, .prose h6 { font: 600 1.0625rem/1.4 var(--serif); color: var(--ink); margin: 1.8em 0 .5em; }
 .prose h4 b, .prose h4 strong { font-weight: 500; }
-.prose a:not(.pill) { color: var(--blue-deep); text-decoration: none; padding-bottom: 4px; background: var(--stitch-link) left bottom / 7px 3px repeat-x; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.prose a:not(.pill) { color: var(--blue-deep); text-decoration: none; padding-bottom: 4px; background: var(--stitch-link) left bottom / 120px 3px repeat-x; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .prose a:not(.pill):hover { background-image: var(--stitch-link-hover); }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin: .3em 0; }
@@ -364,9 +401,9 @@ button { font: inherit; color: inherit; }
 .prose blockquote { position: relative; margin-left: 0; padding-left: 1.1em; color: var(--ink-soft); font-style: italic; }
 .prose blockquote::before {   /* a stitch in orange thread */
   content: ""; position: absolute; left: 0; top: .25em; bottom: .25em; width: 4px; background: var(--orange);
-  -webkit-mask: var(--stitch-y) center top / 4px 9px repeat-y; mask: var(--stitch-y) center top / 4px 9px repeat-y;
+  -webkit-mask: var(--stitch-y) center top / 4px 240px repeat-y; mask: var(--stitch-y) center top / 4px 240px repeat-y;
 }
-.prose hr { border: 0; height: 4px; margin: 3em 0; background: var(--thread); -webkit-mask: var(--stitch-x) left center / 9px 4px round no-repeat; mask: var(--stitch-x) left center / 9px 4px; mask-repeat: round no-repeat; }
+.prose hr { border: 0; height: 4px; margin: 3em 0; background: var(--thread); -webkit-mask: var(--stitch-x) left center / 240px 4px repeat-x; mask: var(--stitch-x) left center / 240px 4px repeat-x; }
 .prose code { font: .875em/1.5 var(--mono); background: color-mix(in srgb, var(--ink) 6%, transparent); padding: .1em .35em; border-radius: 4px; }
 .prose pre { font: .875rem/1.6 var(--mono); background: color-mix(in srgb, var(--ink) 5%, transparent); padding: 18px 20px; border-radius: 10px; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; }

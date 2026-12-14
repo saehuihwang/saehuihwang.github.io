@@ -2,9 +2,17 @@
   Home: hello, the research, the projects, videography,
   and a sign-off. Each part arrives as you reach it (data-stage).
 {%- endcomment -%}
-<section class="hello col" id="hello" data-stage-group>
-  <h1 data-stage>Saehui Hwang</h1>
-  <p data-stage>I’m a PhD candidate at Stanford University, working on designing multimodal media applied to learning, entertainment, and accessibility.</p>
+<section class="hello col--wide" id="hello" data-stage-group data-iam>
+  {%- comment -%} The photo wears one identity at a time; its embroidery is drawn by
+  assets/js/iam.js from the versions kept in lab/hello-photo/iam/ (_data/hello-iam.json). {%- endcomment -%}
+  <figure class="hello__photo" data-stage>
+    <img src="{{ '/assets/images/hello/portrait-bw.jpg' | relative_url }}" width="960" height="1200" alt="Saehui Hwang">
+  </figure>
+  <div class="hello__text">
+    <h1 data-stage>Saehui Hwang</h1>
+    <p data-stage>I’m a PhD candidate at Stanford University, working on designing multimodal media applied to learning, entertainment, and accessibility. I am also <span class="hello__word"><span>a proud woman in STEM</span></span>.</p>
+  </div>
+  <script type="application/json" id="hello-iam">{{ site.data["hello-iam"].keepers | jsonify }}</script>
   <a class="hello__down" href="#research" aria-label="Scroll to the research">
     <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 3 C 11.6 14, 12.4 24, 12 36"/><path d="M5 29 C 8 31.5, 10.4 34, 12 36.5 C 13.6 34, 16 31.5, 19 29"/></svg>
   </a>
@@ -40,3 +48,6 @@
     </nav>
   </div>
 </section>
+
+<script src="{{ '/assets/js/iam.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/hello-iam.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

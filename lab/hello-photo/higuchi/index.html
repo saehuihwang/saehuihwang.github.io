@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higuchi variations</title>
+<!--
+  Embroidery after Yumiko Higuchi on the torn print: the seven redrawn from
+  scratch (higuchi.js) and composed four ways in four palettes. Click any
+  card for another arrangement; its seed is under it.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  body { background: var(--outer); }
+  .lab-sheet { background: var(--sheet); margin: 0 var(--edge) var(--edge) 0; border-bottom-right-radius: 28px; padding: 56px 0 140px; }
+  .wrap { width: min(72rem, 100% - 48px); margin: 0 auto; }
+  h1 { font: 400 2rem/1.15 var(--display); letter-spacing: -.015em; margin: 0 0 8px; }
+  h2 { font: 400 1.5rem/1.2 var(--display); margin: 88px 0 8px; }
+  .lede, .note { font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-soft); margin: 0 0 36px; max-width: 44em; }
+  .sampler { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 2px rgba(40,30,12,.08), 0 18px 30px -18px rgba(40,30,12,.3); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px 56px; }
+  .card { margin: 0; }
+  .photo { position: relative; width: min(100%, 460px); margin: 14px auto 0; transform: rotate(-1.4deg);
+    filter: drop-shadow(0 18px 18px rgba(40,30,12,.16)) drop-shadow(0 2px 3px rgba(40,30,12,.1)); }
+  .card:nth-child(even) .photo { transform: rotate(1.1deg); }
+  .photo canvas { display: block; width: 100%; height: auto; cursor: pointer; }
+  .tape { position: absolute; z-index: 4; height: 50px; width: 50%; left: 25%; top: -10px; transform: rotate(-3deg); pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.04)), rgba(219, 201, 154, .86);
+    clip-path: polygon(0 8%, 3% 0, 97% 5%, 100% 13%, 98% 31%, 100% 50%, 97% 71%, 100% 90%, 96% 100%, 2% 95%, 0 79%, 3% 60%, 0 41%, 2% 23%); }
+  .tape::after { content: ""; position: absolute; inset: 0; opacity: .35; background: repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 2px, transparent 2px 7px); }
+  .card figcaption { margin-top: 28px; text-align: center; font: 400 1rem/1.45 var(--serif); color: var(--ink-soft); }
+  .card figcaption b { display: block; font: 500 .8125rem/1.4 var(--mono); color: var(--ink); margin-bottom: 2px; }
+  .card figcaption span { font: 400 .75rem/1.4 var(--mono); color: var(--ink-faint); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="lab-sheet">
+  <div class="wrap">
+    <h1>After Yumiko Higuchi</h1>
+    <p class="lede">Your seven, redrawn from scratch in her way and woven together with leaves, flowers, berries and knots. Click any photo for another arrangement of the same idea.</p>
+
+    <canvas class="sampler" id="sampler" width="1680" height="660" aria-label="The seven on linen"></canvas>
+
+    <h2>On the torn print</h2>
+    <p class="note">Four compositions she uses, each in two of her palettes.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<script src="higuchi.js"></script>
+<script>
+var CARDS = [
+  { comp: 'garland', palette: 'white', title: 'Garland · white flower', note: 'A crescent wreath under your chin, open at the top. Leaves sink into the dark; the white reads.' },
+  { comp: 'garland', palette: 'garden', title: 'Garland · garden', note: 'The same crescent in her muted multicolour.' },
+  { comp: 'sprays', palette: 'garden', title: 'Two sprays · garden', note: 'Tied bunches from opposite corners, the seven at the stem ends.' },
+  { comp: 'sprays', palette: 'cobalt', title: 'Two sprays · cobalt', note: 'One colour, close to your site blue. Variety comes from the stitch, not the shade.' },
+  { comp: 'millefleur', palette: 'garden', title: 'Millefleur · garden', note: 'A strip along the bottom: each thing on its own tuft of grass, like a medieval tapestry.' },
+  { comp: 'millefleur', palette: 'terracotta', title: 'Millefleur · terracotta', note: 'The same strip in one terracotta thread.' },
+  { comp: 'vine', palette: 'white', title: 'Vine · white flower', note: 'A vine climbing the left edge, another hanging from the top right.' },
+  { comp: 'vine', palette: 'cobalt', title: 'Vine · cobalt', note: 'The vines in one blue thread.' }
+];
+var img = new Image();
+img.onload = function () {
+  Higuchi.render({ seed: 7, comp: 'sampler', palette: 'garden' }, document.getElementById('sampler'), null);
+  var grid = document.getElementById('grid');
+  CARDS.forEach(function (c, i) {
+    var fig = document.createElement('figure'); fig.className = 'card';
+    fig.innerHTML = '<div class="photo"><canvas width="1260" height="1530"></canvas><i class="tape"></i></div><figcaption><b>' + c.title + '</b>' + c.note + '<br><span></span></figcaption>';
+    grid.appendChild(fig);
+    var cv = fig.querySelector('canvas'), seedEl = fig.querySelector('span');
+    c.seed = 1000 + i * 37;
+    var draw = function () { Higuchi.render(c, cv, img); seedEl.textContent = 'seed ' + c.seed; };
+    cv.addEventListener('click', function () { c.seed = 1 + Math.floor(Math.random() * 99999); draw(); });
+    setTimeout(draw, 30 * i);
+  });
+};
+img.src = '../img/portrait-deckle.png';
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello embroidery</title>
+<!--
+  The torn print with masking tape, embroidered instead of stickered.
+  Seven subjects (science, code, craft, sparkles, movie, boat, croissant),
+  each drawn once as layers (MOTIFS) and stitched four ways (STITCHES):
+  backstitch, satin, cross-stitch, running stitch.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  body { background: var(--outer); }
+  .lab-sheet { background: var(--sheet); margin: 0 var(--edge) var(--edge) 0; border-bottom-right-radius: 28px; padding: 64px 0 140px; }
+  .wrap { width: min(70rem, 100% - 48px); margin: 0 auto; }
+  .lab-sec { margin-top: 96px; }
+  .lab-sec:first-child { margin-top: 0; }
+  .lab-sec > p.k { margin: 0 0 6px; font: 500 .8125rem/1.4 var(--mono); color: var(--orange-text); }
+  .lab-sec > p.note { font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-soft); max-width: 42em; margin: 0 0 44px; }
+  .lab-sec h2 { font: 400 2rem/1.15 var(--display); letter-spacing: -.015em; margin: 0 0 12px; }
+
+  /* ---------- the torn print ---------- */
+  .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 88px 64px; }
+  .frame { position: relative; width: min(100%, 400px); margin: 0 auto; }
+  .frame figcaption { margin-top: 30px; font: 400 1rem/1.45 var(--serif); color: var(--ink-soft); text-align: center; }
+  .frame figcaption b { display: block; font: 500 .8125rem/1.4 var(--mono); color: var(--ink); margin-bottom: 4px; }
+  .photo { position: relative; transform: rotate(-1.6deg); filter: drop-shadow(0 18px 18px rgba(40,30,12,.16)) drop-shadow(0 2px 3px rgba(40,30,12,.1)); }
+  .photo img.pic { display: block; width: 100%; height: auto; }
+  .tape { position: absolute; z-index: 4; height: 46px; width: 50%; left: 25%; top: -8px; transform: rotate(-3deg);
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.04)), rgba(219, 201, 154, .86);
+    clip-path: polygon(0 8%, 3% 0, 97% 5%, 100% 13%, 98% 31%, 100% 50%, 97% 71%, 100% 90%, 96% 100%, 2% 95%, 0 79%, 3% 60%, 0 41%, 2% 23%);
+    box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .tape::after { content: ""; position: absolute; inset: 0; opacity: .35; background: repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 2px, transparent 2px 7px); }
+  .stitch { position: absolute; z-index: 3; width: var(--s, 24%); left: var(--x); top: var(--y); transform: rotate(var(--rot, 0deg)); }
+  .stitch svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* ---------- the sampler ---------- */
+  .row { margin-top: 56px; }
+  .row h3 { font: 400 1.375rem/1.2 var(--display); margin: 0 0 4px; }
+  .row p { margin: 0 0 22px; color: var(--ink-soft); font-size: 1rem; max-width: 42em; }
+  .sampler { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px 18px; padding: 30px 28px 24px; border-radius: 4px;
+    background: linear-gradient(160deg, #F4F2EE 0%, #DEDBD5 55%, #C9C6BF 100%); }
+  .cell { text-align: center; }
+  .cell svg { width: 100%; max-width: 110px; height: auto; overflow: visible; display: block; margin: 0 auto; }
+  .cell span { display: block; margin-top: 12px; font: 400 .75rem/1.3 var(--mono); color: #4E5560; }
+
+  /* ---------- word and stitch ---------- */
+  .pair { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .pair .frame { margin: 0; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 26px; }
+  .pick button { font: italic 400 1.25rem/1.3 var(--serif); color: var(--ink-soft); background: none; border: 0; padding: 4px 0; cursor: pointer;
+    background: var(--stitch-link) left bottom / 7px 3px repeat-x; }
+  .pick button[aria-pressed="true"] { color: var(--ink); background-image: var(--stitch-link-hover); }
+  .pick.small button { font: 400 .875rem/1.4 var(--mono); font-style: normal; }
+
+  @media (max-width: 860px) {
+    .frames { grid-template-columns: 1fr; }
+    .pair { grid-template-columns: 1fr; gap: 36px; }
+    .sampler { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- thread sits a little proud of the print -->
+    <filter id="thread" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx=".35" dy=".6" stdDeviation=".3" flood-color="rgba(20,15,5,.5)"/>
+    </filter>
+  </defs>
+</svg>
+
+<main class="lab-sheet">
+  <div class="wrap">
+
+    <section class="lab-sec">
+      <p class="k">Hello photo · embroidery</p>
+      <h2>Stitched into the torn print</h2>
+      <p class="note">The torn print with masking tape, with thread sewn through the photo instead of stickers. Four stitches, each shown with a few of the seven subjects. The last two have all seven at once.</p>
+      <div class="frames" id="frames"></div>
+    </section>
+
+    <section class="lab-sec">
+      <h2>The seven, in each stitch</h2>
+      <p class="note">Each subject is drawn once and stitched four ways. The background is the grey of the print, so you can judge how the thread reads on it.</p>
+      <div id="rows"></div>
+    </section>
+
+    <section class="lab-sec">
+      <h2>Word and stitch</h2>
+      <p class="note">On Urja’s page the picture changes with the word that ends her intro. Your seven words, one at a time, in whichever stitch you pick.</p>
+      <div class="pair">
+        <figure class="frame" id="pairFrame"></figure>
+        <div>
+          <div class="pick" id="words"></div>
+          <div class="pick small" id="kinds"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+/* ---- thread colours ---- */
+var TH = {
+  navy: '#24477C', orange: '#E96629', gold: '#E9B23C', ochre: '#B07F17', cream: '#F6EFDD', pale: '#D6E2EC',
+  steel: '#9AA3AE', char: '#2E333B', brown: '#9C5F24', tan: '#E1A04A', rust: '#B9481A', sky: '#4E7DC0', wood: '#C08A52'
+};
+function mix(a, b, t) {
+  var p = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); };
+  var x = p(a), y = p(b);
+  return '#' + x.map(function (v, i) { return Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0'); }).join('');
+}
+var light = function (c) { return mix(c, '#ffffff', .42); };
+var dark = function (c) { return mix(c, '#000000', .32); };
+
+/* ---- the seven subjects, on a 100 x 100 grid ----
+   k: fill (an area), bold (a main line, stitched solid), line (a detail).
+   c: thread. o: outline thread for backstitch / satin edge ('none' skips it).
+   a: satin direction in degrees, 0 = threads run across. */
+var MOTIFS = [
+  { id: 'science', name: 'science', layers: [
+    { k: 'fill', c: 'pale', o: 'none', a: 90, d: 'M44 12H56V38L80 80C83 86 80 90 73 90H27C20 90 17 86 20 80L44 38Z' },
+    { k: 'fill', c: 'orange', a: 0, d: 'M32 60H68L80 80C83 86 80 90 73 90H27C20 90 17 86 20 80Z' },
+    { k: 'line', c: 'navy', w: 2.6, d: 'M44 12V38L20 80C17 86 20 90 27 90H73C80 90 83 86 80 80L56 38V12M38 12H62' },
+    { k: 'line', c: 'navy', w: 1.6, d: 'M47 49a2.6 2.6 0 1 0 .1 0ZM54 40a1.8 1.8 0 1 0 .1 0Z' },
+    { k: 'line', c: 'cream', o: 'rust', w: 1.6, d: 'M42 75a2.6 2.6 0 1 0 .1 0ZM58 80a2 2 0 1 0 .1 0Z' } ] },
+  { id: 'code', name: 'code', layers: [
+    { k: 'bold', c: 'navy', bw: 8, d: 'M34 28L12 50L34 72' },
+    { k: 'bold', c: 'navy', bw: 8, d: 'M66 28L88 50L66 72' },
+    { k: 'bold', c: 'orange', bw: 8, d: 'M58 18L42 82' } ] },
+  { id: 'craft', name: 'craft', layers: [
+    { k: 'fill', c: 'wood', o: 'brown', a: 0, d: 'M28 12H72C74 12 75 13 75 15V20C75 22 74 23 72 23H28C26 23 25 22 25 20V15C25 13 26 12 28 12Z' },
+    { k: 'fill', c: 'wood', o: 'brown', a: 0, d: 'M28 77H72C74 77 75 78 75 80V85C75 87 74 88 72 88H28C26 88 25 87 25 85V80C25 78 26 77 28 77Z' },
+    { k: 'fill', c: 'orange', a: 6, d: 'M33 23H67V77H33Z' },
+    { k: 'line', c: 'rust', w: 1, d: 'M33 35L67 32M33 47L67 44M33 59L67 56M33 71L67 68' },
+    { k: 'line', c: 'orange', o: 'rust', w: 1.8, d: 'M67 44C82 42 93 50 90 59' },
+    { k: 'bold', c: 'steel', bw: 3.4, d: 'M91 56L79 95' } ] },
+  { id: 'sparkles', name: 'sparkles', layers: [
+    { k: 'fill', c: 'gold', o: 'ochre', a: -35, d: 'M42 10C45 36 52 43 78 46C52 49 45 56 42 82C39 56 32 49 6 46C32 43 39 36 42 10Z' },
+    { k: 'fill', c: 'gold', o: 'ochre', a: 35, d: 'M78 60C79.6 70 82 72.4 92 74C82 75.6 79.6 78 78 88C76.4 78 74 75.6 64 74C74 72.4 76.4 70 78 60Z' },
+    { k: 'fill', c: 'orange', a: 0, d: 'M80 8C80.8 13 82 14.2 87 15C82 15.8 80.8 17 80 22C79.2 17 78 15.8 73 15C78 14.2 79.2 13 80 8Z' } ] },
+  { id: 'movie', name: 'movie', layers: [
+    { k: 'fill', c: 'char', a: 0, d: 'M16 46H84V84H16Z' },
+    { k: 'fill', c: 'char', a: -16, d: 'M15 41L80 22L83.5 33L18.5 52Z' },
+    { k: 'line', c: 'cream', o: 'char', w: 2, d: 'M30 37.5L35 47.5M45 33L50 43M60 28.6L65 38.6' },
+    { k: 'line', c: 'cream', o: 'char', w: 1.6, d: 'M16 58H84M27 46L31 58M43 46L47 58M59 46L63 58M75 46L79 58' },
+    { k: 'line', c: 'orange', w: 2, d: 'M26 70H60M26 77H46' } ] },
+  { id: 'boat', name: 'boat', layers: [
+    { k: 'line', c: 'navy', w: 2, d: 'M54 8V64' },
+    { k: 'fill', c: 'cream', o: 'navy', a: 64, d: 'M51 14V60H21Z' },
+    { k: 'fill', c: 'orange', a: -64, d: 'M57 22V60H79Z' },
+    { k: 'fill', c: 'navy', a: 0, d: 'M16 64H84L73 79H27Z' },
+    { k: 'line', c: 'sky', w: 2.2, d: 'M6 89C14 83 22 95 30 89S46 83 54 89S70 95 78 89S90 84 96 88' } ] },
+  { id: 'croissant', name: 'croissant', layers: [
+    { k: 'fill', c: 'tan', o: 'brown', a: 0, d: 'M36 30C42 20 58 20 64 30L58 57C54 60 46 60 42 57Z' },
+    { k: 'fill', c: 'tan', o: 'brown', a: 38, d: 'M33 33L39 59C34 61 29 63 25 65L15 49C19 41 25 36 33 33Z' },
+    { k: 'fill', c: 'tan', o: 'brown', a: -38, d: 'M67 33L61 59C66 61 71 63 75 65L85 49C81 41 75 36 67 33Z' },
+    { k: 'fill', c: 'gold', o: 'brown', a: 70, d: 'M13 52L23 67C19 71 14 75 8 79C5 71 7 60 13 52Z' },
+    { k: 'fill', c: 'gold', o: 'brown', a: -70, d: 'M87 52L77 67C81 71 86 75 92 79C95 71 93 60 87 52Z' },
+    { k: 'line', c: 'brown', w: 1.4, only: 'cross', d: 'M35 31L41 58M65 31L59 58M14 50L24 66M86 50L76 66' } ] }
+];
+
+/* ---- four stitches ---- */
+var STITCHES = [
+  { id: 'back', name: 'Backstitch', note: 'Outlines sewn through the print in coloured thread, with the needle holes showing. The lightest touch.' },
+  { id: 'satin', name: 'Satin stitch', note: 'Shapes filled solid with thread laid side by side, edged in a darker split stitch. The most like a finished embroidery.' },
+  { id: 'cross', name: 'Cross-stitch', note: 'Little x’s on a grid, details backstitched on top, the way a sampler is made. Reads as pixels from far away.' },
+  { id: 'run', name: 'Running stitch', note: 'One thread, the site’s orange, in a dashed line like sashiko. Quiet; the shapes are drawn rather than coloured.' }
+];
+
+var uid = 0;
+function stroke(d, color, w, extra) {
+  return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '/>';
+}
+/* a sewn line: thread, its sheen, and the holes where it goes through */
+function sewn(d, color, w, dash, gap) {
+  var per = dash + gap;
+  return stroke(d, color, w, ' stroke-dasharray="' + dash + ' ' + gap + '"') +
+    '<g transform="translate(-.3 -.4)">' + stroke(d, light(color), w * .32, ' stroke-dasharray="' + dash + ' ' + gap + '"') + '</g>' +
+    stroke(d, 'rgba(30,22,10,.5)', Math.min(1.1, w * .55), ' stroke-dasharray="0 ' + per + '" stroke-dashoffset="' + (-(dash + gap / 2)) + '"');
+}
+
+function stitchBack(m) {
+  return m.layers.map(function (L) {
+    if (L.o === 'none' || L.only) return '';
+    var c = TH[L.o || L.c], w = L.k === 'bold' ? 2.8 : L.k === 'fill' ? 2.2 : Math.min(2.2, L.w || 2);
+    return sewn(L.d, c, w, 5, 1.3);
+  }).join('');
+}
+function stitchRun(m) {
+  return m.layers.map(function (L) {
+    if (L.o === 'none' || L.only) return '';
+    return sewn(L.d, TH.orange, L.k === 'bold' ? 2.4 : 1.9, 3.4, 2.6);
+  }).join('');
+}
+function stitchSatin(m) {
+  var defs = '', body = '';
+  m.layers.forEach(function (L) {
+    var c = TH[L.c];
+    if (L.only) return;
+    if (L.k === 'fill') {
+      var id = 'sat' + (uid++), edge = L.o && L.o !== 'none' ? TH[L.o] : dark(c);
+      defs += '<pattern id="' + id + '" width="1.6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(' + ((L.a || 0) + 90) + ')">' +
+        '<rect width="1.6" height="8" fill="' + c + '"/><rect width=".55" height="8" fill="' + light(c) + '"/><rect x="1.22" width=".38" height="8" fill="' + dark(c) + '" opacity=".55"/></pattern>';
+      body += '<path d="' + L.d + '" fill="url(#' + id + ')"/>' + stroke(L.d, edge, 1.5, ' stroke-dasharray="2.2 .6"');
+    } else {
+      var w = L.k === 'bold' ? (L.bw || 8) : (L.w || 2) * 1.25;
+      body += stroke(L.d, dark(c), w + .7) + stroke(L.d, c, w) +
+        '<path d="' + L.d + '" fill="none" stroke="' + light(c) + '" stroke-width="' + w + '" stroke-dasharray=".5 1.05" stroke-linejoin="round"/>';
+    }
+  });
+  return '<defs>' + defs + '</defs>' + body;
+}
+/* cross-stitch: paint fills and bold lines onto a small grid, then sew an x per cell */
+var GRID = 20;
+function stitchCross(m) {
+  var cv = document.createElement('canvas'); cv.width = cv.height = GRID;
+  var ctx = cv.getContext('2d'); ctx.scale(GRID / 100, GRID / 100);
+  var used = [];
+  m.layers.forEach(function (L) {
+    if (L.k === 'line') return;
+    var p = new Path2D(L.d), c = TH[L.c];
+    if (used.indexOf(L.c) < 0) used.push(L.c);
+    if (L.k === 'fill') { ctx.fillStyle = c; ctx.fill(p); }
+    else { ctx.strokeStyle = c; ctx.lineWidth = Math.max(L.bw || 6, 6.5); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(p); }
+  });
+  var px = ctx.getImageData(0, 0, GRID, GRID).data, cells = {};
+  var rgb = function (h) { return [1, 3, 5].map(function (i) { return parseInt(TH[h].slice(i, i + 2), 16); }); };
+  for (var j = 0; j < GRID; j++) for (var i = 0; i < GRID; i++) {
+    var o = (j * GRID + i) * 4;
+    if (px[o + 3] < 110) continue;
+    var best = used[0], bd = 1e9;
+    used.forEach(function (u) { var q = rgb(u), dd = 0; for (var n = 0; n < 3; n++) dd += Math.pow(q[n] - px[o + n], 2); if (dd < bd) { bd = dd; best = u; } });
+    (cells[best] = cells[best] || []).push([i, j]);
+  }
+  var s = 100 / GRID, out = '';
+  Object.keys(cells).forEach(function (k) {
+    var under = '', over = '';
+    cells[k].forEach(function (p) {
+      var x = p[0] * s, y = p[1] * s, a = s * .16, b = s * .84;
+      under += 'M' + (x + a) + ' ' + (y + b) + 'L' + (x + b) + ' ' + (y + a);
+      over += 'M' + (x + a) + ' ' + (y + a) + 'L' + (x + b) + ' ' + (y + b);
+    });
+    var c = TH[k];
+    out += stroke(under, dark(c), 1.5) + stroke(over, c, 1.55) + '<g transform="translate(-.25 -.3)">' + stroke(over, light(c), .45) + '</g>';
+  });
+  m.layers.forEach(function (L) { if (L.k === 'line') out += sewn(L.d, TH[L.c], 1.3, 4, 1); });
+  return out;
+}
+
+function draw(m, kind) {
+  var body = { back: stitchBack, satin: stitchSatin, cross: stitchCross, run: stitchRun }[kind](m);
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="' + m.name + ', ' + kind + ' stitch"><g filter="url(#thread)">' + body + '</g></svg>';
+}
+var byId = function (id) { return MOTIFS.filter(function (m) { return m.id === id; })[0]; };
+var place = function (id, kind, x, y, s, rot) {
+  return '<div class="stitch" style="--x:' + x + '%;--y:' + y + '%;--s:' + s + '%;--rot:' + (rot || 0) + 'deg">' + draw(byId(id), kind) + '</div>';
+};
+var print = function (inner) { return '<div class="photo"><img class="pic" src="img/portrait-deckle.png" alt=""><i class="tape"></i>' + inner + '</div>'; };
+
+/* ---- on the print: light areas are the sky top left and top right, and the blouse ---- */
+var FRAMES = [
+  { title: '1 · Backstitch', note: 'Sparkles, science, croissant.',
+    at: [['sparkles', 'back', 5, 8, 24, -6], ['science', 'back', 74, 10, 19, 8], ['croissant', 'back', 70, 76, 23, -8]] },
+  { title: '2 · Satin stitch', note: 'Boat, sparkles, movie.',
+    at: [['boat', 'satin', 5, 9, 24, -4], ['sparkles', 'satin', 76, 8, 17, 10], ['movie', 'satin', 8, 77, 20, -8]] },
+  { title: '3 · Cross-stitch', note: 'Code, sparkles, croissant.',
+    at: [['sparkles', 'cross', 6, 9, 21, 0], ['code', 'cross', 73, 11, 20, 0], ['croissant', 'cross', 70, 77, 22, 0]] },
+  { title: '4 · Running stitch', note: 'Boat, sparkles, craft.',
+    at: [['boat', 'run', 5, 9, 24, -4], ['sparkles', 'run', 76, 9, 18, 8], ['craft', 'run', 72, 75, 21, 6]] },
+  { title: '5 · All seven, satin', note: 'Small, around the edge of the photo.',
+    at: [['sparkles', 'satin', 4, 6, 16, -8], ['science', 'satin', 78, 5, 14, 8], ['boat', 'satin', 3, 36, 15, -4], ['code', 'satin', 80, 25, 13, 0],
+         ['movie', 'satin', 5, 79, 15, -6], ['croissant', 'satin', 42, 84, 15, 4], ['craft', 'satin', 79, 78, 14, 8]] },
+  { title: '6 · All seven, backstitch', note: 'The same ring, outlines only.',
+    at: [['sparkles', 'back', 4, 6, 16, -8], ['science', 'back', 78, 5, 14, 8], ['boat', 'back', 3, 36, 15, -4], ['code', 'back', 80, 25, 13, 0],
+         ['movie', 'back', 5, 79, 15, -6], ['croissant', 'back', 42, 84, 15, 4], ['craft', 'back', 79, 78, 14, 8]] }
+];
+document.getElementById('frames').innerHTML = FRAMES.map(function (f) {
+  return '<figure class="frame">' + print(f.at.map(function (a) { return place.apply(null, a); }).join('')) +
+    '<figcaption><b>' + f.title + '</b>' + f.note + '</figcaption></figure>';
+}).join('');
+
+/* ---- the sampler ---- */
+document.getElementById('rows').innerHTML = STITCHES.map(function (st, i) {
+  return '<div class="row"><h3>' + String.fromCharCode(65 + i) + ' · ' + st.name + '</h3><p>' + st.note + '</p><div class="sampler">' +
+    MOTIFS.map(function (m) { return '<div class="cell">' + draw(m, st.id) + '<span>' + m.name + '</span></div>'; }).join('') + '</div></div>';
+}).join('');
+
+/* ---- word and stitch ---- */
+var state = { id: 'science', kind: 'satin' };
+var pairFrame = document.getElementById('pairFrame'), words = document.getElementById('words'), kinds = document.getElementById('kinds');
+words.innerHTML = MOTIFS.map(function (m) { return '<button type="button" data-id="' + m.id + '">' + m.name + '</button>'; }).join('');
+kinds.innerHTML = STITCHES.map(function (s) { return '<button type="button" data-kind="' + s.id + '">' + s.name.toLowerCase() + '</button>'; }).join('');
+function render() {
+  pairFrame.innerHTML = print(place(state.id, state.kind, 70, 7, 26, 6));
+  [].forEach.call(words.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === state.id)); });
+  [].forEach.call(kinds.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.kind === state.kind)); });
+}
+words.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { state.id = b.dataset.id; render(); } });
+kinds.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { state.kind = b.dataset.kind; render(); } });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I am, variations</title>
+<!--
+  One identity at a time; the embroidery is the photo's border, after Yumiko Higuchi.
+  Top: the hello section with the kept version of each word, swapping like urjasrivastava.com.
+  Below: variations per word. Click one for a new one; Keep sends it up top
+  (and to _data/hello-iam.json when save-server.js is running).
+  Words are Saehui's, as written.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  body { background: var(--outer); }
+  .lab-sheet { background: var(--sheet); margin: 0 var(--edge) var(--edge) 0; border-bottom-right-radius: 28px; padding: 72px 0 120px; min-height: calc(100vh - var(--edge)); }
+  .wrap { width: min(76rem, 100% - 48px); margin: 0 auto; }
+  .hello { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .photo { position: relative; aspect-ratio: 1240 / 1480; }
+  .photo canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .photo canvas[hidden] { display: none; }
+  .line { font: 400 clamp(2.4rem, 5vw, 3.75rem)/1.08 var(--display); letter-spacing: -.02em; color: var(--ink); margin: 0; }
+  .line button { display: block; font: italic 400 1em/1.1 var(--display); letter-spacing: -.02em; color: var(--orange-text); background: none; border: 0; padding: 0 0 6px; margin-top: 4px; cursor: pointer; text-align: left;
+    background: var(--stitch-link) left bottom / 7px 3px repeat-x; min-height: 1.2em; }
+
+  .word { margin-top: 112px; }
+  .word h2 { font: italic 400 2rem/1.1 var(--display); letter-spacing: -.015em; color: var(--ink); margin: 0 0 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 28px; }
+  .card { margin: 0; }
+  .card canvas { display: block; width: 100%; height: auto; cursor: pointer; border-radius: 2px; }
+  .card canvas:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 4px; }
+  .card figcaption { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font: 400 .8125rem/1.4 var(--mono); color: var(--ink-faint); }
+  .card button { font: inherit; color: var(--ink-soft); background: transparent; border: 1px solid rgba(22,35,58,.18); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .card button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+  .note { margin-top: 18px; font: 400 .8125rem/1.4 var(--mono); color: var(--ink-faint); min-height: 1.4em; }
+  @media (max-width: 860px) { .hello { grid-template-columns: 1fr; gap: 40px; } }
+</style>
+</head>
+<body>
+<main class="lab-sheet">
+  <div class="wrap">
+    <section class="hello">
+      <div class="photo" id="photo"></div>
+      <div>
+        <p class="line">I am <button type="button" id="word" aria-live="polite"></button></p>
+        <p class="note" id="note"></p>
+      </div>
+    </section>
+    <div id="rows"></div>
+  </div>
+</main>
+
+<script src="/assets/js/iam.js"></script>
+<script>
+var WORDS = [
+  { id: 'stem', word: 'Woman in STEM', cards: [{ motif: 'braces' }, { motif: 'tag' }, { motif: 'glyphs' }, { motif: 'binary' }] },
+  { id: 'cinephile', word: 'Cinephile' },
+  { id: 'foodie', word: 'foodie' },
+  { id: 'francophile', word: 'francophile' },
+  { id: 'fitness', word: 'fitness instructor' }
+];
+WORDS.forEach(function (w) { w.cards = w.cards || [{}, {}, {}, {}]; });
+var SAVE = 'http://127.0.0.1:4719';
+var img = new Image(), photo = document.getElementById('photo'), wordEl = document.getElementById('word'), note = document.getElementById('note');
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, i = 0, timer = null;
+var keepers = {};
+var newSeed = function () { return Math.floor(Math.random() * 1e9); };
+var cfgOf = function (w, c) { var o = { word: w.id, seed: c.seed }; if (c.motif) o.motif = c.motif; return o; };
+var same = function (a, b) { return a && b && JSON.stringify(a) === JSON.stringify(b); };
+
+/* top: the hello section, one word at a time */
+var big = WORDS.map(function (w, k) {
+  var c = document.createElement('canvas'); c.width = 1860; c.height = 2220; c.hidden = k > 0;
+  c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Photo of Saehui with embroidery for ' + w.word);
+  photo.appendChild(c); return c;
+});
+function paintBig(k) { IAM.render(keepers[WORDS[k].id], big[k], img); }
+function show(k) { i = (k + WORDS.length) % WORDS.length; big.forEach(function (c, n) { c.hidden = n !== i; }); wordEl.textContent = WORDS[i].word; }
+function start() { if (!reduce && !timer) timer = setInterval(function () { show(i + 1); }, 2600); }
+function stop() { clearInterval(timer); timer = null; }
+wordEl.addEventListener('click', function () { show(i + 1); });
+[photo, wordEl].forEach(function (el) { el.addEventListener('mouseenter', stop); el.addEventListener('mouseleave', start); });
+wordEl.addEventListener('focus', stop); wordEl.addEventListener('blur', start);
+
+/* below: variations */
+var rows = document.getElementById('rows');
+WORDS.forEach(function (w, k) {
+  var sec = document.createElement('section'); sec.className = 'word';
+  sec.innerHTML = '<h2>' + w.word + '</h2><div class="cards"></div>';
+  rows.appendChild(sec);
+  var grid = sec.querySelector('.cards');
+  w.cards.forEach(function (c, n) {
+    c.seed = 1000 + k * 100 + n;
+    var fig = document.createElement('figure'); fig.className = 'card';
+    fig.innerHTML = '<canvas width="1240" height="1480" tabindex="0" role="button"></canvas><figcaption><span></span><button type="button" aria-pressed="false">Keep</button></figcaption>';
+    grid.appendChild(fig);
+    c.canvas = fig.querySelector('canvas'); c.label = fig.querySelector('span'); c.keep = fig.querySelector('button');
+    var again = function () { c.seed = newSeed(); paintCard(w, c); };
+    c.canvas.addEventListener('click', again);
+    c.canvas.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); again(); } });
+    c.keep.addEventListener('click', function () { keep(k, cfgOf(w, c)); });
+  });
+});
+function paintCard(w, c) {
+  var r = IAM.render(cfgOf(w, c), c.canvas, img);
+  c.canvas.setAttribute('aria-label', w.word + ', variation ' + c.seed + '. Click for another.');
+  c.label.textContent = '#' + c.seed + (c.motif ? ' · ' + c.motif : '');
+  syncKeep(w);
+}
+function syncKeep(w) { w.cards.forEach(function (c) { var on = same(keepers[w.id], cfgOf(w, c)); c.keep.setAttribute('aria-pressed', String(on)); c.keep.textContent = on ? 'Kept' : 'Keep'; }); }
+function keep(k, cfg) {
+  var w = WORDS[k];
+  keepers[w.id] = cfg; syncKeep(w); paintBig(k); show(k);
+  var text = JSON.stringify(cfg, null, 2);
+  fetch(SAVE + '/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: text })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (j) { note.textContent = 'Kept ' + w.word + ' #' + cfg.seed + ' in ' + j.path; })
+    .catch(function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+        .then(function () { note.textContent = 'Kept ' + w.word + ' #' + cfg.seed + ', copied to the clipboard (save server is off)'; })
+        .catch(function () { note.textContent = 'Kept ' + w.word + ' #' + cfg.seed + ' on this page only'; });
+    });
+}
+
+function boot(saved) {
+  WORDS.forEach(function (w) { keepers[w.id] = (saved && saved[w.id]) || cfgOf(w, w.cards[0]); });
+  WORDS.forEach(function (w) { w.cards.forEach(function (c) { paintCard(w, c); }); });
+  WORDS.forEach(function (w, k) { paintBig(k); });
+  show(0); start();
+}
+img.onload = function () {
+  fetch(SAVE + '/saved').then(function (r) { return r.json(); }).then(function (j) { boot(j.keepers); }).catch(function () { boot(null); });
+};
+img.src = '../img/portrait-bw.jpg';
+</script>
+</body>
+</html>
