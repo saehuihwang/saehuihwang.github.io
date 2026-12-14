@@ -64,10 +64,12 @@
     each('a', function (x) { x.removeAttribute('aria-current'); }, nav);
     a.setAttribute('aria-current', 'page');
     dot.style.opacity = 1;
-    /* snap to the 9px stitch, so the lit stitches sit on the track's own */
-    var y = 4 + Math.round((a.offsetTop - 4) / 9) * 9;
-    dot.style.height = Math.max(9, Math.round(a.offsetHeight / 9) * 9) + 'px';
+    /* the lit window moves; its stitches stay put. The track's pattern starts 4px down,
+       so shifting the dot's mask back by however far the dot moved lands it on the track's own. */
+    var y = a.offsetTop;
+    dot.style.height = a.offsetHeight + 'px';
     dot.style.transform = 'translateY(' + y + 'px)';
+    dot.style.webkitMaskPosition = dot.style.maskPosition = 'center ' + (4 - y) + 'px';
   }
   if (nav) {
     light(nav.querySelector('[aria-current]'));

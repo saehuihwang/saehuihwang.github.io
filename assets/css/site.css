@@ -127,7 +127,7 @@ button { font: inherit; color: inherit; }
 .rail__dot {                              /* the bit of track that is lit */
   position: absolute; left: -1.5px; top: 0; width: 4px; height: 0; background: currentColor;
   -webkit-mask: var(--stitch-y) center top / 4px 240px repeat-y; mask: var(--stitch-y) center top / 4px 240px repeat-y;
-  transition: transform .45s var(--ease), height .45s var(--ease), opacity .3s;
+  transition: transform .45s var(--ease), height .45s var(--ease), -webkit-mask-position .45s var(--ease), mask-position .45s var(--ease), opacity .3s;
 }
 .rail__nav a { text-decoration: none; color: var(--ink-faint); font: 400 1.125rem/1.35 var(--serif); transition: color .2s; }
 .rail__nav a:hover { color: var(--ink-soft); }
@@ -187,7 +187,7 @@ button { font: inherit; color: inherit; }
 .hello__photo canvas.is-on { opacity: 1; }
 /* "I am ___" at the end of the bio: the word rolls up out of its slot and the next one rises in.
    The slot clips with clip-path (overflow would knock the baseline) and eases to each word's width. */
-.hello__word { position: relative; display: inline-block; white-space: nowrap; vertical-align: baseline; color: var(--ink);
+.hello__word { position: relative; display: inline-block; white-space: nowrap; vertical-align: baseline;
   clip-path: inset(-.1em -.15em -.28em -.15em); }
 .hello__word > span { display: inline-block; }
 .hello__word > .is-out { position: absolute; left: 0; top: 0; }
