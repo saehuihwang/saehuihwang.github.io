@@ -1,0 +1,95 @@
+{%- comment -%}
+  The deductive coding board, re-laid rather than screenshotted. Every
+  note is the note we wrote, in the column it was in and the colour it
+  was coded; what has gone is the white board behind them and the
+  flatness of a picture of text. The colours are the five codes, mixed
+  down to sit on the page's paper, and remixed for the dark sheet so a
+  wall of brights does not glare out of it.
+    {% include work/avec-board.html %}
+
+  The rules belong in assets/css/site.css and should move there; they sit
+  here while that file is being rewritten elsewhere.
+{%- endcomment -%}
+<style>
+.board {
+  --n-theme: #F3E3A4; --n-works: #D5E7B6; --n-failed: #F6D1A4; --n-change: #F2CCD8; --n-question: #C6DAEE;
+  --n-ink: #1D2430; --n-edge: rgba(40, 30, 12, .10);
+  margin-top: 2.2em; margin-bottom: 0;
+}
+:root[data-theme="dark"] .board,
+:root[data-theme="dark"] .board.board {
+  --n-theme: #4B4324; --n-works: #30462A; --n-failed: #4E3622; --n-change: #47293A; --n-question: #243B54;
+  --n-ink: #EDE6D6; --n-edge: rgba(0, 0, 0, .35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .board {
+    --n-theme: #4B4324; --n-works: #30462A; --n-failed: #4E3622; --n-change: #47293A; --n-question: #243B54;
+    --n-ink: #EDE6D6; --n-edge: rgba(0, 0, 0, .35);
+  }
+}
+.board .key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 20px; padding: 0; list-style: none; font: 400 .9375rem/1.4 var(--serif); color: var(--ink-faint); }
+.board .key li { display: flex; align-items: center; gap: 7px; }
+.board .key i { width: 11px; height: 11px; border-radius: 2px; background: var(--c); box-shadow: inset 0 0 0 1px var(--n-edge); }
+.board .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.board .col { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.board .col li {
+  display: block; padding: 11px 12px; border-radius: 3px; color: var(--n-ink);
+  font: 400 .8125rem/1.35 var(--mono); background: var(--c);
+  box-shadow: inset 0 0 0 1px var(--n-edge), 0 1px 2px rgba(40, 30, 12, .07);
+}
+.board .col li.t { font-weight: 600; font-size: .875rem; --c: var(--n-theme); margin-bottom: 4px; }
+.board .w { --c: var(--n-works); } .board .f { --c: var(--n-failed); }
+.board .c { --c: var(--n-change); } .board .q { --c: var(--n-question); }
+@media (max-width: 480px) { .board .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<figure class="board">
+  <ul class="key">
+    <li><i style="--c: var(--n-works)"></i>what works</li>
+    <li><i style="--c: var(--n-failed)"></i>what didn’t work</li>
+    <li><i style="--c: var(--n-change)"></i>future changes</li>
+    <li><i style="--c: var(--n-question)"></i>unanswered questions</li>
+    <li><i style="--c: var(--n-theme)"></i>themes</li>
+  </ul>
+  <div class="cols">
+    <ul class="col">
+      <li class="t">Users appreciate customization and comprehensiveness of the platform</li>
+      <li class="w">Personalized place of interests</li>
+      <li class="w">Customization of user profile</li>
+      <li class="c">Integration with GPS/navigation apps</li>
+      <li class="w">All-in-one platform</li>
+      <li class="q">How specific should the categories of place of interests be?</li>
+      <li class="c">More categories</li>
+      <li class="f">Place of interest categories too broad</li>
+      <li class="c">Customization for the amount of detail presented</li>
+    </ul>
+    <ul class="col">
+      <li class="t">Users appreciate the level of detail</li>
+      <li class="w">Checkbox and selection</li>
+      <li class="w">Length of result</li>
+      <li class="w">Accessibility-centric information</li>
+      <li class="q">How can we integrate multimodal feedback? What type of feedback is more helpful?</li>
+    </ul>
+    <ul class="col">
+      <li class="t">Address the need for an accessible interface</li>
+      <li class="w">Accessible tool (Screen reader friendly)</li>
+      <li class="q">What is preferred format of representing textual information (tabular, shared in layers, etc)</li>
+      <li class="c">Multimodal feedback</li>
+      <li class="f">Default selection</li>
+      <li class="c">Represent textual information in differently organized formats (tabular, layers, etc)</li>
+      <li class="f">Lack of header information</li>
+      <li class="c">Exploring a different order of information display</li>
+      <li class="q">Preference of using phone or laptop to plan for a trip</li>
+      <li class="f">Unclear instructions for different features</li>
+    </ul>
+    <ul class="col">
+      <li class="t">Users enjoy the AI assistant integration to help with trip planning</li>
+      <li class="w">AI Assistant</li>
+      <li class="c">Easier way to integrate AI throughout itinerary (easier to exit the chat)</li>
+      <li class="f">Instability of AI assistant due to integration of database</li>
+      <li class="q">What is a better way for users to interact with the chat? (exit, pop-up windows, hot-key, etc)</li>
+      <li class="q">What is preferred order/format of conversation</li>
+      <li class="f">No feedback when AI assistant is generating response</li>
+      <li class="q">Does the tool promote interdependence?</li>
+    </ul>
+  </div>
+</figure>

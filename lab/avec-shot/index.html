@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /lab/avec-shot/
+---
+{%- comment -%}
+  A still of the AVEC interface for the project grid, so the tile shows
+  the tool rather than a soft photograph of a slide. Open it, screenshot
+  the .screen box, and save it as assets/images/AVEC/page/interface.jpg.
+{%- endcomment -%}
+<!doctype html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVEC interface — still</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<style>
+  html, body { margin: 0; background: var(--sheet); }
+  .shot { width: 1000px; padding: 0; }
+  .shot .uimock { margin: 0; }
+  .shot figcaption { display: none; }
+  .shot .screen { box-shadow: none; }
+</style>
+</head><body>
+<div class="shot">{% include work/avec-ui.html %}</div>
+</body></html>

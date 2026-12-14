@@ -1,0 +1,24 @@
+{%- comment -%}
+  The four of us, cut out of the deck's "Meet the team" slide one by one
+  so the slide's white card and its baked-in labels do not come with
+  them. The names are set in the page's own type.
+    {% include work/avec-team.html %}
+
+  The rules belong in assets/css/site.css and should move there; they sit
+  here while that file is being rewritten elsewhere.
+{%- endcomment -%}
+<style>
+.team4 { margin-top: 2.4em; margin-bottom: 0; }
+.team4 ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; }
+.team4 img { display: block; width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; border-radius: 8px; }
+.team4 b { display: block; margin-top: 12px; font: 400 1rem/1.35 var(--serif); color: var(--ink-soft); }
+@media (max-width: 700px) { .team4 ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+</style>
+<figure class="team4">
+  <ul>
+    <li><img src="{{ '/assets/images/AVEC/page/team-saehui.jpg' | relative_url }}" alt="Saehui Hwang" loading="lazy"><b>Saehui Hwang</b></li>
+    <li><img src="{{ '/assets/images/AVEC/page/team-chihling.jpg' | relative_url }}" alt="Chih-Ling Chang" loading="lazy"><b>Chih-Ling Chang</b></li>
+    <li><img src="{{ '/assets/images/AVEC/page/team-aya.jpg' | relative_url }}" alt="Aya Mouallem" loading="lazy"><b>Aya Mouallem</b></li>
+    <li><img src="{{ '/assets/images/AVEC/page/team-gene.jpg' | relative_url }}" alt="Gene Kim" loading="lazy"><b>Gene Kim</b></li>
+  </ul>
+</figure>

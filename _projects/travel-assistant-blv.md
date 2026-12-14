@@ -3,7 +3,7 @@ order: 6.6
 category: Misc Projects
 name: AI Powered Travel Assistant for BLV
 tools: [HTML, Javascript, chatGPT]
-image: /assets/images/AVEC/page/tool.jpg
+image: /assets/images/AVEC/page/interface.jpg
 thumbnail: /assets/images/paper/travel-assistant-blv.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 description: With a fully BLV-accessible user interface, the traveler can use AVEC to generate a personalized, accessibility-centric itinerary and ask an AI chat assistant any questions that they may have.
 # The grid on the home page: `tags` are the filters, `photos` the
@@ -11,9 +11,10 @@ description: With a fully BLV-accessible user interface, the traveler can use AV
 tags: [Other]
 year: 2022
 photos:
-  - "/assets/images/AVEC/page/tool.jpg"
-  - "/assets/images/AVEC/page/affinity.jpg"
-  - "/assets/images/AVEC/page/team.jpg"
+  - "/assets/images/AVEC/page/interface.jpg"
+  - "/assets/images/AVEC/page/team-saehui.jpg"
+  - "/assets/images/AVEC/page/team-chihling.jpg"
+  - "/assets/images/AVEC/page/team-aya.jpg"
 ---
 
 # A fully BLV-accessible UI that provides a customized, accessibility-centric itinerary
@@ -23,7 +24,7 @@ assistant for the BLV community. AVEC, an acronym for Accessible, Virtual Explor
 Customizability, also means alongside or together in French, representing togetherness
 and inclusivity.
 
-![Chih-Ling Chang, Aya Mouallem, Gene Kim and me](/assets/images/AVEC/page/team.jpg)
+{% include work/avec-team.html %}
 
 ## Needfinding
 
@@ -70,7 +71,7 @@ The traveler fills in a user profile — Braille, mobility-related accessibility
 they would like directions and distances communicated — and their places of interest.
 AVEC plans the trip, and the AI travel assistant sits at the bottom of the page.
 
-![AVEC’s user profile and interest customization form, the trip plan, and the AI travel assistant beneath it](/assets/images/AVEC/page/tool.jpg)
+{% include work/avec-ui.html %}
 
 A point on a generated itinerary from LA Union Station to LACMA reads:
 
@@ -94,7 +95,7 @@ coded transcription, quantitative survey data. We coded deductively: green for w
 orange for what didn’t work, pink for future changes, blue for unanswered questions,
 yellow for themes.
 
-![The deductive coding board: columns of green, orange, pink, blue and yellow notes under theme headings](/assets/images/AVEC/page/affinity.jpg)
+{% include work/avec-board.html %}
 
 ## What we found
 

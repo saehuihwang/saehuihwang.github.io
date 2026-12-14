@@ -121,6 +121,26 @@ The papercut objects drawn as one ink line. `node lab/v2/export-pens.js`
 bakes them from `lab/paper/motifs.js` into `_data/pens.json`; rerun it when
 a motif changes. Production never loads the lab.
 
+## No screenshots of slides
+
+A project's evidence gets rebuilt in the page's own materials rather than
+cut out of the deck it first appeared in. A screenshot carries the slide's
+white card onto the cream sheet, goes soft when the sheet is dark, and
+turns text into a picture of text.
+
+Three ways, by what the thing is. A drawing becomes ink: `lab/ink/split.py`
+splits the scan into an alpha mask for the pen and one for the red, and
+`work/drawing.html` fills them with `--ink` and `--orange`, so the paper
+behind it is the page's own. An interface gets set as type and rules —
+`work/avec-ui.html` — which is sharp at any size, reads aloud as words, and
+follows the theme; `lab/avec-shot/` renders a still of it for the project
+grid, because a tile needs a picture. Notes, boards and diagrams get laid
+out as real elements — `work/avec-board.html` — keeping their colour coding
+but mixed down to sit on the paper, and remixed for the dark sheet.
+
+Photographs of people and places stay photographs; they are only cut free
+of the slide's background and labels.
+
 ## Research posters
 
 One poster per paper, pinned to the sheet at a slight tilt, two columns
