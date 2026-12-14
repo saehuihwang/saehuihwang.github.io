@@ -223,16 +223,10 @@ button { font: inherit; color: inherit; }
 :root[data-theme="dark"] .pinned { box-shadow: 0 0 0 1px rgba(237, 230, 214, .07), 0 2px 4px rgba(0, 0, 0, .25), 0 18px 30px -12px rgba(0, 0, 0, .6); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .pinned { box-shadow: 0 0 0 1px rgba(237, 230, 214, .07), 0 2px 4px rgba(0, 0, 0, .25), 0 18px 30px -12px rgba(0, 0, 0, .6); } }
 .pinned:focus-visible { outline: 2px solid var(--orange); outline-offset: 8px; }
-.clip { position: absolute; z-index: 5; top: -24px; left: 50%; width: 16px; height: 58px; margin-left: -8px;   /* a wooden clothespin on the top edge */
-  transform: rotate(calc(var(--tilt, 0deg) * -2.5)); filter: drop-shadow(1.5px 3px 2px rgba(40, 30, 12, .32)); }
-.clip::before { content: ""; position: absolute; inset: 0; border-radius: 3px 3px 2px 2px;
-  background: repeating-linear-gradient(177deg, transparent 0 6px, rgba(110, 72, 36, .13) 6px 7px, transparent 7px 11px),
-              linear-gradient(90deg, #B0814D, #DABB8A 38%, #CDA571 66%, #A57A47);
-  clip-path: polygon(0 0, 100% 0, 100% 72%, 82% 100%, 18% 100%, 0 72%); }
-.clip::after { content: ""; position: absolute; left: -2px; right: -2px; top: 19px; height: 7px; border-radius: 2px;   /* the spring */
-  background: repeating-linear-gradient(180deg, #7E848B 0 1px, #CDD2D7 1px 2.2px); }
+.pin { position: absolute; z-index: 5; top: 10px; left: 50%; width: 84px; height: 28px; margin-left: -42px;   /* a safety pin through the top of the poster */
+  background: url("../images/safety-pin.svg") center / contain no-repeat;
+  transform: rotate(calc(var(--tilt, 0deg) * -2.5 - 3deg)); filter: drop-shadow(1px 2px 1.2px rgba(30, 24, 12, .35)); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .pinned:hover { transform: rotate(0deg) translateY(-4px); } }
-.posters li { padding-top: 24px; }   /* room for the clothespin above the poster */
 
 .poster { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--g); color: var(--t); text-align: left; }
 .poster[data-ground="navy"]   { --g: #16233A; --t: #FFF4E6; --a: #E96629; --m: rgba(255, 244, 230, .68); --f: rgba(255, 244, 230, .2); }
@@ -304,6 +298,17 @@ button { font: inherit; color: inherit; }
 .ex-filters button:hover { --cloth: #E7DCC5; color: #2E271D; }
 .ex-filters button:active { transform: scale(.97); }
 .ex-filters button[aria-pressed="true"] { --cloth: #24477C; --weft: rgba(255, 255, 255, .08); --sewn: #9DB2D4; color: #F6EFE2; }
+/* in the dark the labels are woven in slate, and the chosen one is cream */
+:root[data-theme="dark"] .ex-filters button { --cloth: #252D3B; --weft: rgba(237, 230, 214, .05); --sewn: #7E6A4E; color: #CFC8B8;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 2px 5px -1px rgba(0, 0, 0, .45); }
+:root[data-theme="dark"] .ex-filters button:hover { --cloth: #2E3747; color: #EDE6D6; }
+:root[data-theme="dark"] .ex-filters button[aria-pressed="true"] { --cloth: #E6DDC8; --weft: rgba(96, 74, 42, .08); --sewn: #9C805A; color: #141A24; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .ex-filters button { --cloth: #252D3B; --weft: rgba(237, 230, 214, .05); --sewn: #7E6A4E; color: #CFC8B8;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 2px 5px -1px rgba(0, 0, 0, .45); }
+  :root:not([data-theme]) .ex-filters button:hover { --cloth: #2E3747; color: #EDE6D6; }
+  :root:not([data-theme]) .ex-filters button[aria-pressed="true"] { --cloth: #E6DDC8; --weft: rgba(96, 74, 42, .08); --sewn: #9C805A; color: #141A24; }
+}
 .ex { position: relative; overflow-anchor: none; list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 40px; }
 /* With JS the masonry fills left to right, in `order`: entry 1 in column 1,
    2 in column 2, 3 in column 3, 4 back in column 1, each stacked under the
