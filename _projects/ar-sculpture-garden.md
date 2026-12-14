@@ -8,7 +8,7 @@ thumbnail: /assets/images/paper/ar-sculpture-garden.jpg   # made in /lab/paper/ 
 description: An immersive augmented reality experience guiding participants through the Papua New Guinea sculpture garden weaved together with a story of a voyage. 
 # The grid on the home page: `tags` are the filters, `photos` the
 # pictures (the first is the big one, up to three more go in the strip).
-tags: [AR]
+tags: [Narrative]
 photos:
   - "/assets/images/AR-thumbnail_1.8.2-min.png"
 ---

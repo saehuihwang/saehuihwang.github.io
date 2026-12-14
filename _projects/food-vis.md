@@ -8,7 +8,7 @@ description: A data-vis narrative of my hometown
 # The grid on the home page: `tags` are the filters, `photos` the
 # pictures (the first is the big one, up to three more go in the strip).
 # The loops on the page are screen recordings of the piece.
-tags: [Other]
+tags: [Narrative]
 year: 2026
 photos:
   - "/assets/images/food_vis/explore.mp4"

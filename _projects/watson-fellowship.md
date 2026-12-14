@@ -11,7 +11,7 @@ description: >
   France, Kenya, Germany, Switzerland, Brazil, Uruguay, Chile and Ecuador.
 # The grid on the home page: `tags` are the filters, `photos` the
 # pictures (the first is the big one, up to three more go in the strip).
-tags: [Watson]
+tags: [Narrative]
 year: 2022
 photos:
   - "/assets/images/watson/ship.JPG"

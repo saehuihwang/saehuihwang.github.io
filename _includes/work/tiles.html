@@ -7,7 +7,7 @@
   `order` reads left to right: 1, 2, 3 across the top, 4 back under 1
   (site.js pins each entry to its column).
 {%- endcomment -%}
-{%- assign filters = "AR,Hardware,Craft,Watson,Other" | split: "," -%}
+{%- assign filters = "Narrative,Hardware,Craft,Other" | split: "," -%}
 {%- assign all = site.projects | sort: 'order' -%}
 <div class="ex-filters" role="group" aria-label="Show projects tagged" data-stage>
   <button type="button" aria-pressed="true" data-filter="">All</button>

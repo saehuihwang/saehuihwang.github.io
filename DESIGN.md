@@ -56,11 +56,13 @@ serif. Uppercase is kept for the film titles and their chips only (the
 NEON reference). Tracked uppercase mono everywhere read as AI-generated
 (owner, 12 Dec 2026).
 
-**Tags, not kickers.** Projects carry one of five tags (`tags:` in front
-matter): AR, Hardware, Craft, Watson, Other. They are the filters
-above the project grid and nowhere else: no chips on the cards or the
-project pages, and never a line above a title. "Made with" (`tools:`) is a separate line on the
-project page. Posts use the same tag style for their own tags.
+**Tags, not kickers.** Projects carry one of four tags (`tags:` in front
+matter): Narrative, Hardware, Craft, Other. Narrative is the work that
+tells a story — the Watson year, the two AR pieces, the food
+visualisation. They are the filters above the project grid and nowhere
+else: no chips on the cards or the project pages, and never a line above
+a title. "Made with" (`tools:`) is a separate line on the project page.
+Posts use the same tag style for their own tags.
 
 ## Layout
 
