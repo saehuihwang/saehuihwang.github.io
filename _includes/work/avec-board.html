@@ -7,41 +7,9 @@
   wall of brights does not glare out of it.
     {% include work/avec-board.html %}
 
-  The rules belong in assets/css/site.css and should move there; they sit
-  here while that file is being rewritten elsewhere.
+  The rules are in assets/css/site.css under "work rebuilt out of the
+  page's own materials".
 {%- endcomment -%}
-<style>
-.board {
-  --n-theme: #F3E3A4; --n-works: #D5E7B6; --n-failed: #F6D1A4; --n-change: #F2CCD8; --n-question: #C6DAEE;
-  --n-ink: #1D2430; --n-edge: rgba(40, 30, 12, .10);
-  margin-top: 2.2em; margin-bottom: 0;
-}
-:root[data-theme="dark"] .board,
-:root[data-theme="dark"] .board.board {
-  --n-theme: #4B4324; --n-works: #30462A; --n-failed: #4E3622; --n-change: #47293A; --n-question: #243B54;
-  --n-ink: #EDE6D6; --n-edge: rgba(0, 0, 0, .35);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .board {
-    --n-theme: #4B4324; --n-works: #30462A; --n-failed: #4E3622; --n-change: #47293A; --n-question: #243B54;
-    --n-ink: #EDE6D6; --n-edge: rgba(0, 0, 0, .35);
-  }
-}
-.board .key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 20px; padding: 0; list-style: none; font: 400 .9375rem/1.4 var(--serif); color: var(--ink-faint); }
-.board .key li { display: flex; align-items: center; gap: 7px; }
-.board .key i { width: 11px; height: 11px; border-radius: 2px; background: var(--c); box-shadow: inset 0 0 0 1px var(--n-edge); }
-.board .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.board .col { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.board .col li {
-  display: block; padding: 11px 12px; border-radius: 3px; color: var(--n-ink);
-  font: 400 .8125rem/1.35 var(--mono); background: var(--c);
-  box-shadow: inset 0 0 0 1px var(--n-edge), 0 1px 2px rgba(40, 30, 12, .07);
-}
-.board .col li.t { font-weight: 600; font-size: .875rem; --c: var(--n-theme); margin-bottom: 4px; }
-.board .w { --c: var(--n-works); } .board .f { --c: var(--n-failed); }
-.board .c { --c: var(--n-change); } .board .q { --c: var(--n-question); }
-@media (max-width: 480px) { .board .cols { grid-template-columns: minmax(0, 1fr); } }
-</style>
 <figure class="board">
   <ul class="key">
     <li><i style="--c: var(--n-works)"></i>what works</li>

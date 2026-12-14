@@ -8,23 +8,9 @@
   before the images land.
     {% include work/drawing.html stem="/assets/images/sillybots/sketch-nose" w=1036 h=908 alt="…" %}
 
-  The rules below belong in assets/css/site.css and should move there; they
-  sit here while that file is being rewritten elsewhere. `assign` lasts for
-  the rest of the page, so they are written once however many drawings a
-  page has.
+  The rules are in assets/css/site.css under "work rebuilt out of the
+  page's own materials".
 {%- endcomment -%}
-{%- unless drawing_css -%}
-{%- assign drawing_css = true -%}
-<style>
-.drawing { position: relative; aspect-ratio: var(--w) / var(--h); margin: 2em 0; }
-.drawing > span {
-  position: absolute; inset: 0;
-  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
-}
-.drawing__ink { background: var(--ink); }
-.drawing__hot { background: var(--orange); }
-</style>
-{%- endunless -%}
 <figure class="drawing" style="--w: {{ include.w }}; --h: {{ include.h }}">
   <span class="drawing__ink" role="img" aria-label="{{ include.alt | strip_html | escape }}"
         style="--m: url('{{ include.stem | append: '-ink.png' | relative_url }}')"></span>

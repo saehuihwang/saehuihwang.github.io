@@ -3,6 +3,9 @@
   are `nav` in _config.yml. `spy` names the section on the home page
   that lights the item as you scroll past.
   On a phone the rail becomes a bar across the top.
+
+  An item whose url is a PDF (the résumé) opens in a new tab, so the
+  rail is still there to come back to, and says so to a screen reader.
 {%- endcomment -%}
 {%- assign cur = '' -%}
 {%- if page.url == '/' -%}{%- assign cur = 'Home' -%}
@@ -14,7 +17,8 @@
   <nav class="rail__nav" aria-label="Pages">
     <i class="rail__dot" aria-hidden="true"></i>
     {%- for item in site.nav -%}
-    <a href="{{ item.url | relative_url }}"{% if item.spy %} data-spy="{{ item.spy }}"{% endif %}{% if item.title == cur %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {%- assign pdf = false -%}{%- if item.url contains '.pdf' -%}{%- assign pdf = true -%}{%- endif -%}
+    <a href="{{ item.url | relative_url }}"{% if item.spy %} data-spy="{{ item.spy }}"{% endif %}{% if item.title == cur %} aria-current="page"{% endif %}{% if pdf %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}{% if pdf %}<span class="visually-hidden"> (PDF, opens in a new tab)</span>{% endif %}</a>
     {%- endfor -%}
   </nav>
   <button class="theme" type="button" aria-label="Switch between light and dark" title="Light or dark">

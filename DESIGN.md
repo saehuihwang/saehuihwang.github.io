@@ -74,9 +74,19 @@ the choice is kept in `localStorage`.
 ("Research", "Projects", "Videography"), crumbs and meta are quiet
 serif. Uppercase is kept for the film titles and their chips only (the
 NEON reference). Tracked uppercase mono everywhere read as AI-generated
-(owner, 12 Dec 2026). `sh lab/check-uppercase.sh` fails on
-`text-transform: uppercase` anywhere else in `site.css`.
+(owner, 12 Dec 2026).
+
+The one exception is **a reconstructed interface (`.uimock`), which keeps
+whatever case the real tool used** — AVEC's title bar and its box labels
+are uppercase because they are uppercase in the tool. The rule is about
+the site's own voice; a record of someone else's screen is a quotation,
+and changing its case would make it a worse record. It applies only to a
+rebuilt interface, not to anything the site says in its own words.
+
+`sh lab/check-uppercase.sh` fails on `text-transform: uppercase` in
+`site.css` outside `.film__`, `.films-intro` and `.uimock`.
 <!-- 12 Dec 2026: "things like \"THING'S IVE BUILT\" seem ai generated" -->
+<!-- 14 Dec 2026: exception agreed for the AVEC mock -->
 
 **Tags, not kickers.** Projects carry one of four tags (`tags:` in front
 matter): Narrative, Hardware, Craft, Other. Narrative is the work that
