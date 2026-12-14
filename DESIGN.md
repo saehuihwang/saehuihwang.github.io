@@ -64,6 +64,12 @@ project page. Posts use the same tag style for their own tags.
 
 ## Layout
 
+- **The sheet's edges** `--edge` (up to 40px) of table shows on the right
+  and along the bottom, with a `--rule` hairline on each and the
+  bottom-right corner rounded 28px: enough of the paper's edge to see that
+  it is paper. Not the top or the left — the rail is fixed over the sheet's
+  left, and Videography and the Watson essay open on a 100vh picture that
+  has to reach the top of the window. Below 860px `--edge` is 0.
 - **Rail** 232px, fixed, vertically centred: the pages and the theme
   button. The
   lit bit of track follows the section you are in. Below 860px it becomes
@@ -91,6 +97,12 @@ project page. Posts use the same tag style for their own tags.
   `data-stage-group` on a parent staggers its children 70ms apart.
 - Pen drawings draw their strokes in (`pathLength=1` + dashoffset).
 - Film titles clip up line by line, then the underline rules draw.
+- **Home snaps from section to section** (after urjasrivastava.com). When
+  the next stop's top is within a screen — hello, Research, Projects, each
+  film, the sign-off — one wheel tick glides there (850ms, ease-in-out)
+  and the rest of that gesture is swallowed. Inside Research and Projects,
+  which run longer than a screen, the page scrolls as usual until their
+  end is in view. Wheel only: touch, keys and the scrollbar are native.
 - Everything is off under `prefers-reduced-motion`; without JS nothing is
   hidden.
 - `#capture` on any URL makes everything arrive at once at a fixed height,
@@ -183,3 +195,10 @@ Home has no footer, so the sign-off ends the page: the balloon, "Say
 hello", the Email button and the links (`_includes/elsewhere.html`,
 shared with the footer elsewhere). Ink on the sheet like everything
 above it, no photo; the links wear the stitched underline.
+
+It reads down the reading column's left edge, in line with the hello and
+the section titles — the page keeps one margin from top to bottom. The
+balloon hangs left by 36px so its *drawn* ink meets that margin, not its
+box: the paths start 24 units inside the pen's `-50 -50 100 100` viewBox.
+Below 860px it hangs by 24px and shrinks to 120px, because the column is
+only 24px off the window there and a wider overhang would be cut off.

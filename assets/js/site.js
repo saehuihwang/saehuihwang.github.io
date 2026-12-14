@@ -238,6 +238,50 @@
     }, { passive: true });
   });
 
+  /* ---- home: the wheel glides from section to section ----
+     After urjasrivastava.com, but the long sections stay readable: when
+     the next section's top is within a screen, one wheel tick glides to
+     it; until then (inside Research or Projects) the page scrolls as
+     usual. Each film is its own stop. Wheel only, so touch, keys and the
+     scrollbar are untouched; off under reduced motion. */
+  if (document.body.classList.contains('is-home') && !reduce) {
+    var stops = function () {
+      return [].slice.call(document.querySelectorAll('#hello, #research, #projects, .home-films .film, #hi'))
+        .map(function (el) { return Math.round(el.getBoundingClientRect().top + window.scrollY); });
+    };
+    var glide = null, settling = false, last = 0, QUIET = 140, DUR = 850;
+    var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var stop = function () { if (glide) { cancelAnimationFrame(glide.raf); glide = null; } };
+    var go = function (to) {
+      var from = window.scrollY, t0 = performance.now();
+      glide = {};
+      (function frame(now) {
+        var k = Math.min(1, (now - t0) / DUR);
+        window.scrollTo({ top: from + (to - from) * ease(k), behavior: 'instant' });
+        if (k < 1) glide.raf = requestAnimationFrame(frame); else { glide = null; settling = true; }
+      })(t0);
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;   // pinch-zoom, sideways
+      var now = performance.now(), gap = now - last;
+      last = now;
+      // swallow the rest of the gesture (trackpad momentum) during a glide
+      // and until the wheel has been still for a moment after it
+      if (glide) { e.preventDefault(); return; }
+      if (settling) { if (gap < QUIET) { e.preventDefault(); return; } settling = false; }
+      var y = window.scrollY, vh = window.innerHeight, down = e.deltaY > 0, to = null;
+      stops().forEach(function (s) {
+        if (down ? (s > y + 1 && s - y <= vh + 2 && to === null) : (s < y - 1 && y - s <= vh + 2)) to = s;
+      });
+      if (to === null) return;                                             // reading inside a long section
+      to = Math.min(to, document.documentElement.scrollHeight - vh);
+      if (Math.abs(to - y) < 2) return;
+      e.preventDefault();
+      go(to);
+    }, { passive: false });
+    ['keydown', 'mousedown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+  }
+
   /* ---- vertical decks: the slide nearest the middle comes forward ---- */
   var slides = [].slice.call(document.querySelectorAll('.deck__slide'));
   if (slides.length) {

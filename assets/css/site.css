@@ -259,12 +259,14 @@ button { font: inherit; color: inherit; }
 
 /* The sign-off ends the home page (it has no footer), so it is the last
    of the sheet and wants no colour of its own: ink on paper, like the
-   rest. The links wear the stitched underline the prose links wear. */
-.signoff { text-align: center; }
+   rest. It sits on the reading column and reads down its left edge, in
+   line with the hello and the section titles, so the page keeps one
+   margin from top to bottom. The links wear the stitched underline the
+   prose links wear. */
 .signoff__copy { width: min(var(--col), 100% - 48px); margin: 0 auto; padding: clamp(104px, 16vh, 168px) 0 clamp(104px, 15vh, 160px); }
-.signoff .pen { width: 150px; height: 110px; margin: 0 auto 26px; }
+.signoff .pen { width: 150px; height: 110px; margin: 0 0 26px -36px; }
 .signoff h2 { font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.1 var(--display); letter-spacing: -.015em; margin: 0 0 28px; }
-.signoff__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 26px; margin-top: 40px; font-size: 1rem; }
+.signoff__links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 40px; font-size: 1rem; }
 .signoff__links a {
   color: var(--ink-soft); text-decoration: none; padding-bottom: 4px;
   background: var(--stitch-link) left bottom / 7px 3px repeat-x;
@@ -655,6 +657,9 @@ body.on-dark .theme { color: rgba(255,255,255,.82); }
   .film__title .ln { white-space: normal; }
   .film__dots { left: 50%; }
   body.films-page .sheet > .col, body.films-page .foot-wrap { padding-left: 0; width: min(var(--col), 100% - 40px); }
+  /* The column is only 24px off the window here, so the balloon hangs
+     by that much and shrinks to bring its ink back to the margin. */
+  .signoff .pen { width: 120px; height: 88px; margin-left: -24px; }
   .pg-head { padding-top: 56px; }
   .col, .col--wide { width: calc(100% - 40px); }
   .gallery__slide { flex-basis: 92%; }
