@@ -65,14 +65,19 @@ the choice is kept in `localStorage`.
 
 | Role | Face | Where |
 |---|---|---|
-| Body | Newsreader, 19px | everything you read |
-| Display | Fraunces (SOFT, WONK axes, wght 300–900) | the hello, titles, section heads, the research posters |
+| Body | Roboto Light (300), 19px; Regular (400) for small or grey text | everything you read |
+| Display | Roboto Light, larger | the hello, titles, section heads |
+| Poster lettering | Fraunces (SOFT, WONK axes, wght 300–900) | the research posters only |
 | Data | IBM Plex Mono, sentence case | tags, venues, dates: things that are data, nothing else |
 | Film titles | Anton, uppercase | films only |
 
-**No small uppercase labels.** Section heads are real headings in Fraunces
+Roboto is after stsirtsis.github.io (owner, 29 Dec 2026); it replaced
+Newsreader and Fraunces.
+<!-- 29 Dec 2026: "Can we also use the fonts used in https://stsirtsis.github.io/ ?" -->
+
+**No small uppercase labels.** Section heads are real headings in the display face
 ("Research", "Projects", "Videography"), crumbs and meta are quiet
-serif. Uppercase is kept for the film titles and their chips only (the
+body text. Uppercase is kept for the film titles and their chips only (the
 NEON reference). Tracked uppercase mono everywhere read as AI-generated
 (owner, 12 Dec 2026).
 
@@ -194,7 +199,8 @@ with the second dropped, one column on phones. The grid runs wider than the
 reading column (up to `--wide`) so the authors stay readable. Each poster is
 one ground (navy, orange or cream), the words the owner chose to emphasize
 set as wide as the poster, one picture of the paper's idea, then the rest
-of the title, the authors and the venue as text. Fraunces only; no Anton.
+of the title, the authors and the venue as text. Fraunces for the title,
+Roboto for the authors; no Anton.
 
 - **A research picture is drawn new to show the paper's one core idea,
   never a crop or screenshot of a figure from the paper.** Existing figures
@@ -362,31 +368,18 @@ The rail's lit stitches must line up with the track's own (`light()` in
 The project filters are woven fabric labels, sewn at both ends: cream with
 the chosen one navy in light mode, slate with the chosen one cream in dark.
 
-## Embroidery: "I am also ___"
+## The hello: "I am also ___"
 
-The hello is the photo and the bio. The bio ends "I am also ___", and the
-word rolls up out of its slot every 2.6s, inline in the sentence. The
-photo's embroidery changes with it, after Yumiko Higuchi. The words are the
-owner's, as written, in `assets/js/hello-iam.js`. The embroidery is drawn by
-`assets/js/iam.js` from the versions saved in `lab/hello-photo/iam/`
-(`_data/hello-iam.json`).
+The hello is the photo and the bio. The photo is a plain rectangle with 16px
+rounded corners, after stsirtsis.github.io, and nothing is drawn on it. The
+bio ends "I am also ___", and the word rolls up out of its slot every 2.6s,
+inline in the sentence. The words are the owner's, as written, in
+`assets/js/hello-iam.js`.
 
-- **One or two big objects, by the motif rule under Craft**, arranged the
-  way they'd lie in life: popcorn scattered, mushrooms standing on the ground
-  and nested so their shapes fit. Use real, everyday varieties. Use one
-  colour per object unless the real thing has two.
-  Why: composed the way Higuchi composes.
-  <!-- 14 Dec 2026: "the icons need to look less cliche … how higuchi creates the visual language"; "popcorns themselves spread around not like in a bucket"; "i dont like lab flask"; "the red one does not look edible"; "why the dual colors?"; "try to make them upright"; "they need to fit together" -->
-- **An idea with no single honest object is carried by colour or by loose
-  pieces, never by the stock symbol or by words.** Francophile is French
-  colours without the flag's stripes (no beret, no "ça va ?"); Cinephile is
-  loose popcorn (no film strip).
-- **The embroidery makes its own edge.** No frames, borders, torn paper or
-  film strips around it, and how much of the photo's edge it covers varies
-  from one word to the next, so it is not always a full frame.
-  Why: it has to stay subtle ("needs to be suble"), and a frame turns it
-  into a sticker.
-  <!-- 14 Dec 2026: "no torn paper border the embroidery makes the border. needs to be suble so like popcorn no film strip. for francophile no beret or words just french colors but not the flag directly"; "there needs to be variability so that its not always a full frame around it" -->
+The photo wore a changing embroidery until 29 Dec 2026. Its drawing code
+(`assets/js/iam.js`) and saved versions stay for `lab/hello-photo/iam/`; no
+page loads them.
+<!-- 29 Dec 2026: "lets get rid of the embroidery on the profile picture. round out the profile image" -->
 
 ## The sign-off
 
