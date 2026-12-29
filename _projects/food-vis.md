@@ -5,15 +5,11 @@ name: A Love Letter to Seoul’s Food
 tools: [D3, Seoul Open Data Plaza, OpenStreetMap]
 image: /assets/images/food_vis/explore.jpg
 description: A data-vis narrative of my hometown
-# The grid on the home page: `tags` are the filters, `photos` the
-# pictures (the first is the big one, up to three more go in the strip).
+# The grid on the home page: `tags` are the filters, `tile` the picture.
 # The loops on the page are screen recordings of the piece.
 tags: [Narrative]
 year: 2026
-photos:
-  - "/assets/images/food_vis/explore.mp4"
-  - "/assets/images/food_vis/opening.jpg"
-  - "/assets/images/food_vis/bars.jpg"
+tile: /assets/images/food_vis/explore.mp4
 ---
 
 {% include work/loop.html src="/assets/images/food_vis/opening.mp4" %}

@@ -56,23 +56,13 @@
     o.observe(svg);
   });
 
-  /* ---- the rail: the lit bit of track follows where you are ---- */
-  var nav = document.querySelector('.rail__nav'), dot = document.querySelector('.rail__dot');
-  function light(a) {
-    if (!nav || !dot) return;
-    if (!a) { dot.style.opacity = 0; return; }
-    each('a', function (x) { x.removeAttribute('aria-current'); }, nav);
-    a.setAttribute('aria-current', 'page');
-    dot.style.opacity = 1;
-    /* the lit window moves; its stitches stay put. The track's pattern starts 4px down,
-       so shifting the dot's mask back by however far the dot moved lands it on the track's own. */
-    var y = a.offsetTop;
-    dot.style.height = a.offsetHeight + 'px';
-    dot.style.transform = 'translateY(' + y + 'px)';
-    dot.style.webkitMaskPosition = dot.style.maskPosition = 'center ' + (4 - y) + 'px';
-  }
+  /* ---- the bar marks the section you are in ---- */
+  var nav = document.querySelector('.topbar__nav');
   if (nav) {
-    light(nav.querySelector('[aria-current]'));
+    var mark = function (a) {
+      each('a', function (x) { x.removeAttribute('aria-current'); }, nav);
+      a.setAttribute('aria-current', 'page');
+    };
     var spies = [].slice.call(nav.querySelectorAll('[data-spy]'))
       .map(function (a) { return { a: a, el: document.getElementById(a.dataset.spy) }; })
       .filter(function (s) { return s.el; });
@@ -82,12 +72,22 @@
         ticking = false;
         var y = window.innerHeight * 0.4, cur = spies[0];
         spies.forEach(function (s) { if (s.el.getBoundingClientRect().top < y) cur = s; });
-        if (cur.a.getAttribute('aria-current') !== 'page') light(cur.a);
+        if (cur.a.getAttribute('aria-current') !== 'page') mark(cur.a);
       };
       window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
       tick();
     }
-    window.addEventListener('resize', function () { light(nav.querySelector('[aria-current]')); });
+  }
+
+  /* ---- the bar turns clear with white text while a photo is under it ----
+     (the Watson essay sets its own, chapter by chapter, below) */
+  var BAR = 32;                                  // the middle of the bar
+  var photos = [].slice.call(document.querySelectorAll('.hello, .film'));
+  if (photos.length) {
+    var overPhoto = function () {
+      document.body.classList.toggle('on-dark', photos.some(function (f) { var r = f.getBoundingClientRect(); return r.top <= BAR && r.bottom > BAR; }));
+    };
+    window.addEventListener('scroll', overPhoto, { passive: true }); window.addEventListener('resize', overPhoto); overPhoto();
   }
 
   /* ---- films: one at a time, the title sets itself as it arrives ---- */
@@ -108,13 +108,6 @@
       }, { threshold: 0.55 });
       films.forEach(function (f) { fio.observe(f); });
     } else films.forEach(function (f) { f.classList.add('is-in'); });
-    // the rail turns white while a film is under it
-    var railY = function () { return window.innerWidth <= 860 ? 30 : window.innerHeight / 2; };
-    var onFilm = function () {
-      var y = railY();
-      document.body.classList.toggle('on-dark', films.some(function (f) { var r = f.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
-    };
-    window.addEventListener('scroll', onFilm, { passive: true }); window.addEventListener('resize', onFilm); onFilm();
     films.forEach(function (f) {
       var btn = f.querySelector('.film__play');
       if (!btn) return;
@@ -143,12 +136,14 @@
     var paint = function (force) {
       var mid = window.innerHeight / 2, at = chs[0];
       chs.forEach(function (c) { if (c.getBoundingClientRect().top <= mid) at = c; });
-      if (at === cur && !force) return;
-      cur = at;
-      if (at.classList.contains('es-ch')) essay.style.backgroundColor = getComputedStyle(at).getPropertyValue('--chbg').trim();
-      // the rail sits at mid-height on a wide screen and at the top on a phone
-      var railAt = wide.matches ? at : chs.filter(function (c) { return c.getBoundingClientRect().top <= 30; }).pop() || chs[0];
-      document.body.classList.toggle('on-dark', railAt.dataset.tone === 'dark');
+      if (at !== cur || force) {
+        cur = at;
+        if (at.classList.contains('es-ch')) essay.style.backgroundColor = getComputedStyle(at).getPropertyValue('--chbg').trim();
+      }
+      // the bar is clear over the cover photo, then takes the chapter's colour
+      var over = chs[0].getBoundingClientRect().bottom > BAR;
+      document.body.classList.toggle('on-dark', over || at.dataset.tone === 'dark');
+      document.querySelector('.topbar').style.backgroundColor = over ? '' : essay.style.backgroundColor;
     };
     var layoutStrips = function () {
       strips.forEach(function (sec) {
@@ -183,59 +178,6 @@
     layoutStrips(); move(); paint(true);
   }
 
-  /* ---- projects: masonry that reads left to right ----
-     Each entry spans as many 4px grid rows as it is tall, plus the gap,
-     so the grid packs like columns but keeps the `order` across rows. */
-  each('.ex', function (list) {
-    if (!window.ResizeObserver) return;
-    var GAP = 48, ROW = 4;
-    list.classList.add('is-rows');
-    // offsetHeight, not a bounding rect: a card measured while it is
-    // still growing in from scale(.6) would book 60% of the rows it
-    // needs and spill over the card below for good.
-    function size(it) { it.style.gridRowEnd = 'span ' + Math.ceil((it.offsetHeight + GAP) / ROW); }
-    function place() {
-      // Drop our own columns before counting them. A `grid-column: 2` left
-      // over from a wider screen makes a second, implicit track, so reading
-      // the grid back would answer "two columns" on a one-column screen and
-      // keep answering it: the real track collapses to 0px and every entry
-      // in it grows tall enough to run over the one below.
-      var mine = [];
-      each('.ex__item', function (it) {
-        if (it.classList.contains('is-leaving')) return;
-        it.style.gridColumn = '';
-        if (!it.hidden) mine.push(it);
-      }, list);
-      var n = getComputedStyle(list).gridTemplateColumns.split(' ').length;
-      mine.forEach(function (it, i) { it.style.gridColumn = String(i % n + 1); });
-      // Heights are measured after the columns are settled: a card is a
-      // different height in one column than in three, and its row span has
-      // to come from the width it actually has.
-      mine.forEach(size);
-      seenW = list.clientWidth;
-    }
-    // The grid watches its own width as well as each entry's height, so a
-    // column count that changes without a resize event -- a zoom, a
-    // scrollbar arriving, a font landing late -- is laid out again rather
-    // than left in the column count it had before.
-    var seenW = -1;
-    var ro = new ResizeObserver(function (es) {
-      var again = false;
-      es.forEach(function (e) {
-        if (e.target === list) { if (list.clientWidth !== seenW) again = true; }
-        else if (!e.target.hidden) size(e.target);
-      });
-      if (again) place();
-    });
-    each('.ex__item', function (it) { ro.observe(it); }, list);
-    ro.observe(list);
-    place();
-    // after a filter, lay the new set out now (not a frame later), so its
-    // final places can be measured for the glide
-    list.addEventListener('ex:filtered', place);
-    window.addEventListener('resize', place);
-  });
-
   /* ---- project filters: show only the projects with that tag ----
      After jieruifang.com/explorations (MixItUp's defaults): cards that leave
      fade and shrink where they stood, cards that arrive fade and grow, and
@@ -248,7 +190,7 @@
     var settle = function (it) {            // a leaving card, done with at once
       if (it._out) { it._out.cancel(); it._out = null; }
       it.classList.remove('is-leaving');
-      it.style.position = it.style.left = it.style.top = it.style.width = '';
+      it.style.gridColumn = it.style.position = it.style.left = it.style.top = it.style.width = '';
     };
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button');
@@ -280,16 +222,9 @@
           drawPens(it);
         }
       });
-      list.dispatchEvent(new Event('ex:filtered'));
       if (!move) return;
       var h1 = list.getBoundingClientRect().height;
       if (Math.abs(h1 - h0) > 1) list._grow = list.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: DUR, easing: EASE });
-      // and once the motion stops, lay the settled set out again. A click
-      // part-way through measures cards that are still on their way, so the
-      // spans it works out can be short; this is the pass that is always
-      // taken with everything standing still.
-      clearTimeout(list._settle);
-      list._settle = setTimeout(function () { list.dispatchEvent(new Event('ex:filtered')); }, DUR + 60);
       items.forEach(function (it) {
         if (it.hidden || it.classList.contains('is-leaving')) return;
         var from = first.get(it), to = it.getBoundingClientRect();

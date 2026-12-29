@@ -1,11 +1,11 @@
 {%- comment -%}
-  The rail, after Venice: the pages and the theme button. The pages
-  are `nav` in _config.yml. `spy` names the section on the home page
-  that lights the item as you scroll past.
-  On a phone the rail becomes a bar across the top.
+  The bar across the top: the pages and the theme button. The pages are
+  `nav` in _config.yml. `spy` names the section on the home page that
+  marks the item as you scroll past. Over a photo the bar is clear with
+  white text (body.on-dark, set in site.js).
 
   An item whose url is a PDF (the résumé) opens in a new tab, so the
-  rail is still there to come back to, and says so to a screen reader.
+  page is still there to come back to, and says so to a screen reader.
 {%- endcomment -%}
 {%- assign cur = '' -%}
 {%- if page.url == '/' -%}{%- assign cur = 'Home' -%}
@@ -13,9 +13,8 @@
 {%- elsif page.collection == 'projects' -%}{%- assign cur = 'Projects' -%}
 {%- elsif page.url contains '/videography' -%}{%- assign cur = 'Videography' -%}
 {%- endif -%}
-<aside class="rail">
-  <nav class="rail__nav" aria-label="Pages">
-    <i class="rail__dot" aria-hidden="true"></i>
+<header class="topbar">
+  <nav class="topbar__nav" aria-label="Pages">
     {%- for item in site.nav -%}
     {%- assign pdf = false -%}{%- if item.url contains '.pdf' -%}{%- assign pdf = true -%}{%- endif -%}
     <a href="{{ item.url | relative_url }}"{% if item.spy %} data-spy="{{ item.spy }}"{% endif %}{% if item.title == cur %} aria-current="page"{% endif %}{% if pdf %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}{% if pdf %}<span class="visually-hidden"> (PDF, opens in a new tab)</span>{% endif %}</a>
@@ -25,4 +24,4 @@
     <svg class="sun" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.3"/><path d="M9 1.6v1.8M9 14.6v1.8M1.6 9h1.8M14.6 9h1.8M3.8 3.8l1.2 1.2M13 13l1.2 1.2M3.8 14.2 5 13M13 5l1.2-1.2"/></svg>
     <svg class="moon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M14.4 11.5A5.9 5.9 0 0 1 6.5 3.6a5.9 5.9 0 1 0 7.9 7.9Z"/></svg>
   </button>
-</aside>
+</header>

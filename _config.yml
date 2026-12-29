@@ -12,7 +12,7 @@ plugins:
   - jemoji
 
 ### Navbar Settings ###
-# The rail is this list, in order. `url` can be a page, a section
+# The bar across the top is this list, in order. `url` can be a page, a section
 # anchor, or a file. `spy` is the id of the home-page section that
 # lights the item while you scroll past it. Nothing else appears in it.
 nav:

@@ -6,11 +6,9 @@ tools: [Unity]
 image: /assets/images/AR-thumbnail_1.8.2-min.png
 thumbnail: /assets/images/paper/ar-sculpture-garden.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 description: An immersive augmented reality experience guiding participants through the Papua New Guinea sculpture garden weaved together with a story of a voyage. 
-# The grid on the home page: `tags` are the filters, `photos` the
-# pictures (the first is the big one, up to three more go in the strip).
+# The grid on the home page: `tags` are the filters, `tile` the picture.
 tags: [Narrative]
-photos:
-  - "/assets/images/AR-thumbnail_1.8.2-min.png"
+tile: /assets/images/tiles/ar-sculpture-garden.jpg
 ---
 
 # A Voyage into the Sculpture Garden

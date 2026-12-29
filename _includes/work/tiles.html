@@ -1,11 +1,8 @@
 {%- comment -%}
-  Projects, after jieruifang.com/explorations: filters across the top,
-  then a three-column masonry of entries. Each entry is a hairline,
-  the name, the year, one line, and its real photos (the
-  first big, up to three more in a strip). Filters are the `tags:`
-  below, in this order; a project lists its own in front matter.
-  `order` reads left to right: 1, 2, 3 across the top, 4 back under 1
-  (site.js pins each entry to its column).
+  Projects: filters across the top, then an even grid. Each entry is one
+  picture, the name and the year. The filters are the `tags:` below, in
+  this order; a project lists its own in front matter, and its picture
+  in `tile:`. `order` reads left to right.
 {%- endcomment -%}
 {%- assign filters = "Narrative,Hardware,Craft,Other" | split: "," -%}
 {%- assign all = site.projects | sort: 'order' -%}
@@ -16,17 +13,12 @@
 <ul class="ex" data-stage-group>
   {%- for p in all -%}{%- unless p.category == 'Research' -%}
   {%- capture tagslugs -%}{%- for t in p.tags -%}{{ t | slugify }} {% endfor -%}{%- endcapture -%}
-  {%- assign pics = p.photos | default: p.image -%}
-  {%- if pics.first -%}{%- assign main = pics.first -%}{%- else -%}{%- assign main = pics -%}{%- endif -%}
+  {%- assign tile = p.tile | default: p.image -%}
   <li class="ex__item" data-tags="{{ tagslugs | strip }}" data-stage>
     <a class="ex__link" href="{% if p.link %}{{ p.link }}{% else %}{{ p.url | relative_url }}{% endif %}">
+      <span class="ex__main">{% include work/media.html src=tile %}</span>
       <h3 class="ex__name">{{ p.name | default: p.title }}</h3>
       {%- if p.year -%}<p class="ex__year">{{ p.year }}</p>{%- endif -%}
-      {%- if p.description -%}<p class="ex__desc">{{ p.description | strip_html | truncatewords: 22 }}</p>{%- endif -%}
-      <span class="ex__main">{% include work/media.html src=main %}</span>
-      {%- if p.photos.size > 1 -%}
-      <span class="ex__strip">{%- for ph in p.photos offset: 1 limit: 3 -%}<span>{% include work/media.html src=ph %}</span>{%- endfor -%}</span>
-      {%- endif -%}
     </a>
   </li>
   {%- endunless -%}{%- endfor -%}

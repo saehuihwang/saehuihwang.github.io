@@ -6,12 +6,10 @@ tools: [HTML, Javascript, chatGPT]
 image: /assets/images/AVEC/page/interface.jpg
 thumbnail: /assets/images/paper/travel-assistant-blv.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 description: With a fully BLV-accessible user interface, the traveler can use AVEC to generate a personalized, accessibility-centric itinerary and ask an AI chat assistant any questions that they may have.
-# The grid on the home page: `tags` are the filters, `photos` the
-# pictures (the first is the big one, up to three more go in the strip).
+# The grid on the home page: `tags` are the filters, `tile` the picture.
 tags: [Other]
 year: 2022
-photos:
-  - "/assets/images/AVEC/page/interface.jpg"
+tile: /assets/images/tiles/travel-assistant-blv.jpg
 ---
 
 # A fully BLV-accessible UI that provides a customized, accessibility-centric itinerary

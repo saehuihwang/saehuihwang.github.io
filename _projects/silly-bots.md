@@ -6,14 +6,10 @@ tools: [MediaPipe, Inverse Kinematics, Servos]
 image: /assets/images/sillybots/final-robot.jpg
 thumbnail: /assets/images/paper/silly-bots.jpg   # made in /lab/paper/ — the series image; `image` stays on the project page
 description: Handwriting is outdated. Put on a clown nose instead.
-# The grid on the home page: `tags` are the filters, `photos` the
-# pictures (the first is the big one, up to three more go in the strip).
+# The grid on the home page: `tags` are the filters, `tile` the picture.
 tags: [Hardware]
 year: 2026
-photos:
-  - "/assets/images/sillybots/nose.mp4"
-  - "/assets/images/sillybots/robot.mp4"
-  - "/assets/images/sillybots/final-robot.jpg"
+tile: /assets/images/tiles/silly-bots.jpg
 ---
 
 # Handwriting is outdated. Put on a clown nose instead.

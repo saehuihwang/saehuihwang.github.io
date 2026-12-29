@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 {% include head.html %}
-<body class="{{ page.body_class }}{% if page.url == '/' %} is-home{% endif %}">
+<body class="{{ page.body_class }}{% if page.url == '/' %} is-home{% endif %}{% if page.url == '/' or page.layout == 'films' or page.layout == 'watson' %} on-dark{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
-  {% include rail.html %}
+  {% include topbar.html %}
   <main class="sheet" id="main">
     {{ content }}
     {%- unless page.footer == false -%}{% include footer.html %}{%- endunless -%}

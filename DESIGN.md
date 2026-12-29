@@ -1,10 +1,11 @@
-# Design system: a sheet of paper on a table
+# Design system: real photographs on a plain page
 
-One sheet of paper on a warm table. A fixed rail on the left (after
-Venice.inc), one calm reading column at a generous size, pen drawings for
-personality, films under one poster title (after NEON), and project pages
-on a 12-column grid. Things arrive in order as you reach them.
-Picked by the owner from the `/lab/v2/` prototype on 12 Dec 2026.
+A professional researcher with a personality. White pages, one typeface,
+and the owner's own photographs and work shown large. The personality is in
+the pictures, never in props: no pins, tilted cards, paper, stitching or
+fabric. Picked by the owner from four mockups on 29 Dec 2026, replacing the
+"sheet of paper on a table" look of 12 Dec.
+<!-- 29 Dec 2026: "overall i think the website looks tacky -- espeically the paper pins and the posters tilted can you make them look more professional? The vibe is a professional researcher but one with a personality and creativity"; picked "1, the sea photo" -->
 
 ## Restraint
 
@@ -21,11 +22,11 @@ Picked by the owner from the `/lab/v2/` prototype on 12 Dec 2026.
 | What | Where |
 |---|---|
 | All styles (tokens, dark mode, every component) | `assets/css/site.css` (plain CSS, copied as-is: no Sass) |
-| Behaviour (staging, pens, rail, films, galleries, theme) | `assets/js/site.js` |
-| The shell: rail + sheet + footer | `_layouts/default.html`, `_includes/rail.html`, `_includes/footer.html` |
-| Rail items | `nav:` in `_config.yml` (`spy:` = home section that lights it) |
+| Behaviour (staging, pens, bar, films, galleries, theme) | `assets/js/site.js` |
+| The shell: bar + page + footer | `_layouts/default.html`, `_includes/topbar.html`, `_includes/footer.html` |
+| Bar items | `nav:` in `_config.yml` (`spy:` = home section that marks it) |
 | Home | `_includes/landing.html` |
-| Research posters / project tiles | `_includes/work/research.html` (posters in `_includes/work/posters/`), `_includes/work/tiles.html` |
+| Research rows / project grid | `_includes/work/research.html` (pictures in `_includes/work/pictures/`), `_includes/work/tiles.html` |
 | Project pages | `_layouts/page.html` + `_includes/split.html` |
 | Paper pages | `_layouts/publication.html` |
 | The Watson year | `_layouts/watson.html`, words in `_data/watson.yml` |
@@ -39,16 +40,15 @@ page links them any more (only the older lab pages do).
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--outer` | `#ECE5D6` | `#0C1118` | The table the sheet sits on |
-| `--sheet` | `#FFFCF5` | `#141A24` | The page |
-| `--ink` | `#16233A` | `#EDE6D6` | Text, primary pill |
-| `--ink-soft` | `#4A5870` | `#B8BFCB` | Secondary text |
-| `--ink-faint` | `#737D8F` | `#8D95A4` | Labels, meta (passes 4.5:1) |
-| `--rule` | `#E6DECD` | `#273040` | Hairlines |
-| `--blue-deep` | `#24477C` | `#A9C1EA` | Pen drawings, the name in the hello, links in prose |
-| `--orange` | `#E96629` | `#F07A44` | One stroke per drawing, venue labels (`--orange-text` when it is text) |
+| `--sheet` | `#FFFFFF` | `#0E1A21` | The page |
+| `--ink` | `#10212B` | `#E9EFF2` | Text, primary pill |
+| `--ink-soft` | `#4A5B66` | `#B3C0C7` | Secondary text |
+| `--ink-faint` | `#667680` | `#8B9BA4` | Labels, meta (passes 4.5:1) |
+| `--rule` | `#DFE5E8` | `#24343D` | Hairlines |
+| `--blue-deep` | `#0B6480` | `#8CCBE0` | The sea in the opening photo: links, venues, pen drawings |
+| `--orange` | `#E96629` | `#F07A44` | One stroke per drawing, focus rings |
 
-Dark mode follows the system until the rail's sun/moon button is pressed;
+Dark mode follows the system until the bar's sun/moon button is pressed;
 the choice is kept in `localStorage`.
 
 - **Every new colour gets a dark-mode value in both places:**
@@ -66,8 +66,8 @@ the choice is kept in `localStorage`.
 | Role | Face | Where |
 |---|---|---|
 | Body | Roboto Light (300), 19px; Regular (400) for small or grey text | everything you read |
-| Display | Roboto Light, larger | the hello, titles, section heads |
-| Poster lettering | Fraunces (SOFT, WONK axes, wght 300–900) | the research posters only |
+| Display | Roboto Medium (500), tight | the name, page titles, section heads |
+| Small titles | Roboto Regular (400) | papers and projects in a list |
 | Data | IBM Plex Mono, sentence case | tags, venues, dates: things that are data, nothing else |
 | Film titles | Anton, uppercase | films only |
 
@@ -107,35 +107,28 @@ Why: italics made the inserted word stand out too much.
 
 ## Layout
 
-- **The sheet's edges** `--edge` (up to 40px) of table shows on the right
-  and along the bottom, with a `--rule` hairline on each and the
-  bottom-right corner rounded 28px: enough of the paper's edge to see that
-  it is paper. Not the top or the left — the rail is fixed over the sheet's
-  left, and Videography and the Watson essay open on a 100vh picture that
-  has to reach the top of the window. Below 860px `--edge` is 0.
-- **Rail** 232px, fixed, vertically centred: the pages and the theme
-  button. The
-  lit bit of track follows the section you are in. Below 860px it becomes
-  a bar across the top.
-- **Reading column** 44rem. The project tiles break out to 58rem.
-- **Project grid** 12 columns, 28px gutter, up to 76rem, never drawn:
+- **One margin, `--pad`,** down the left of every page: the bar, the name,
+  the section titles, the pictures and the project pages all start on it.
+  20px on a phone, 72px on a laptop; the page stops growing at 1296px.
+- **Bar** 64px, fixed across the top: the pages and the theme button. White
+  text on clear over a photo (`.on-dark`, set in site.js), the page's own
+  colour elsewhere.
+- **The opening** is one full-width photo with the name and bio over the
+  water (`assets/images/hello/sea.jpg`). It has no frame and nothing drawn
+  on it.
+- **Research** is one row per paper: picture, then title, authors, venue.
+- **Projects** are an even three-column grid (two, then one, on narrower
+  screens): `tile:` in front matter, cropped to 3:2, the name, the year. In
+  colour, and square-cornered. A `.mp4` there plays muted on a loop, with a
+  `.jpg` of the same name as its poster. Export stills about 1000px wide
+  into `assets/images/tiles/`. The `tags:` drive the filters: leaving
+  entries fade and shrink, arriving ones grow, the rest glide (550ms).
+- **Reading column** 44rem, for stories and other plain pages.
+- **Project grid** 12 columns, 28px gutter, up to 1296px, never drawn:
   the owner had the hairlines and the Grid button removed. Each
   top-level markdown heading becomes a section: heading sticky in columns
   1–5, text in 7–12. Text before the first heading sits in 7–12; pictures,
   galleries and videos there span all 12.
-- **Projects, after jieruifang.com/explorations:** filter chips, then a
-  three-column masonry (CSS columns). Each entry: a hairline, the name,
-  the year (only when known), one line, then its real photos: `photos:` in
-  front matter, the first big, up to three more in a strip. A `.mp4` there
-  plays muted on a loop like a GIF, with a `.jpg` of the same name as its
-  poster (`_includes/work/media.html`). `link:` sends a card straight to an
-  outside piece. Cards carry no tag chips; the tags only drive the filters. With a mouse, card
-  pictures rest in black and white and colour in on hover or focus, the strip
-  just after the big picture; touch keeps colour. Filtering animates the way
-  jieruifang.com/explorations does (MixItUp's defaults): leaving cards fade
-  and shrink where they stood, arriving ones fade and grow, the rest glide to
-  their new places (550ms), and none of it under reduced motion. Research is
-  one poster per paper, held by a safety pin (see Research posters).
 - **The Watson year is one of the projects** (`/projects/watson-fellowship.html`);
   `/watson/` redirects there.
 
@@ -191,46 +184,22 @@ but mixed down to sit on the paper, and remixed for the dark sheet.
 Photographs of people and places stay photographs; they are only cut free
 of the slide's background and labels.
 
-## Research posters
+## Research pictures
 
-One poster per paper, held to the sheet by a steel safety pin through its
-top (`.pin`, drawn in `assets/images/safety-pin.svg`) at a slight tilt, two columns
-with the second dropped, one column on phones. The grid runs wider than the
-reading column (up to `--wide`) so the authors stay readable. Each poster is
-one ground (navy, orange or cream), the words the owner chose to emphasize
-set as wide as the poster, one picture of the paper's idea, then the rest
-of the title, the authors and the venue as text. Fraunces for the title,
-Roboto for the authors; no Anton.
+One picture per paper in `_includes/work/pictures/<slug>.html`, where the
+slug is the project page's file name. A new Research project needs one, or
+its include is missing and the build fails. A real photograph of the work
+comes first; without one, a drawing or cut-out on one flat colour.
 
-- **A research picture is drawn new to show the paper's one core idea,
-  never a crop or screenshot of a figure from the paper.** Existing figures
-  are reference only. CapSmith, for example, shows one cat photo under
-  several caption variations, because the tool suggests caption variations;
-  the paper's single "whatchadoin" frame didn't say that.
-- **It uses as few parts as the idea needs:** no text labels, ticks, legends
-  or extra icons, and one simple motion or none.
-  Why: "i want to keep things as simple as possible"; the picture has to
-  say what the paper is about at a glance.
-  <!-- 14 Dec 2026: "instead of just getting a cropped screenshot from one of the figures I need you to actually regenerate the figure itself"; "as I've said before the poster should show the main idea of the paper"; "we dont need the text … or the ruler ticks. i want to keep things as simple as possible" -->
-- **One or two large things, not three or more small ones.** A row of small
-  equal pieces reads as a diagram; one big one reads as a picture. If the
-  idea seems to need three, it is being spelled out rather than shown.
-  Why (inferred): three small icons were each legible and the group still
-  said nothing from across the page.
-  <!-- 14 Dec 2026: "maybe we need like a 1-2 big icons not three small ones" -->
+- **A picture shows the paper's one core idea, never a crop of a figure
+  from the paper.** CapSmith shows one cat photo under four captions,
+  because the tool suggests caption variations.
+- **It uses as few parts as the idea needs:** no labels, ticks, legends or
+  extra icons, and one or two large things, not three or more small ones.
+  <!-- 14 Dec 2026: "instead of just getting a cropped screenshot from one of the figures I need you to actually regenerate the figure itself"; "the poster should show the main idea of the paper"; "we dont need the text … or the ruler ticks. i want to keep things as simple as possible"; "maybe we need like a 1-2 big icons not three small ones" -->
+- **Straight, flat and in line:** no tilt, pins or shadows.
 
-The versions are drawn in `lab/research-posters/` (`posters.js`; `pick` on
-each paper is the one in use). `node lab/research-posters/export.js` bakes
-the picks into `_includes/work/posters/<slug>.html`, where the slug is the
-project page's file name. The big words get fixed `cqw` sizes from `SIZES`
-in export.js, so production runs no JS. When the words or the face change,
-re-measure them in the lab and update `SIZES`. Pictures live in
-`assets/images/research/`. A new Research project needs a poster, or its
-include is missing and the build fails.
-
-The poster is `aria-hidden`; the link around it names the paper and venue.
-Hovering straightens the tilt (not under reduced motion). The owner turned
-down a pushpin and a clothespin ("look so fake") before the safety pin.
+The posters these replaced are kept in `lab/research-posters/`.
 
 ## Videography
 
@@ -247,7 +216,7 @@ between them as you scroll. Everything lives in `_data/watson.yml`:
 
 - `cover.photo`, the `fellowship` quote, then `intro` / `outro` (paragraphs and a photo; `outro` also takes a `color`).
 - Each stop has `place`, `color` (the chapter background), `tone`
-  (`light` or `dark`: which ink sits on that colour, and the rail turns white
+  (`light` or `dark`: which ink sits on that colour, and the bar turns white
   on dark), `layout`, `photos`, an optional `quote` (a pull quote) and its
   `paragraphs`.
 - `layout: pair` puts the first paragraph under the place name, then the
@@ -288,7 +257,7 @@ They were made in the paper lab and picked by the owner on 12 Dec 2026
 - Every staged element is visible without JS and under reduced motion.
 - One `h1` per page; the films page has a visually hidden one.
 - Tap targets in the phone bar are 44px; focus rings are orange.
-- Drawings and research posters are decorative (`aria-hidden`); photos carry alt text.
+- Drawings and research pictures are decorative (`aria-hidden`); photos carry alt text.
 
 ## Copy
 
@@ -320,7 +289,9 @@ Still waiting for the owner's own words: "Say hello" and the 404 line.
 
 ## Craft
 
-- **Craft motifs (stitches, embroidery, pins, paper, labels) look handmade.**
+- **Craft appears as photographs of the real thing** (the dress, the leather
+  bag), not as decoration on the page. If a drawn craft motif is ever asked
+  for again, it looks handmade.
   Stitch length, angle and spacing vary; no pattern visibly repeats at under
   about 200px. A real object is drawn as that object (a steel safety pin, an
   edible mushroom), never a rough CSS stand-in.
@@ -348,49 +319,25 @@ Still waiting for the owner's own words: "Say hello" and the 404 line.
   reference that was open the whole time.
   <!-- 14 Dec 2026: "the clothes pin look so fake"; "These embroidery look more like machine stitches"; "these look too ugly when big"; "thats not how higuchi does it look at the picture again carefully"; "they dont look like higuchi's mushrooms why?" -->
 
-## The stem stitch
+## Lines and links
 
-The site's one line, from the embroidery: a stem stitch in tan thread
-(`--thread`), short slanted stitches that overlap like a twisted rope,
-wherever a rule would go: list rows, the project grid, the footer, "Next
-project", `hr`, blockquotes, and the rail's track. Link underlines in prose
-and the sign-off are a running stitch: uneven dashes in blue thread
-(`--stitch-link`, `--stitch-link-hover`). It replaced the saddle stitch from
-the leatherwork on 14 Dec 2026.
-
-The stitches are masks (`--stitch-x`, `--stitch-y`), so the thread takes its
-colour from the theme. Each tile repeats every 240px (links every 120px),
-with every stitch varied, so the repeat doesn't show. The tiles were drawn
-by a seeded script; regenerate them rather than hand-editing the data URIs.
-The rail's lit stitches must line up with the track's own (`light()` in
-`site.js`). Don't add solid rules; tables keep theirs because they're data.
-
-The project filters are woven fabric labels, sewn at both ends: cream with
-the chosen one navy in light mode, slate with the chosen one cream in dark.
+A plain 1px `--rule` line between rows in a list and above the footer.
+Links in prose are underlined. No stitched lines.
 
 ## The hello: "I am also ___"
 
-The hello is the photo and the bio. The photo is a plain rectangle with 16px
-rounded corners, after stsirtsis.github.io, and nothing is drawn on it. The
-bio ends "I am also ___", and the word rolls up out of its slot every 2.6s,
-inline in the sentence. The words are the owner's, as written, in
-`assets/js/hello-iam.js`.
+The bio ends "I am also ___", and the word rolls up out of its slot every
+2.6s, inline in the sentence. The words are the owner's, as written, in
+`assets/js/hello-iam.js`. The bio's height is held, so the name does not
+move when a longer word wraps. On a phone the photo shifts to keep the face
+in view and darkens behind the text.
 
-The photo wore a changing embroidery until 29 Dec 2026. Its drawing code
-(`assets/js/iam.js`) and saved versions stay for `lab/hello-photo/iam/`; no
-page loads them.
-<!-- 29 Dec 2026: "lets get rid of the embroidery on the profile picture. round out the profile image" -->
+The earlier embroidered portrait's code (`assets/js/iam.js`) stays for
+`lab/hello-photo/iam/`; no page loads it.
 
 ## The sign-off
 
 Home has no footer, so the sign-off ends the page: the balloon, "Say
-hello", the Email button and the links (`_includes/elsewhere.html`,
-shared with the footer elsewhere). Ink on the sheet like everything
-above it, no photo; the links wear the stitched underline.
-
-It reads down the reading column's left edge, in line with the hello and
-the section titles — the page keeps one margin from top to bottom. The
-balloon hangs left by 36px so its *drawn* ink meets that margin, not its
-box: the paths start 24 units inside the pen's `-50 -50 100 100` viewBox.
-Below 860px it hangs by 24px and shrinks to 120px, because the column is
-only 24px off the window there and a wider overhang would be cut off.
+hello", the Email button and the links (`_includes/elsewhere.html`, shared
+with the footer elsewhere), on the page's one left margin. The balloon hangs
+left by 36px (20px on a phone) so its drawn ink meets that margin.

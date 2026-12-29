@@ -3,13 +3,9 @@ order: 6.9
 category: Misc Projects
 name: Leatherworking
 image: /assets/images/crafts/20210531_184139.jpg
-# The grid on the home page: `tags` are the filters, `photos` the
-# pictures (the first is the big one, up to three more go in the strip).
+# The grid on the home page: `tags` are the filters, `tile` the picture.
 tags: [Craft]
-photos:
-  - "/assets/images/crafts/20210531_184139.jpg"
-  - "/assets/images/crafts/20210531_202329.jpg"
-  - "/assets/images/crafts/20210507_200447.jpg"
+tile: /assets/images/tiles/leatherworking.jpg
 ---
 
 {% capture carousel_images %}

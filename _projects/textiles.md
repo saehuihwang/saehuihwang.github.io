@@ -3,14 +3,9 @@ order: 6.8
 category: Misc Projects
 name: Textiles
 image: /assets/images/crafts/!DRESS3.jpg
-# The grid on the home page: `tags` are the filters, `photos` the
-# pictures (the first is the big one, up to three more go in the strip).
+# The grid on the home page: `tags` are the filters, `tile` the picture.
 tags: [Craft]
-photos:
-  - "/assets/images/crafts/!DRESS3.jpg"
-  - "/assets/images/crafts/DRESS1.jpg"
-  - "/assets/images/crafts/!DRESS2.jpg"
-  - "/assets/images/crafts/IMG_0749.jpg"
+tile: /assets/images/tiles/textiles.jpg
 ---
 
 {% capture carousel_images %}
